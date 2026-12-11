@@ -5,8 +5,9 @@ using UnityEngine.UIElements;
 namespace FallIsLife.UI
 {
     /// <summary>
-    /// Postcard-style route card showing every GDD §7 field from RestStopData: name + illustration, distance,
-    /// wind, weather, hazards (+ top obstacle types), snacks, lake food/water, and traits.
+    /// Landscape postcard route card: the lake illustration fills the card, with name/subtitle plated over the
+    /// top-left and every other GDD §7 field (distance, wind, weather, hazards, snacks, lake food/water, traits)
+    /// stacked in a paper panel overlaid on the right.
     /// </summary>
     public class RouteCardElement : VisualElement
     {
@@ -28,15 +29,16 @@ namespace FallIsLife.UI
             AddToClassList(CardClass);
             LegSettings leg = stop.leg;
 
-            var postcard = new VisualElement();
-            postcard.AddToClassList("route-card__postcard");
             if (stop.postcard != null)
             {
-                postcard.style.backgroundImage = new StyleBackground(stop.postcard);
+                style.backgroundImage = new StyleBackground(stop.postcard);
             }
-            postcard.Add(UIFormat.Label(stop.displayName, "route-card__title"));
-            postcard.Add(UIFormat.Label(stop.subtitle, "route-card__subtitle"));
-            Add(postcard);
+
+            var titlePlate = new VisualElement();
+            titlePlate.AddToClassList("route-card__title-plate");
+            titlePlate.Add(UIFormat.Label(stop.displayName, "route-card__title"));
+            titlePlate.Add(UIFormat.Label(stop.subtitle, "route-card__subtitle"));
+            Add(titlePlate);
 
             var stats = new VisualElement();
             stats.AddToClassList("route-card__stats");
@@ -88,7 +90,7 @@ namespace FallIsLife.UI
                 traits.Add(traitName);
                 traits.Add(UIFormat.Label(trait.description, "route-card__trait-description"));
             }
-            Add(traits);
+            stats.Add(traits);
 
             stampLabel = UIFormat.Label(StampText, "route-card__stamp");
             Add(stampLabel);

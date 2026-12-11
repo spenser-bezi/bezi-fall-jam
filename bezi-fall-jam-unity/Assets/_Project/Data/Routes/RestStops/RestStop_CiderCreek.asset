@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Cider Creek
   subtitle: Crisp air, busy rooftops
   row: 2
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 05cc69896fa714c5e8fefacb9699e705, type: 3}
   foodCapacity: 12
   waterCapacity: 12
   recruitsOnArrival: 0

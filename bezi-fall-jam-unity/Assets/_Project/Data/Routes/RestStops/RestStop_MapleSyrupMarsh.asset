@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Maple Syrup Marsh
   subtitle: A sticky situation, sweet rewards
   row: 1
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 9317dabf839474686ab59a222e69321d, type: 3}
   foodCapacity: 14
   waterCapacity: 10
   recruitsOnArrival: 0
