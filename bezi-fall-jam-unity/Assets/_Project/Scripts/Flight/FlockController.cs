@@ -165,6 +165,11 @@ namespace FallIsLife.Flight
                 leader.Agent.AnimationDriver?.TriggerHonk();
                 RecallStragglers(flockBalance.honkRecallRadius);
             }
+            if (input.QuackPressed)
+            {
+                GameEvents.RaiseQuackPerformed();
+                leader.Agent.AnimationDriver?.TriggerHonk();
+            }
             RecallStragglers(flockBalance.proximityRecallRadius);
         }
 

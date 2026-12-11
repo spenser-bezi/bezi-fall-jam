@@ -20,6 +20,9 @@ namespace FallIsLife.Core
         public static event Action<string, Vector3> HazardWarning;
         public static event Action<bool> HonkPerformed;
         public static event Action<PickupType> PickupCollected;
+        public static event Action QuackPerformed;
+        public static event Action<Vector3> HunterSpotted;
+        public static event Action<Vector3> HunterShot;
 
         /// <summary>Clears all subscribers so stale listeners never survive a play session without a domain reload.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -35,6 +38,9 @@ namespace FallIsLife.Core
             HazardWarning = null;
             HonkPerformed = null;
             PickupCollected = null;
+            QuackPerformed = null;
+            HunterSpotted = null;
+            HunterShot = null;
         }
 
         /// <summary>Raises <see cref="PhaseChanged"/> after a phase scene finished loading.</summary>
@@ -66,5 +72,14 @@ namespace FallIsLife.Core
 
         /// <summary>Raises <see cref="PickupCollected"/> when the flock collects a pickup.</summary>
         public static void RaisePickupCollected(PickupType type) => PickupCollected?.Invoke(type);
+
+        /// <summary>Raises <see cref="QuackPerformed"/> when the player presses the quack button.</summary>
+        public static void RaiseQuackPerformed() => QuackPerformed?.Invoke();
+
+        /// <summary>Raises <see cref="HunterSpotted"/> when geese fly into a hunter's range (hunter at <paramref name="worldPosition"/>).</summary>
+        public static void RaiseHunterSpotted(Vector3 worldPosition) => HunterSpotted?.Invoke(worldPosition);
+
+        /// <summary>Raises <see cref="HunterShot"/> when a hunter fires (hunter at <paramref name="worldPosition"/>).</summary>
+        public static void RaiseHunterShot(Vector3 worldPosition) => HunterShot?.Invoke(worldPosition);
     }
 }

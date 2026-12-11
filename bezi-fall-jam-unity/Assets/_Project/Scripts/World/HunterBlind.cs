@@ -21,6 +21,8 @@ namespace FallIsLife.World
         [SerializeField] private float aimDuration = 0.9f;
         [SerializeField] private float reloadDuration = 1.6f;
         [Min(1)] [SerializeField] private int maxShots = 2;
+        [Tooltip("Minimum seconds between voice callouts when geese re-enter range.")]
+        [SerializeField] private float calloutCooldown = 4f;
 
         [Header("Telegraph")]
         [SerializeField] private Light aimLight;
@@ -37,6 +39,8 @@ namespace FallIsLife.World
         private float flashTimer;
         private int shotsFired;
         private bool hasWarned;
+        private bool hadGeeseInRange;
+        private float lastCalloutTime = float.NegativeInfinity;
 
         private void Start()
         {
@@ -61,6 +65,7 @@ namespace FallIsLife.World
             UpdateWarning();
             UpdateMuzzleFlash();
             geeseInRange.RemoveWhere(goose => goose == null || !goose.IsActiveInFlock);
+            UpdateCallout();
 
             switch (state)
             {
@@ -98,6 +103,19 @@ namespace FallIsLife.World
             }
         }
 
+        /// <summary>Hunter voice callout when geese fly into range (not once the hunter is out of shots).</summary>
+        private void UpdateCallout()
+        {
+            bool hasGeeseInRange = geeseInRange.Count > 0;
+            if (hasGeeseInRange && !hadGeeseInRange && state != HunterState.OutOfShots
+                && Time.time - lastCalloutTime >= calloutCooldown)
+            {
+                lastCalloutTime = Time.time;
+                GameEvents.RaiseHunterSpotted(transform.position);
+            }
+            hadGeeseInRange = hasGeeseInRange;
+        }
+
         private void UpdateAiming()
         {
             if (geeseInRange.Count == 0)
@@ -127,6 +145,7 @@ namespace FallIsLife.World
         {
             flashTimer = muzzleFlashDuration;
             SetLight(muzzleFlash, muzzleFlashIntensity);
+            GameEvents.RaiseHunterShot(transform.position);
 
             GooseAgent victim = PickVictim();
             if (victim != null)

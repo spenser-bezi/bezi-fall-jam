@@ -18,10 +18,29 @@ namespace FallIsLife.Audio
         [Range(0f, 1f)] [SerializeField] private float sfxVolume = 0.9f;
         [SerializeField] private float minHonkPitch = 0.9f;
         [SerializeField] private float maxHonkPitch = 1.15f;
+        [SerializeField] private float minQuackPitch = 0.95f;
+        [SerializeField] private float maxQuackPitch = 1.08f;
+
+        [Header("Tighten swoosh")]
+        [Range(0f, 1f)] [SerializeField] private float swooshVolume = 0.7f;
+        [SerializeField] private float minSwooshPitch = 0.95f;
+        [SerializeField] private float maxSwooshPitch = 1.08f;
+
+        [Header("Hunters")]
+        [Range(0f, 1f)] [SerializeField] private float gunshotVolume = 0.85f;
+        [SerializeField] private float minGunshotPitch = 0.92f;
+        [SerializeField] private float maxGunshotPitch = 1.06f;
+        [Range(0f, 1f)] [SerializeField] private float hunterVoiceVolume = 1f;
+        [SerializeField] private float minHunterVoicePitch = 0.97f;
+        [SerializeField] private float maxHunterVoicePitch = 1.03f;
 
         private AudioSource musicSource;
         private AudioSource sfxSource;
         private AudioSource honkSource;
+        private ClipVariationPlayer quackPlayer;
+        private ClipVariationPlayer swooshPlayer;
+        private ClipVariationPlayer gunshotPlayer;
+        private ClipVariationPlayer hunterVoicePlayer;
 
         public SfxLibrary Sfx => sfxLibrary;
         public MusicLibrary Music => musicLibrary;
@@ -31,6 +50,10 @@ namespace FallIsLife.Audio
             musicSource = CreateSource(loop: true);
             sfxSource = CreateSource(loop: false);
             honkSource = CreateSource(loop: false);
+            quackPlayer = new ClipVariationPlayer(CreateSource(loop: false));
+            swooshPlayer = new ClipVariationPlayer(CreateSource(loop: false));
+            gunshotPlayer = new ClipVariationPlayer(CreateSource(loop: false));
+            hunterVoicePlayer = new ClipVariationPlayer(CreateSource(loop: false));
             ApplyVolumes();
         }
 
@@ -38,10 +61,13 @@ namespace FallIsLife.Audio
         {
             GameEvents.PhaseChanged += HandlePhaseChanged;
             GameEvents.HonkPerformed += HandleHonk;
+            GameEvents.QuackPerformed += HandleQuack;
             GameEvents.GooseLost += HandleGooseLost;
             GameEvents.GooseRecruited += HandleGooseRecruited;
             GameEvents.PickupCollected += HandlePickupCollected;
             GameEvents.HazardWarning += HandleHazardWarning;
+            GameEvents.HunterSpotted += HandleHunterSpotted;
+            GameEvents.HunterShot += HandleHunterShot;
             VolumeSettings.Changed += ApplyVolumes;
         }
 
@@ -49,10 +75,13 @@ namespace FallIsLife.Audio
         {
             GameEvents.PhaseChanged -= HandlePhaseChanged;
             GameEvents.HonkPerformed -= HandleHonk;
+            GameEvents.QuackPerformed -= HandleQuack;
             GameEvents.GooseLost -= HandleGooseLost;
             GameEvents.GooseRecruited -= HandleGooseRecruited;
             GameEvents.PickupCollected -= HandlePickupCollected;
             GameEvents.HazardWarning -= HandleHazardWarning;
+            GameEvents.HunterSpotted -= HandleHunterSpotted;
+            GameEvents.HunterShot -= HandleHunterShot;
             VolumeSettings.Changed -= ApplyVolumes;
         }
 
@@ -94,6 +123,12 @@ namespace FallIsLife.Audio
 
         private void HandleHonk(bool isHoldStart)
         {
+            if (isHoldStart)
+            {
+                // Holding honk pulls the flock together: whoosh as the geese tighten up.
+                swooshPlayer.Play(sfxLibrary != null ? sfxLibrary.swoosh : null, minSwooshPitch, maxSwooshPitch, swooshVolume);
+            }
+
             AudioClip clip = sfxLibrary != null ? SfxLibrary.PickRandom(sfxLibrary.honk) : null;
             if (clip == null || honkSource == null)
             {
@@ -102,6 +137,14 @@ namespace FallIsLife.Audio
             honkSource.pitch = Random.Range(minHonkPitch, maxHonkPitch);
             honkSource.PlayOneShot(clip);
         }
+
+        private void HandleQuack() => quackPlayer.Play(sfxLibrary != null ? sfxLibrary.quack : null, minQuackPitch, maxQuackPitch);
+
+        private void HandleHunterSpotted(Vector3 hunterPosition) =>
+            hunterVoicePlayer.Play(sfxLibrary != null ? sfxLibrary.hunterVoice : null, minHunterVoicePitch, maxHunterVoicePitch, hunterVoiceVolume);
+
+        private void HandleHunterShot(Vector3 hunterPosition) =>
+            gunshotPlayer.Play(sfxLibrary != null ? sfxLibrary.gunshot : null, minGunshotPitch, maxGunshotPitch, gunshotVolume);
 
         private void HandleGooseLost(GooseLossReason reason) => PlaySfx(sfxLibrary != null ? sfxLibrary.gooseLost : null);
 
@@ -117,6 +160,10 @@ namespace FallIsLife.Audio
             musicSource.volume = musicVolume * VolumeSettings.Music;
             sfxSource.volume = sfx;
             honkSource.volume = sfx;
+            quackPlayer.Source.volume = sfx;
+            swooshPlayer.Source.volume = sfx;
+            gunshotPlayer.Source.volume = sfx;
+            hunterVoicePlayer.Source.volume = sfx;
         }
 
         private AudioSource CreateSource(bool loop)
@@ -126,6 +173,39 @@ namespace FallIsLife.Audio
             source.loop = loop;
             source.spatialBlend = 0f;
             return source;
+        }
+
+        /// <summary>Plays a random clip from a set on its own source, never the same clip twice in a row, with pitch variation.</summary>
+        private sealed class ClipVariationPlayer
+        {
+            private int lastIndex = -1;
+
+            public ClipVariationPlayer(AudioSource source)
+            {
+                Source = source;
+            }
+
+            public AudioSource Source { get; }
+
+            public void Play(AudioClip[] clips, float minPitch, float maxPitch, float volumeScale = 1f)
+            {
+                if (clips == null || clips.Length == 0 || Source == null)
+                {
+                    return;
+                }
+                int index = Random.Range(0, clips.Length);
+                if (clips.Length > 1 && index == lastIndex)
+                {
+                    index = (index + 1 + Random.Range(0, clips.Length - 1)) % clips.Length;
+                }
+                lastIndex = index;
+                if (clips[index] == null)
+                {
+                    return;
+                }
+                Source.pitch = Random.Range(minPitch, maxPitch);
+                Source.PlayOneShot(clips[index], volumeScale);
+            }
         }
     }
 }
