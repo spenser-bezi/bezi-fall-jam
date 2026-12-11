@@ -26,6 +26,7 @@ MonoBehaviour:
     windSpeed: 0
     weather: 0
     hazardLevel: 1
+    hunterLevel: 0
     snackDensity: 1
     lostGeeseCount: 0
     biomes: []

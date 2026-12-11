@@ -18,6 +18,8 @@ namespace FallIsLife.Data
         public float windSpeed;
         public WeatherType weather = WeatherType.Clear;
         [Range(MinRating, MaxRating)] public int hazardLevel = MinRating;
+        [Tooltip("Hunters on this leg: one per pip, shown on route cards (0 = none). Placed by LegLayoutGenerator using LevelCatalog.hunter.")]
+        [Range(0, MaxRating)] public int hunterLevel;
         [Range(MinRating, MaxRating)] public int snackDensity = MinRating;
         [Min(0)] public int lostGeeseCount = 1;
         public List<BiomeWeight> biomes = new List<BiomeWeight>();

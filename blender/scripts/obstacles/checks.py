@@ -12,7 +12,8 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from lib import export_fbx, paths
+from lib import builder as mesh_builder
+from lib import export_fbx, hexgrid, paths
 from lib import validate as base_validate
 from obstacles import common
 
@@ -73,9 +74,37 @@ def _pivot_check(results, obj, rules, low, high):
         offset = (top_low + top_high) * 0.5
         ok = abs(high.z) <= POSITION_TOLERANCE and offset.length <= BASE_CENTER_TOLERANCE_MIN
         detail = f"top z {high.z:.3f}, top attach xy offset {offset.length:.2f} tol {BASE_CENTER_TOLERANCE_MIN}"
+    elif rules.pivot == common.PIVOT_TILE:
+        ok, detail = _tile_footprint(obj, rules, low)
     else:
         ok, detail = False, f"unknown pivot rule {rules.pivot}"
     _check(results, f"pivot_{rules.pivot}", ok, detail)
+
+
+def _tile_footprint(obj, rules, low):
+    """Tile-replacing landmarks: rim verts flat on z = 0 and on a footprint hex outline, nothing past the overhang
+    limit, skirt no deeper than the standard tiles. rules.extra["hexes"] lists footprint hex centers (anchor first).
+    """
+    hexes = [Vector((x, y, 0.0)) for x, y in rules.extra.get("hexes", ((0.0, 0.0),))]
+    rings = [0] * len(obj.data.vertices)
+    obj.data.attributes[mesh_builder.RING_ATTRIBUTE].data.foreach_get("value", rings)
+    rim_off = overhang = 0.0
+    rim_count = 0
+    for vertex, ring in zip(obj.data.vertices, rings):
+        co = vertex.co
+        if co.z <= -1.0:
+            continue
+        inset = max(hexgrid.inset_distance(co.x - c.x, co.y - c.y) for c in hexes)
+        overhang = max(overhang, -inset)
+        if ring == hexgrid.SUBDIVISIONS:
+            rim_count += 1
+            on_outline = min(abs(hexgrid.inset_distance(co.x - c.x, co.y - c.y)) for c in hexes)
+            rim_off = max(rim_off, abs(co.z), on_outline)
+    ok = (rim_count > 0 and rim_off <= POSITION_TOLERANCE and overhang <= hexgrid.MAX_CANOPY_OVERHANG
+          and low.z >= -hexgrid.SKIRT_DEPTH - POSITION_TOLERANCE and hexes[0].length <= POSITION_TOLERANCE)
+    detail = (f"{len(hexes)} hex footprint, {rim_count} rim verts (max off {rim_off:.4f}), overhang {overhang:.2f} m "
+              f"(limit {hexgrid.MAX_CANOPY_OVERHANG}), min z {low.z:.2f}")
+    return ok, detail
 
 
 def common_epsilon():

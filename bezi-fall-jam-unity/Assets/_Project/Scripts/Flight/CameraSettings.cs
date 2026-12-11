@@ -12,7 +12,7 @@ namespace FallIsLife.Flight
 
         public const float DefaultZoom = 2f;
         public const float MinZoom = 0.75f;
-        public const float MaxZoom = 3f;
+        public const float MaxZoom = 9f;
 
         private const string PitchKey = "CameraPitch";
         private const string ZoomKey = "CameraZoom";

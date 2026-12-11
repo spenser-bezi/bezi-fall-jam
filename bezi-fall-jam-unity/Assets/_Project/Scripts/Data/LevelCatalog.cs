@@ -10,5 +10,8 @@ namespace FallIsLife.Data
         public List<HazardDefinition> hazards = new List<HazardDefinition>();
         public List<CollectableDefinition> collectables = new List<CollectableDefinition>();
         public List<EncounterPattern> patterns = new List<EncounterPattern>();
+
+        [Tooltip("Placed once per LegSettings.hunterLevel pip, outside patterns and filler. Flying above the Low band is the dodge.")]
+        public HazardDefinition hunter;
     }
 }

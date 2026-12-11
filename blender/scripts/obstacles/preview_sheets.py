@@ -218,7 +218,7 @@ def contact_sheet(spec, rules):
     size = high - low
 
     gap = max(GOOSE_MIN_GAP, GOOSE_GAP_FACTOR * size.x)
-    is_ground = rules.pivot == common.PIVOT_BASE
+    is_ground = rules.pivot in (common.PIVOT_BASE, common.PIVOT_TILE)
     goose_z = GOOSE_LOW_ALTITUDE if is_ground and size.z > GOOSE_LOW_ALTITUDE else (low.z + high.z) * 0.5
     # beside the asset in X and behind it in Y, so neither the front/side orthos nor the hero camera are blocked
     goose = add_goose_marker((high.x + gap + common.GOOSE_WINGSPAN * 0.5, low.y - gap - GOOSE_BODY_HALF, goose_z))
@@ -257,7 +257,8 @@ def contact_sheet(spec, rules):
     out_dir = paths.asset_render_dir(spec.asset_id)
     for overlay in overlays:
         overlay.hide_render = True  # horizontal band slabs would cover the perspective views
-    panels = [preview_lib.render(preview_lib.game_camera("CamGame", center, preview_lib.GAME_DISTANCE),
+    game_distance = rules.extra.get("game_distance", preview_lib.GAME_DISTANCE)
+    panels = [preview_lib.render(preview_lib.game_camera("CamGame", center, game_distance),
                                  os.path.join(out_dir, "_o0.png"))]
     for overlay in overlays:
         overlay.hide_render = False

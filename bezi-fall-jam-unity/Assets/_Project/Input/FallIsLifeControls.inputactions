@@ -8,7 +8,8 @@
             "actions": [
                 { "name": "Steer", "type": "Value", "id": "a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a51", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
                 { "name": "Honk", "type": "Button", "id": "a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a52", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
-                { "name": "Pause", "type": "Button", "id": "a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a53", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+                { "name": "Pause", "type": "Button", "id": "a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a53", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Zoom", "type": "Value", "id": "a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a54", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": false }
             ],
             "bindings": [
                 { "name": "WASD", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b60", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Steer", "isComposite": true, "isPartOfComposite": false },
@@ -25,7 +26,8 @@
                 { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6b", "path": "<Keyboard>/space", "interactions": "", "processors": "", "groups": "", "action": "Honk", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6c", "path": "<Gamepad>/buttonSouth", "interactions": "", "processors": "", "groups": "", "action": "Honk", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6d", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
-                { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6e", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false }
+                { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6e", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6f", "path": "<Mouse>/scroll/y", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": false }
             ]
         },
         {

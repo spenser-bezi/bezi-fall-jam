@@ -25,6 +25,7 @@ PIVOT_CENTER = "center"        # bounds center (or expected_center) at the origi
 PIVOT_HUB = "hub"              # spin axis (Blender Y) passes through the origin
 PIVOT_SPAN_START = "span_start"  # 1 m span along +X starting at the origin
 PIVOT_TOP = "top"              # attach point at the top center
+PIVOT_TILE = "tile"            # replaces hex tile(s): anchor hex center at the origin, rim on z = 0, soil skirt
 
 ANIMATION_FPS = 24
 FIRST_FRAME = 1

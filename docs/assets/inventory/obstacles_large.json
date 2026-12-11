@@ -1,0 +1,1000 @@
+{
+  "group": "obstacles_large",
+  "generated": "2026-12-11",
+  "generator": "blender/scripts/tools_inventory.py",
+  "conventions": {
+    "units": "meters",
+    "blender_axes": "Z up; flight direction is Blender -Y (exports as Unity +Z); flock approaches from +Y",
+    "hex": {
+      "layout": "flat-top",
+      "radius_m": 10.0,
+      "column_spacing_m": 15.0,
+      "row_spacing_m": 17.321
+    },
+    "flight_altitude_m": {
+      "min": 4.0,
+      "low_band_top": 12.0,
+      "mid_band_top": 26.0,
+      "ceiling": 40.0
+    },
+    "goose_wingspan_m": 2.5,
+    "pivots": {
+      "base": "base center on z = 0 (sits on a tile)",
+      "tile": "replaces hex tile(s): anchor hex center at origin, rim at z = 0, 2 m soil skirt"
+    }
+  },
+  "extra_images": [
+    "docs/assets/images/obstacles_large/landmarks_field.jpg",
+    "docs/assets/images/obstacles_large/landmarks_field_top.jpg"
+  ],
+  "assets": [
+    {
+      "asset_id": "obstacle.mountain_peak",
+      "mesh": "SM_Mountain_Peak",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/mountains.py",
+      "seed": 4201,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_Peak.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_Peak.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Peak.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 948,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        20.0,
+        17.37,
+        58.0
+      ],
+      "top_z_m": 56.0,
+      "pivot": "tile",
+      "altitude_note": "1 hex; rises past the 40 m ceiling: impassable vertically",
+      "sockets_blender": {},
+      "animated": false,
+      "footprint": {
+        "hex_count": 1,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 14.8,
+          "20": 14.0,
+          "30": 10.2,
+          "40": 4.8
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 1.0,
+          "30": 2.5,
+          "35": 4.5,
+          "39": 0.0
+        },
+        "solid_top_m": 55.8
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_spires",
+      "mesh": "SM_Mountain_Spires",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/mountains.py",
+      "seed": 4202,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_Spires.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_Spires.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Spires.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 1076,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        20.0,
+        17.32,
+        52.0
+      ],
+      "top_z_m": 50.0,
+      "pivot": "tile",
+      "altitude_note": "1 hex; needles past the ceiling, ~4-5 m slots",
+      "sockets_blender": {},
+      "animated": false,
+      "footprint": {
+        "hex_count": 1,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 12.0,
+          "20": 11.2,
+          "30": 8.5,
+          "40": 4.2
+        },
+        "slots_m": {
+          "5": 0.2,
+          "8": 0.8,
+          "12": 1.0,
+          "16": 1.2,
+          "20": 1.8,
+          "26": 2.8,
+          "30": 3.5,
+          "35": 5.2,
+          "39": 3.2
+        },
+        "solid_top_m": 49.7
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_ridge_pass",
+      "mesh": "SM_Mountain_RidgePass",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/mountains.py",
+      "seed": 4203,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_RidgePass.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_RidgePass.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_RidgePass.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 2626,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        50.0,
+        25.98,
+        60.0
+      ],
+      "top_z_m": 58.0,
+      "pivot": "tile",
+      "altitude_note": "3 hex wall; only gap is the ~6 m notch",
+      "sockets_blender": {
+        "SOCKET_Hex_C": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SOCKET_Hex_L": [
+          -15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_R": [
+          15.0,
+          8.66,
+          0.0
+        ]
+      },
+      "animated": false,
+      "footprint": {
+        "hex_count": 3,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -15.0,
+            8.660254037844386
+          ],
+          [
+            15.0,
+            8.660254037844386
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 37.8,
+          "20": 36.0,
+          "30": 28.2,
+          "40": 13.8
+        },
+        "slots_m": {
+          "5": 7.5,
+          "8": 7.8,
+          "12": 7.5,
+          "16": 7.5,
+          "20": 8.0,
+          "26": 8.8,
+          "30": 9.2,
+          "35": 10.2,
+          "39": 12.0
+        },
+        "solid_top_m": 57.8
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_ridge_arch",
+      "mesh": "SM_Mountain_RidgeArch",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/mountains.py",
+      "seed": 4203,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_RidgeArch.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_RidgeArch.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_RidgeArch.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 2740,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        50.0,
+        25.98,
+        60.0
+      ],
+      "top_z_m": 58.0,
+      "pivot": "tile",
+      "altitude_note": "3 hex wall; under the bridge 4-14 m or over it 20-40 m",
+      "sockets_blender": {
+        "SOCKET_Hex_C": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SOCKET_Hex_L": [
+          -15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_R": [
+          15.0,
+          8.66,
+          0.0
+        ]
+      },
+      "animated": false,
+      "footprint": {
+        "hex_count": 3,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -15.0,
+            8.660254037844386
+          ],
+          [
+            15.0,
+            8.660254037844386
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 37.8,
+          "20": 38.8,
+          "30": 28.2,
+          "40": 13.8
+        },
+        "slots_m": {
+          "5": 7.5,
+          "8": 7.8,
+          "12": 7.5,
+          "16": 0.0,
+          "20": 5.2,
+          "26": 8.8,
+          "30": 9.2,
+          "35": 10.2,
+          "39": 12.0
+        },
+        "solid_top_m": 57.8
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_massif_4hex",
+      "mesh": "SM_Mountain_Massif_4Hex",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/massifs.py",
+      "seed": 4204,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_Massif_4Hex.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_Massif_4Hex.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Massif_4Hex.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 1298,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        50.0,
+        34.64,
+        59.69
+      ],
+      "top_z_m": 57.689,
+      "pivot": "tile",
+      "altitude_note": "4 hex massif; rises past the 40 m ceiling: impassable vertically",
+      "sockets_blender": {
+        "SOCKET_Hex_0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SOCKET_Hex_1": [
+          15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_2": [
+          15.0,
+          -8.66,
+          0.0
+        ],
+        "SOCKET_Hex_3": [
+          30.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animated": false,
+      "footprint": {
+        "hex_count": 4,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            15.0,
+            8.660254037844386
+          ],
+          [
+            15.0,
+            -8.660254037844386
+          ],
+          [
+            30.0,
+            0.0
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            1
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 40.5,
+          "20": 35.8,
+          "30": 30.2,
+          "40": 19.0
+        },
+        "slots_m": {
+          "5": 0.8,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 0.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 57.6
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_range_6hex",
+      "mesh": "SM_Mountain_Range_6Hex",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/massifs.py",
+      "seed": 4205,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_Range_6Hex.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_Range_6Hex.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Range_6Hex.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 1920,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        65.0,
+        34.64,
+        58.91
+      ],
+      "top_z_m": 56.905,
+      "pivot": "tile",
+      "altitude_note": "6 hex massif; rises past the 40 m ceiling: impassable vertically",
+      "sockets_blender": {
+        "SOCKET_Hex_0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SOCKET_Hex_1": [
+          -15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_2": [
+          -15.0,
+          -8.66,
+          0.0
+        ],
+        "SOCKET_Hex_3": [
+          15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_4": [
+          15.0,
+          -8.66,
+          0.0
+        ],
+        "SOCKET_Hex_5": [
+          30.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animated": false,
+      "footprint": {
+        "hex_count": 6,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -15.0,
+            8.660254037844386
+          ],
+          [
+            -15.0,
+            -8.660254037844386
+          ],
+          [
+            15.0,
+            8.660254037844386
+          ],
+          [
+            15.0,
+            -8.660254037844386
+          ],
+          [
+            30.0,
+            0.0
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            1
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 57.0,
+          "20": 51.2,
+          "30": 48.0,
+          "40": 41.0
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 0.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 56.6
+      }
+    },
+    {
+      "asset_id": "obstacle.mountain_massif_7hex",
+      "mesh": "SM_Mountain_Massif_7Hex",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/massifs.py",
+      "seed": 4206,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Mountain_Massif_7Hex.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Mountain_Massif_7Hex.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Massif_7Hex.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 1762,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        50.0,
+        52.02,
+        58.84
+      ],
+      "top_z_m": 56.841,
+      "pivot": "tile",
+      "altitude_note": "7 hex massif; rises past the 40 m ceiling: impassable vertically",
+      "sockets_blender": {
+        "SOCKET_Hex_0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SOCKET_Hex_1": [
+          0.0,
+          -17.32,
+          0.0
+        ],
+        "SOCKET_Hex_2": [
+          -15.0,
+          -8.66,
+          0.0
+        ],
+        "SOCKET_Hex_3": [
+          -15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_4": [
+          0.0,
+          17.32,
+          0.0
+        ],
+        "SOCKET_Hex_5": [
+          15.0,
+          8.66,
+          0.0
+        ],
+        "SOCKET_Hex_6": [
+          15.0,
+          -8.66,
+          0.0
+        ]
+      },
+      "animated": false,
+      "footprint": {
+        "hex_count": 7,
+        "hex_centers_blender": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            -17.3205
+          ],
+          [
+            -15.0,
+            -8.6603
+          ],
+          [
+            -15.0,
+            8.6603
+          ],
+          [
+            0.0,
+            17.3205
+          ],
+          [
+            15.0,
+            8.6603
+          ],
+          [
+            15.0,
+            -8.6603
+          ]
+        ],
+        "hex_axial_unity": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "unity_axis_mapping_verified": false
+      },
+      "flight": {
+        "blocked_width_m": {
+          "8": 42.5,
+          "20": 39.0,
+          "30": 36.0,
+          "40": 30.8
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 0.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 56.8
+      }
+    },
+    {
+      "asset_id": "obstacle.skyscraper_tall",
+      "mesh": "SM_Skyscraper_Tall",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/skyscrapers.py",
+      "seed": 4251,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Skyscraper_Tall.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Skyscraper_Tall.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Skyscraper_Tall.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 420,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall",
+        "M_Glow"
+      ],
+      "size_m_blender_xyz": [
+        14.0,
+        14.32,
+        58.2
+      ],
+      "top_z_m": 58.1,
+      "pivot": "base",
+      "altitude_note": "rises past the 40 m ceiling: steer around",
+      "sockets_blender": {},
+      "animated": false,
+      "flight": {
+        "blocked_width_m": {
+          "8": 10.0,
+          "20": 10.0,
+          "30": 10.0,
+          "40": 10.0
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 0.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 58.1
+      }
+    },
+    {
+      "asset_id": "obstacle.skyscraper_deco",
+      "mesh": "SM_Skyscraper_Deco",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/skyscrapers.py",
+      "seed": 4252,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Skyscraper_Deco.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Skyscraper_Deco.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Skyscraper_Deco.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 570,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        13.8,
+        14.6,
+        53.35
+      ],
+      "top_z_m": 53.25,
+      "pivot": "base",
+      "altitude_note": "rises past the 40 m ceiling: steer around",
+      "sockets_blender": {},
+      "animated": false,
+      "flight": {
+        "blocked_width_m": {
+          "8": 13.5,
+          "20": 13.5,
+          "30": 10.5,
+          "40": 8.5
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 0.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 51.4
+      }
+    },
+    {
+      "asset_id": "obstacle.skyscraper_block",
+      "mesh": "SM_Skyscraper_Block",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/skyscrapers.py",
+      "seed": 4253,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Skyscraper_Block.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Skyscraper_Block.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Skyscraper_Block.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 322,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall"
+      ],
+      "size_m_blender_xyz": [
+        17.0,
+        13.32,
+        31.5
+      ],
+      "top_z_m": 31.4,
+      "pivot": "base",
+      "altitude_note": "blocks Low + Mid; fly over in the High band",
+      "sockets_blender": {},
+      "animated": false,
+      "flight": {
+        "blocked_width_m": {
+          "8": 17.0,
+          "20": 17.0,
+          "30": 4.0,
+          "40": 0.0
+        },
+        "slots_m": {
+          "5": 0.0,
+          "8": 0.0,
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "26": 7.0,
+          "30": 0.0,
+          "35": 0.0,
+          "39": 0.0
+        },
+        "solid_top_m": 31.3
+      }
+    },
+    {
+      "asset_id": "obstacle.skyscraper_twin",
+      "mesh": "SM_Skyscraper_Twin",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/skyscrapers.py",
+      "seed": 4254,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Skyscraper_Twin.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Skyscraper_Twin.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Skyscraper_Twin.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 528,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall",
+        "M_Glow"
+      ],
+      "size_m_blender_xyz": [
+        22.2,
+        8.2,
+        54.7
+      ],
+      "top_z_m": 54.6,
+      "pivot": "base",
+      "altitude_note": "7 m slot: under the bridge (<16 m) or above it (>19.5 m)",
+      "sockets_blender": {},
+      "animated": false,
+      "flight": {
+        "blocked_width_m": {
+          "8": 14.0,
+          "20": 14.0,
+          "30": 14.0,
+          "40": 14.0
+        },
+        "slots_m": {
+          "5": 7.0,
+          "8": 7.0,
+          "12": 7.0,
+          "16": 0.0,
+          "20": 7.0,
+          "26": 7.0,
+          "30": 7.0,
+          "35": 7.0,
+          "39": 7.0
+        },
+        "solid_top_m": 54.6
+      }
+    },
+    {
+      "asset_id": "obstacle.skyscraper_cluster",
+      "mesh": "SM_Skyscraper_Cluster",
+      "kind": "obstacle",
+      "category": "Environment/Obstacles",
+      "recipe": "blender/scripts/obstacles/skyscrapers.py",
+      "seed": 4255,
+      "files": {
+        "blend": "blender/source/Environment/Obstacles/SM_Skyscraper_Cluster.blend",
+        "unity_fbx": "bezi-fall-jam-unity/Assets/_Project/Art/Environment/Obstacles/SM_Skyscraper_Cluster.fbx",
+        "contact_sheet": "docs/assets/images/obstacles_large/SM_Skyscraper_Cluster.jpg"
+      },
+      "validation_passed": true,
+      "triangles": 882,
+      "triangle_budget": 4500,
+      "materials": [
+        "M_Palette_Fall",
+        "M_Glow",
+        "M_Water"
+      ],
+      "size_m_blender_xyz": [
+        17.6,
+        15.24,
+        55.7
+      ],
+      "top_z_m": 55.6,
+      "pivot": "base",
+      "altitude_note": "~4-5 m alleys between towers past the ceiling",
+      "sockets_blender": {},
+      "animated": false,
+      "flight": {
+        "blocked_width_m": {
+          "8": 12.5,
+          "20": 12.5,
+          "30": 12.5,
+          "40": 4.8
+        },
+        "slots_m": {
+          "5": 0.5,
+          "8": 0.5,
+          "12": 0.5,
+          "16": 0.5,
+          "20": 0.5,
+          "26": 0.5,
+          "30": 0.5,
+          "35": 1.5,
+          "39": 1.8
+        },
+        "solid_top_m": 55.6
+      }
+    }
+  ]
+}

@@ -19,6 +19,20 @@
                 </ui:VisualElement>
                 <ui:Slider name="camera-zoom-slider" class="setting__slider" />
             </ui:VisualElement>
+            <ui:VisualElement class="setting">
+                <ui:VisualElement class="setting__header">
+                    <ui:Label text="Music Volume" class="body-text" />
+                    <ui:Label name="music-volume-value" text="50%" class="body-text" />
+                </ui:VisualElement>
+                <ui:Slider name="music-volume-slider" class="setting__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="setting">
+                <ui:VisualElement class="setting__header">
+                    <ui:Label text="SFX Volume" class="body-text" />
+                    <ui:Label name="sfx-volume-value" text="100%" class="body-text" />
+                </ui:VisualElement>
+                <ui:Slider name="sfx-volume-slider" class="setting__slider" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

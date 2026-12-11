@@ -37,6 +37,11 @@ namespace FallIsLife.World
         private const int MaxFillerFailures = 8;
         private const float FillerLateralJitter = 6f;
         private const float FillerAlongJitter = 0.25f;
+        private const float HunterLateralSpread = 0.6f;
+        private const float HunterSegmentMin = 0.25f;
+        private const float HunterSegmentMax = 0.75f;
+        private const float HunterClearance = 10f;
+        private const int HunterPlacementAttempts = 6;
 
         /// <summary>Generates and validates one leg for a seed.</summary>
         public static LegLayout Generate(LegGenerationContext context, int seed)
@@ -114,6 +119,7 @@ namespace FallIsLife.World
                 validator.Analyze(layout.Placements, layout.Metrics, layout.SafePath);
                 AddFillerHazards();
                 RemoveUnreachableRewards();
+                PlaceHunters();
                 ScatterLostGeese();
                 ScatterThermals();
                 ScatterFood();
@@ -544,6 +550,61 @@ namespace FallIsLife.World
                         layout.Metrics.RemovedUnreachable++;
                     }
                 }
+            }
+
+            // ------------------------------------------------------------ hunters
+
+            /// <summary>
+            /// One hunter per hunterLevel pip, spread evenly through the active zone. Hunters only threaten the Low
+            /// band, so they are not given volumes and the validator flies over them: they push the flock up, away
+            /// from low food, rather than blocking a lane.
+            /// </summary>
+            private void PlaceHunters()
+            {
+                HazardDefinition hunter = context.Catalog.hunter;
+                int count = context.Leg.hunterLevel;
+                if (hunter == null || hunter.prefab == null || count <= 0)
+                {
+                    return;
+                }
+                float start = context.ActiveStart;
+                float segment = (context.ActiveEnd - start) / count;
+                float halfWidth = context.Settings.corridorHalfWidth * HunterLateralSpread;
+                for (int i = 0; i < count; i++)
+                {
+                    Vector3 best = Vector3.zero;
+                    float bestClearance = -1f;
+                    for (int attempt = 0; attempt < HunterPlacementAttempts; attempt++)
+                    {
+                        float z = start + segment * (i + RandomRange(HunterSegmentMin, HunterSegmentMax));
+                        Vector3 candidate = new Vector3(RandomRange(-halfWidth, halfWidth), 0f, z);
+                        float clearance = GroundClearance(candidate);
+                        if (clearance > bestClearance)
+                        {
+                            best = candidate;
+                            bestClearance = clearance;
+                        }
+                        if (clearance >= HunterClearance)
+                        {
+                            break;
+                        }
+                    }
+                    AddPlacement(hunter, best, PlacementSource.Fixed, -1);
+                }
+            }
+
+            private float GroundClearance(Vector3 position)
+            {
+                float nearest = float.MaxValue;
+                foreach (Placement placement in layout.Placements)
+                {
+                    if (placement.IsHazard && placement.Definition.groundAnchored)
+                    {
+                        Vector2 delta = new Vector2(placement.Position.x - position.x, placement.Position.z - position.z);
+                        nearest = Mathf.Min(nearest, delta.magnitude);
+                    }
+                }
+                return nearest;
             }
 
             private void ScatterLostGeese()

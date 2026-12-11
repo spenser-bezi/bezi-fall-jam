@@ -46,6 +46,41 @@
 .setting__header { flex-direction: row; justify-content: space-between; }
 .setting__slider { margin: 4px 0 0 0; }
 
+/* Main menu: title floats in the sky band, buttons sit low so the diorama stays visible */
+.menu { justify-content: space-between; align-items: center; padding: 56px 32px 64px 32px; }
+.menu__header { align-items: center; }
+.menu__title {
+    font-size: 128px;
+    color: var(--maple-red);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--chinstrap);
+    text-shadow: 0 6px 0 rgba(90, 64, 50, 0.45);
+    letter-spacing: 2px;
+}
+.menu__tagline {
+    font-size: 32px;
+    color: var(--soil);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 4px rgba(244, 227, 195, 0.9);
+    margin-top: -6px;
+}
+.menu__actions { flex-direction: row; justify-content: center; align-items: center; }
+.menu__button {
+    min-width: 280px;
+    height: 72px;
+    font-size: 30px;
+    margin: 0 14px;
+    border-bottom-width: 6px;
+    border-color: #A4521C;
+    border-radius: 14px;
+}
+.menu__button:hover { background-color: var(--maple-red); border-color: #7E2418; }
+.menu__button--secondary { min-width: 200px; color: var(--soil); background-color: var(--chinstrap); border-color: #C9B48F; }
+.menu__button--secondary:hover { color: var(--chinstrap); background-color: var(--soil); border-color: #3A281E; }
+
 /* Bars */
 .bar { height: 16px; flex-grow: 1; background-color: rgba(0, 0, 0, 0.35); border-radius: 8px; overflow: hidden; min-width: 120px; }
 .bar__fill { height: 100%; width: 50%; background-color: var(--harvest-gold); border-radius: 8px; }
@@ -107,6 +142,8 @@
 .route-card__row { flex-direction: row; align-items: center; justify-content: space-between; margin: 3px 0; }
 .route-card__label { font-size: 15px; color: var(--soil); }
 .route-card__value { font-size: 15px; color: var(--charcoal); -unity-font-style: bold; }
+.route-card__section { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }
+.route-card__section-title { font-size: 13px; color: var(--soil); -unity-font-style: bold; letter-spacing: 1px; margin-bottom: 2px; }
 .route-card__distance-bar { max-width: 90px; height: 10px; margin-left: 8px; }
 .route-card__obstacles { font-size: 13px; color: var(--maple-red); -unity-text-align: middle-right; }
 .route-card__traits { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }

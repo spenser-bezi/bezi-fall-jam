@@ -123,6 +123,16 @@ namespace FallIsLife.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Zoom"",
+                    ""type"": ""Value"",
+                    ""id"": ""a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a54"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -288,6 +298,17 @@ namespace FallIsLife.Input
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b6f"",
+                    ""path"": ""<Mouse>/scroll/y"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Zoom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -557,6 +578,7 @@ namespace FallIsLife.Input
             m_Flight_Steer = m_Flight.FindAction("Steer", throwIfNotFound: true);
             m_Flight_Honk = m_Flight.FindAction("Honk", throwIfNotFound: true);
             m_Flight_Pause = m_Flight.FindAction("Pause", throwIfNotFound: true);
+            m_Flight_Zoom = m_Flight.FindAction("Zoom", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -648,6 +670,7 @@ namespace FallIsLife.Input
         private readonly InputAction m_Flight_Steer;
         private readonly InputAction m_Flight_Honk;
         private readonly InputAction m_Flight_Pause;
+        private readonly InputAction m_Flight_Zoom;
         /// <summary>
         /// Provides access to input actions defined in input action map "Flight".
         /// </summary>
@@ -671,6 +694,10 @@ namespace FallIsLife.Input
             /// Provides access to the underlying input action "Flight/Pause".
             /// </summary>
             public InputAction @Pause => m_Wrapper.m_Flight_Pause;
+            /// <summary>
+            /// Provides access to the underlying input action "Flight/Zoom".
+            /// </summary>
+            public InputAction @Zoom => m_Wrapper.m_Flight_Zoom;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -706,6 +733,9 @@ namespace FallIsLife.Input
                 @Pause.started += instance.OnPause;
                 @Pause.performed += instance.OnPause;
                 @Pause.canceled += instance.OnPause;
+                @Zoom.started += instance.OnZoom;
+                @Zoom.performed += instance.OnZoom;
+                @Zoom.canceled += instance.OnZoom;
             }
 
             /// <summary>
@@ -726,6 +756,9 @@ namespace FallIsLife.Input
                 @Pause.started -= instance.OnPause;
                 @Pause.performed -= instance.OnPause;
                 @Pause.canceled -= instance.OnPause;
+                @Zoom.started -= instance.OnZoom;
+                @Zoom.performed -= instance.OnZoom;
+                @Zoom.canceled -= instance.OnZoom;
             }
 
             /// <summary>
@@ -927,6 +960,13 @@ namespace FallIsLife.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnPause(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Zoom" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnZoom(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

@@ -38,11 +38,22 @@ def parse_arguments():
     return parser.parse_args(argv)
 
 
+def show_palette_colors_in_viewport():
+    """Saved .blend files open in Solid view with texture colors, so the palette shows instead of plain grey."""
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "VIEW_3D":
+                    space.shading.type = "SOLID"
+                    space.shading.color_type = "TEXTURE"
+
+
 def build_asset(spec, seed):
     """Builds one asset in a fresh scene and saves its .blend."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     module = importlib.import_module(spec.module)
     obj = module.build(spec, seed)
+    show_palette_colors_in_viewport()
     paths.ensure_dir(os.path.dirname(spec.blend_path))
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups; recipes are the source of truth
     bpy.ops.wm.save_as_mainfile(filepath=spec.blend_path)

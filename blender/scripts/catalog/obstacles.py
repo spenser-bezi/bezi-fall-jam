@@ -10,6 +10,7 @@ WINDMILL_MODULE = "obstacles.windmill"
 SKY_MODULE = "obstacles.sky"
 PLANE_MODULE = "obstacles.plane"
 SNACK_MODULE = "obstacles.snacks"
+HUNTER_MODULE = "obstacles.hunter"
 
 
 def _obstacle(asset_id, mesh_name, module, seed, animated=False):
@@ -39,6 +40,7 @@ ASSETS = [
     _obstacle("obstacle.storm_cloud", "SM_StormCloud", SKY_MODULE, 4060),
     _obstacle("obstacle.lightning", "SM_Lightning", SKY_MODULE, 4061),
     _obstacle("obstacle.fog_puff", "SM_FogPuff", SKY_MODULE, 4070),
+    _obstacle("obstacle.hunter_blind", "SM_HunterBlind", HUNTER_MODULE, 4080),
     _snack("prop.snack_corn", "SM_Snack_Corn", 4101),
     _snack("prop.snack_apple", "SM_Snack_Apple", 4102),
     _snack("prop.snack_pumpkin", "SM_Snack_Pumpkin", 4103),
