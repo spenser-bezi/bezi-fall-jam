@@ -7,8 +7,9 @@ namespace FallIsLife.World
 {
     /// <summary>
     /// Hunter in a duck blind. Its trigger covers the Low band above the blind: flying Mid or High passes safely.
-    /// Raises the HUD "HUNTERS" warning as the flock approaches. While geese are in range it aims (blinking red
-    /// light), then fires: one goose in range is knocked out of formation (honk to recall it). Limited shots.
+    /// Raises the HUD "HUNTERS" warning as the flock approaches. While geese are in range it picks a goose and aims
+    /// at it (red aim line, blinking light), then fires: that goose is knocked out of formation (honk to recall it).
+    /// HunterShotEffects shows the aim line, tracer, smoke and feathers. Limited shots.
     /// </summary>
     public class HunterBlind : Obstacle
     {
@@ -31,6 +32,7 @@ namespace FallIsLife.World
         [SerializeField] private Light muzzleFlash;
         [SerializeField] private float muzzleFlashIntensity = 12f;
         [SerializeField] private float muzzleFlashDuration = 0.08f;
+        [SerializeField] private HunterShotEffects effects;
 
         private readonly HashSet<GooseAgent> geeseInRange = new HashSet<GooseAgent>();
         private readonly List<GooseAgent> shotCandidates = new List<GooseAgent>();
@@ -41,6 +43,7 @@ namespace FallIsLife.World
         private bool hasWarned;
         private bool hadGeeseInRange;
         private float lastCalloutTime = float.NegativeInfinity;
+        private GooseAgent aimTarget;
 
         private void Start()
         {
@@ -74,6 +77,7 @@ namespace FallIsLife.World
                     {
                         state = HunterState.Aiming;
                         stateTimer = aimDuration;
+                        aimTarget = PickVictim();
                     }
                     break;
                 case HunterState.Aiming:
@@ -122,8 +126,18 @@ namespace FallIsLife.World
             {
                 // The flock climbed or slipped out of range before the shot: stand down.
                 SetLight(aimLight, 0f);
+                effects?.HideAim();
+                aimTarget = null;
                 state = HunterState.Idle;
                 return;
+            }
+            if (aimTarget == null || !geeseInRange.Contains(aimTarget))
+            {
+                aimTarget = PickVictim();  // the target left range: swing to another goose
+            }
+            if (aimTarget != null)
+            {
+                effects?.ShowAim(aimTarget.transform.position);
             }
 
             stateTimer -= Time.deltaTime;
@@ -147,7 +161,9 @@ namespace FallIsLife.World
             SetLight(muzzleFlash, muzzleFlashIntensity);
             GameEvents.RaiseHunterShot(transform.position);
 
-            GooseAgent victim = PickVictim();
+            GooseAgent victim = aimTarget != null && geeseInRange.Contains(aimTarget) ? aimTarget : PickVictim();
+            aimTarget = null;
+            effects?.PlayShot(victim != null ? victim.transform.position : (Vector3?)null);
             if (victim != null)
             {
                 victim.OnObstacleHit(this);

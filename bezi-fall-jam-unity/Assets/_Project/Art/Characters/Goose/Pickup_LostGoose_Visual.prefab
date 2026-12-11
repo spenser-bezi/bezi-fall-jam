@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6671178130290757211}
+  - component: {fileID: 3632540063809587443}
   m_Layer: 0
   m_Name: Pickup_LostGoose_Visual
   m_TagString: Untagged
@@ -33,6 +34,26 @@ Transform:
   - {fileID: 8213261618678689336}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3632540063809587443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674283000914237558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c79be8789e2244259cb78b2327c1755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.GooseLook
+  body: {fileID: 2035267330047978580}
+  plumageVariants:
+  - {fileID: 2100000, guid: 08f74365f263e49d881dc5607d5b7df2, type: 2}
+  - {fileID: 2100000, guid: 52fd8ce21d2b04311a7e93c7735072a6, type: 2}
+  - {fileID: 2100000, guid: 756f697a64972448aabcf8816c82d44c, type: 2}
+  - {fileID: 2100000, guid: 4b5edb4dce9074ff789fb903155130a9, type: 2}
+  - {fileID: 2100000, guid: fd9fa537d227242e38de47e1da61db1b, type: 2}
+  - {fileID: 2100000, guid: a8fa542a075434dc683c30fb848045e7, type: 2}
 --- !u!1 &7898303346767797639
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,5 +212,10 @@ PrefabInstance:
 --- !u!4 &119598601569735298 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 078a1bf3b9a39473c853e0d12609176b, type: 3}
+  m_PrefabInstance: {fileID: 442020399447799145}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &2035267330047978580 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1881633746926983485, guid: 078a1bf3b9a39473c853e0d12609176b, type: 3}
   m_PrefabInstance: {fileID: 442020399447799145}
   m_PrefabAsset: {fileID: 0}
