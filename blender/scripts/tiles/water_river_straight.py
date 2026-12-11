@@ -9,7 +9,7 @@ from tiles import water_river_common as river
 
 SOCKET_SIDES = (0, 3)
 CONTROL_LENGTH = 3.0
-MEANDER = 1.2
+MEANDER = 2.0
 BRIDGE_ARC_FRACTION = 0.5
 BRIDGE_WIDTH = 1.3
 BRIDGE_BANK_MARGIN = 1.4

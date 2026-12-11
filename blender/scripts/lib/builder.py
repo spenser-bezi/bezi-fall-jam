@@ -5,6 +5,7 @@ from mathutils import Vector
 from . import materials
 
 SWAY_ATTRIBUTE = "Col"
+FLOW_UV_LAYER = "FlowUV"  # 2nd UV set (Unity UV1): water flow in Unity object space (x, z); 0 = still water
 RING_ATTRIBUTE = "bz_ring"
 NOT_GROUND_RING = -1
 
@@ -17,6 +18,7 @@ class MeshBuilder:
         self.vertices = []
         self.vertex_sway = []
         self.vertex_ring = []
+        self.vertex_flow = []
         self.faces = []
 
     def material_index(self, name):
@@ -25,11 +27,16 @@ class MeshBuilder:
             self.material_names.append(name)
         return self.material_names.index(name)
 
-    def add_vertex(self, position, sway=0.0, ring=NOT_GROUND_RING):
-        """Adds a vertex and returns its index. ring marks hex ground lattice verts for validation."""
+    def add_vertex(self, position, sway=0.0, ring=NOT_GROUND_RING, flow=(0.0, 0.0)):
+        """Adds a vertex and returns its index. ring marks hex ground lattice verts for validation.
+
+        flow is a Blender-space (x, y) water flow vector (length = relative speed); it is written to the
+        FlowUV layer in Unity object space. The FBX export (forward -Z, up Y, baked) maps Blender (x, y, z) to
+        Unity (x, z, y), so the ground-plane vector keeps its components."""
         self.vertices.append(Vector(position))
         self.vertex_sway.append(sway)
         self.vertex_ring.append(ring)
+        self.vertex_flow.append((float(flow[0]), float(flow[1])))
         return len(self.vertices) - 1
 
     def add_face(self, indices, material, uvs):
@@ -38,12 +45,15 @@ class MeshBuilder:
             uvs = [uvs] * len(indices)
         self.faces.append((tuple(indices), self.material_index(material), [tuple(uv) for uv in uvs]))
 
-    def add_part(self, part, matrix, material, uv_for_face, sway_for_vertex=None):
-        """Adds a shapes.Part transformed by matrix. uv_for_face(face_index, local_centroid) -> uv."""
+    def add_part(self, part, matrix, material, uv_for_face, sway_for_vertex=None, flows=None):
+        """Adds a shapes.Part transformed by matrix. uv_for_face(face_index, local_centroid) -> uv.
+
+        flows optionally gives one Blender-space (x, y) flow vector per part vertex (see add_vertex)."""
         base = len(self.vertices)
-        for local in part.vertices:
+        for index, local in enumerate(part.vertices):
             sway = sway_for_vertex(local) if sway_for_vertex else 0.0
-            self.add_vertex(matrix @ local, sway=max(0.0, min(1.0, sway)))
+            flow = flows[index] if flows is not None else (0.0, 0.0)
+            self.add_vertex(matrix @ local, sway=max(0.0, min(1.0, sway)), flow=flow)
         for face_index, face in enumerate(part.faces):
             centroid = Vector((0.0, 0.0, 0.0))
             for index in face:
@@ -63,6 +73,16 @@ class MeshBuilder:
         uv_layer = mesh.uv_layers.new(name="UVMap")
         flat_uvs = [component for face in self.faces for uv in face[2] for component in uv]
         uv_layer.data.foreach_set("uv", flat_uvs)
+        if materials.WATER_MATERIAL in self.material_names:
+            flow_layer = mesh.uv_layers.new(name=FLOW_UV_LAYER)
+            flow_uvs = []
+            for face in self.faces:
+                for index in face[0]:
+                    fx, fy = self.vertex_flow[index]
+                    flow_uvs.extend((fx, fy))
+            flow_layer.data.foreach_set("uv", flow_uvs)
+            mesh.uv_layers.active = uv_layer
+            uv_layer.active_render = True
         mesh.polygons.foreach_set("material_index", [face[1] for face in self.faces])
         mesh.polygons.foreach_set("use_smooth", [False] * len(self.faces))
 

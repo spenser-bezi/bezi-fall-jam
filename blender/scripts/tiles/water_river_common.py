@@ -20,7 +20,8 @@ from props import kit
 from tiles import water_common
 
 LEAD_LENGTH = 2.6
-BEZIER_SAMPLES = 18
+BEZIER_SAMPLES = 28
+DEFAULT_MEANDER = 1.0
 RIBBON_STEP = 1.0
 TANGENT_PROBE = 0.5
 DEFAULT_BULGE = 0.18
@@ -202,30 +203,40 @@ class RiverChannel:
         count = max(1, math.ceil((arc_end - arc_start) / RIBBON_STEP))
         return [arc_start + (arc_end - arc_start) * k / count for k in range(count + 1)]
 
-    def add_water(self, builder, arc_start=0.0, arc_end=None):
-        """Adds the M_Water ribbon and the two ShoreFoam strips between two arc lengths."""
+    def add_water(self, builder, arc_start=0.0, arc_end=None, flow_sign=1.0, fade_end=None):
+        """Adds the M_Water ribbon and the two ShoreFoam strips between two arc lengths.
+
+        The ribbon carries flow along the centerline (flow_sign -1 flows toward the start). fade_end, if set,
+        ramps the flow to 0 over the last fade_end metres (where the river opens into a pond)."""
         arcs = self.ribbon_arcs(arc_start, arc_end)
-        water, foam_left, foam_right = [], [], []
+        end = arcs[-1]
+        water, foam_left, foam_right, flows = [], [], [], []
         for arc in arcs:
             center, left, scale = self.cross_section(arc)
             level_water = Vector((0.0, 0.0, edge_sockets.WATER_LEVEL))
             level_foam = Vector((0.0, 0.0, edge_sockets.FOAM_LEVEL))
             water.append((center - left * (edge_sockets.WATER_HALF_WIDTH * scale) + level_water,
                           center + left * (edge_sockets.WATER_HALF_WIDTH * scale) + level_water))
+            strength = flow_sign / scale
+            if fade_end:
+                strength *= max(0.0, min(1.0, (end - arc) / fade_end))
+            forward = self.centerline.direction(arc) * strength
+            flows += [(forward.x, forward.y)] * 2
             foam_left.append((center + left * (edge_sockets.FOAM_INNER_HALF_WIDTH * scale) + level_foam,
                               center + left * (edge_sockets.FOAM_OUTER_HALF_WIDTH * scale) + level_foam))
             foam_right.append((center - left * (edge_sockets.FOAM_OUTER_HALF_WIDTH * scale) + level_foam,
                                center - left * (edge_sockets.FOAM_INNER_HALF_WIDTH * scale) + level_foam))
-        _add_strip(builder, water, materials.WATER_MATERIAL, palette.flat_uv("LakeTeal"))
+        _add_strip(builder, water, materials.WATER_MATERIAL, palette.flat_uv("LakeTeal"), flows)
         for strip in (foam_left, foam_right):
             _add_strip(builder, strip, materials.PALETTE_MATERIAL, palette.flat_uv("ShoreFoam"))
 
 
-def _add_strip(builder, rows, material, uv):
+def _add_strip(builder, rows, material, uv, flows=None):
     """Adds quads between consecutive (right, left) vertex pairs (right -> left is +90 deg of the flow)."""
     vertices = [v for row in rows for v in row]
     faces = [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(len(rows) - 1)]
-    builder.add_part(shapes.Part(vertices, faces), Matrix.Identity(4), material, lambda face, centroid: uv)
+    builder.add_part(shapes.Part(vertices, faces), Matrix.Identity(4), material, lambda face, centroid: uv,
+                     flows=flows)
 
 
 def scatter_land_decor(builder, rng, height, land_ok, tree_count, bush_count, rock_count, blockers=()):

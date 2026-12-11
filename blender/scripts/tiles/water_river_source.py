@@ -19,7 +19,8 @@ POND_WOBBLE = 0.14
 POND_DEPTH = 0.7
 LEAD_CONTROL = 2.4
 POND_APPROACH = 2.6
-MEANDER_RANGE = 1.6
+MEANDER_RANGE = 2.2
+WIGGLE = 1.0
 END_SEARCH_STEP = 0.05
 MOUTH_INSET = 0.15
 REED_ARC_FRACTIONS = (0.25, 0.5)
@@ -46,6 +47,12 @@ def build(spec, seed):
     side_offset = Vector((-inward.y, inward.x, 0.0)) * rng.uniform(-MEANDER_RANGE, MEANDER_RANGE)
     curve = river.cubic_bezier(lead, lead + inward * LEAD_CONTROL,
                                pond.center - inward * POND_APPROACH + side_offset, pond.center, river.BEZIER_SAMPLES)
+    chord = curve[-1] - curve[0]
+    normal = Vector((-chord.y, chord.x, 0.0)).normalized()
+    wiggle = WIGGLE * rng.choice((-1.0, 1.0))
+    for k, point in enumerate(curve):
+        u = k / (len(curve) - 1)
+        point += normal * (wiggle * math.sin(2.0 * math.pi * u) * math.sin(math.pi * u))
     centerline = river.Centerline([mid] + curve)
     channel = river.RiverChannel(centerline, socket_at_end=False)
 
@@ -79,7 +86,7 @@ def build(spec, seed):
         return channel.snap(position)
 
     def decorate(builder):
-        channel.add_water(builder, 0.0, arc_end)
+        channel.add_water(builder, 0.0, arc_end, flow_sign=-1.0, fade_end=1.5)  # spring: flows out to the socket
         pond.add_water(builder, (mouth_wedge[0], mouth_wedge[1], [mouth_left, mouth_right]))
         pond.add_foam(builder, mouth_wedge)
         river.add_bank_reeds(builder, rng, channel, height,
