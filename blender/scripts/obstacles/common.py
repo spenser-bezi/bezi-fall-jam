@@ -1,7 +1,9 @@
 """Shared helpers for obstacle and snack recipes: low-poly geometry, painting, sockets, spin clips and rules.
 
-Axis conventions (Art Workflow 3.5): Blender -Y exports as Unity +Z (flight direction), Blender Z is up.
-Flocks approach from Blender +Y, so faces that the geese see first point toward +Y.
+Axis conventions: Blender +Y exports as Unity +Z (the flight direction) and Blender Z is up; checked in Unity, an
+empty at Blender (x, y, z) lands at Unity (x, z, y). The flock flies toward +Z, so it approaches from Blender -Y: faces
+the geese see first should point toward -Y. (This note used to say the opposite; models built from it, like the
+plane, face backwards in Unity unless their prefab turns them 180 degrees.)
 """
 import math
 from dataclasses import dataclass, field

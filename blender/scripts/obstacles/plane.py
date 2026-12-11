@@ -1,6 +1,7 @@
 """Low-flying crop-duster (GDD 5.8 High band, sometimes Mid): SM_Plane body + separate SM_Plane_Prop.
 
-The body faces Blender -Y (Unity +Z) with its pivot at the bounds center and marks the spinner with the
+The body faces Blender -Y (Unity -Z, see the axis note in common.py; Obstacle_Plane turns its Visual 180 degrees so
+the nose leads) with its pivot at the bounds center and marks the spinner with the
 SOCKET_Propeller child empty. The propeller pivots at the spinner base and spins about Blender Y (Unity Z) with the
 looping A_Plane_PropSpin take. Gameplay code yaws the whole plane to cross the corridor.
 """
