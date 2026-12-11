@@ -1,8 +1,9 @@
 """Hex tile standard: flat-top hex math and the shared base ground (rim, edge band, skirt).
 
-Blender space: Z up, corners on +/-X. Unity mapping (to confirm with the orientation test):
-Blender (x, y) -> Unity (-x, -y), so Unity +Z (flight direction, side 0) is Blender -Y.
-Side indices run clockwise seen from above: 0 = Unity +Z, 1 = NE, 2 = SE, 3 = -Z, 4 = SW, 5 = NW.
+Blender space: Z up, corners on +/-X. Unity mapping (confirmed in-editor from the EDGE_* markers of the
+exported FBX: forward -Z, up Y, baked space transform, identity root): Blender (x, y, z) -> Unity (x, z, y).
+So side 0 (Blender -Y) is Unity -Z, and side indices run clockwise seen from above:
+0 = Unity -Z (S), 1 = SW, 2 = NW, 3 = +Z (N), 4 = NE, 5 = SE. A Unity yaw of +60 moves local side k to k + 1.
 """
 import math
 

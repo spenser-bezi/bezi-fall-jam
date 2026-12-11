@@ -1,0 +1,9033 @@
+{
+ "description": "Lake kit lookup. Key = edge code of a lake tile in world space: one letter per side, side 0 = Unity -Z, then clockwise seen from above (the FBX maps Blender (x, y, z) to Unity (x, z, y)). L = land, W = neighbour is also a lake tile, R = neighbour is a river tile with a socket on this edge. Spawn one of 'meshes' with localEulerAngles.y = 60 * yawSteps[i] (any listed step works; pick randomly for variety). Pick the mesh with the matching 'weights' (plain tile 4, islands 2, other alternates 1). 'exact' is false when extra river inlets were dropped to the nearest available mesh.",
+ "lakeTiles": {
+  "LLLLLL": {
+   "canonical": "LLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_LLLLLL",
+    "SM_Tile_Lake_A",
+    "SM_Tile_Lake_B"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "LLLLLR": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLLLLW": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLLLRL": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLLRW": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLLLWL": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLLWR": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLLWW": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLRLL": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLRLW": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLLRRW": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLLRWL": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLRWR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLRWW": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLLWLL": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWLR": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWLW": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWRL": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWRW": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWWL": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWWR": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLLWWW": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRLLL": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLRLLW": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLRLRW": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLRLWL": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRLWR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRLWW": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRRLW": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLRRRW": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LLRRWL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRRWR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRRWW": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLRWLL": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWLW": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWRW": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWWL": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWWR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLRWWW": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LLWLLL": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLLR": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLLW": {
+   "canonical": "WLLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2,
+    5
+   ]
+  },
+  "LLWLRL": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLRR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLRW": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLWL": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWLWR": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLWLWW": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLWRLL": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRLW": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRRW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRWL": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRWR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWRWW": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LLWWLL": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWLR": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWLW": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWRL": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWRR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWRW": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWWL": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWWR": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LLWWWW": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRLLLL": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LRLLLW": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRLLRW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRLLWL": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLLWR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLLWW": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLRLW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRLRRW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRLRWL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLRWR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLRWW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRLWLL": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWLW": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWRW": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWWL": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWWR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRLWWW": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRLLW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRRLRW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRRLWL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRLWR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRLWW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRRLW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRRRRW": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRRRWL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRRWR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRRWW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRRWLL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWLW": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWRW": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWWL": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWWR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRRWWW": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LRWLLL": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLLW": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRWLRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLRW": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRWLWL": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLWR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWLWW": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRWRLL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRLW": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRWRRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRRW": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LRWRWL": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRWR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWRWW": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LRWWLL": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWLR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWLW": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWRL": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWRR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWRW": {
+   "canonical": "WWLWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWWL": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWWR": {
+   "canonical": "WWWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LRWWWW": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "LWLLLL": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLLLR": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLLLW": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LWLLRL": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLLRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLLRW": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LWLLWL": {
+   "canonical": "WLLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1,
+    4
+   ]
+  },
+  "LWLLWR": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LWLLWW": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LWLRLL": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRLR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRLW": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LWLRRL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRRR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRRW": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "LWLRWL": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRWR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLRWW": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LWLWLL": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLWLR": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWLWLW": {
+   "canonical": "WLWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1,
+    3,
+    5
+   ]
+  },
+  "LWLWRL": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWLWRR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWLWRW": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWLWWL": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWLWWR": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWLWWW": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWRLLL": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLLW": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLWL": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLWR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRLWW": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LWRRLL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRLW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRWL": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRWR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRRWW": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "LWRWLL": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWLR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWLW": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWRL": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWRR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWRW": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWRWWL": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWRWWR": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWRWWW": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "LWWLLL": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLLR": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLLW": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLRL": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLRR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLRW": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLWL": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLWR": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWLWW": {
+   "canonical": "WWLWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWWL",
+    "SM_Tile_Lake_WWLWWL_Island",
+    "SM_Tile_Lake_WWLWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    2
+   ],
+   "yawSteps": [
+    1,
+    4
+   ]
+  },
+  "LWWRLL": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRLR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRLW": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRRL": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRRR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRRW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRWL": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRWR": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWRWW": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWLL": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWLR": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWLW": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWRL": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWRR": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWRW": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWWL": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWWR": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "LWWWWW": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RLLLLL": {
+   "canonical": "RLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_River_Source"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "RLLLLW": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLLRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLLWL": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLLWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLLWW": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLRLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLRRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLRWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLRWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLRWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLLWLL": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWLR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWLW": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLWRL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLLWWL": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWWR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLLWWW": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRLLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRLRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRLWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRLWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRLWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRRLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRRRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRRWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRRWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRRWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLRWLL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWLR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWLW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRWRL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLRWWL": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWWR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLRWWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RLWLLL": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLLW": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLWLRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLRW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLWLWL": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWLWW": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLWRLL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRLW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLWRRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRRW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RLWRWL": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWRWW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RLWWLL": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWLR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWLW": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWRL": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWRR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWRW": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWWL": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWWR": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RLWWWW": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRLLLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLLRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLLWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLLWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLLWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLRLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLRRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLRWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLRWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLRWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRLWLL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWLR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWLW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLWRL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRLWWL": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWWR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRLWWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRLLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRLRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRLWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRLWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRLWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRRLW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRRRW": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRRWL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRRWR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRRWW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRRWLL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWLR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWLW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRWRL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWRW": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRRWWL": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWWR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRRWWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RRWLLL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLLW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRWLRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLRW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRWLWL": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWLWW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRWRLL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRLR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRLW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRWRRL": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRRW": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RRWRWL": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWRWW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RRWWLL": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWLR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWLW": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWRL": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWRR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWRW": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWWL": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWWR": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RRWWWW": {
+   "canonical": "WWWWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "RWLLLL": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLLLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLLLW": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLLRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLLRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLLRW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLLWL": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLLWR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLLWW": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLRLL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLRLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLRLW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLRRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLRRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLRRW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLRWL": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLRWR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLRWW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWLWLL": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLWLR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLWLW": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLWRL": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLWRR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWLWRW": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWLWWL": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWLWWR": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWLWWW": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWRLLL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRLLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRLLW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRLRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRLRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRLRW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRLWL": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRLWR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRLWW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRRLL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRRLR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRRLW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRRRL": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRRRR": {
+   "canonical": "WLLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRRRW": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRRWL": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRRWR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRRWW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWRWLL": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRWLR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRWLW": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRWRL": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRWRR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWRWRW": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "RWRWWL": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWRWWR": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWRWWW": {
+   "canonical": "WWWRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "RWWLLL": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLLR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLLW": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLRL": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLRR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLRW": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLWL": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLWR": {
+   "canonical": "WWLWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWLWW": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWWRLL": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRLR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRLW": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRRL": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRRR": {
+   "canonical": "WWLLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRRW": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRWL": {
+   "canonical": "WWLWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRWR": {
+   "canonical": "WWLWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWRWW": {
+   "canonical": "WWRWWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "RWWWLL": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWLR": {
+   "canonical": "WWWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWLW": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWRL": {
+   "canonical": "WWWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWRR": {
+   "canonical": "WWWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWRW": {
+   "canonical": "WWWLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWWL": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWWR": {
+   "canonical": "WWWWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "RWWWWW": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    1
+   ]
+  },
+  "WLLLLL": {
+   "canonical": "WLLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLL",
+    "SM_Tile_Lake_WLLLLL_Dock",
+    "SM_Tile_Lake_WLLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLLLR": {
+   "canonical": "WLLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLLLW": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLLRL": {
+   "canonical": "WLLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLLRR": {
+   "canonical": "WLLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLLRW": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLLWL": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLLWR": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLLWW": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLRLL": {
+   "canonical": "WLLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLRLR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLRLW": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLRRL": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLRRR": {
+   "canonical": "WLLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLLRRW": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLRWL": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLRWR": {
+   "canonical": "WLWLLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLRWW": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLLWLL": {
+   "canonical": "WLLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0,
+    3
+   ]
+  },
+  "WLLWLR": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLLWLW": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLWRL": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLLWRR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLLWRW": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLLWWL": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLLWWR": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLLWWW": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLRLLL": {
+   "canonical": "WLRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRLLR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRLLW": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRLRL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRLRR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRLRW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRLWL": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRLWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRLWW": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRRLL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRRLR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRRLW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRRRL": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRRRR": {
+   "canonical": "WLRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRRRW": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRRWL": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRRWR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRRWW": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLRWLL": {
+   "canonical": "WLRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRWLR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRWLW": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRWRL": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRWRR": {
+   "canonical": "WLRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLRWRW": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLRWWL": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLRWWR": {
+   "canonical": "WWLWLR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLRWWW": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WLWLLL": {
+   "canonical": "WLWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLWLLR": {
+   "canonical": "WLWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLWLLW": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLWLRL": {
+   "canonical": "WLWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLWLRR": {
+   "canonical": "WLWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WLWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WLWLRW": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLWLWL": {
+   "canonical": "WLWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WLWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0,
+    2,
+    4
+   ]
+  },
+  "WLWLWR": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLWLWW": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLWRLL": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRLR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRLW": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLWRRL": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRRR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRRW": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WLWRWL": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRWR": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWRWW": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WLWWLL": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWLR": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWLW": {
+   "canonical": "WWLWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWWL",
+    "SM_Tile_Lake_WWLWWL_Island",
+    "SM_Tile_Lake_WWLWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    2
+   ],
+   "yawSteps": [
+    2,
+    5
+   ]
+  },
+  "WLWWRL": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWRR": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWRW": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWWL": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWWR": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WLWWWW": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRLLLL": {
+   "canonical": "WRLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLLW": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLLRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLRW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLLWL": {
+   "canonical": "WRLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLWR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLLWW": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRLRLL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRLW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLRRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRRW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLRWL": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRWR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLRWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRLWLL": {
+   "canonical": "WRLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLWLR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLWLW": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLWRL": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLWRR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRLWRW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRLWWL": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRLWWR": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRLWWW": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRRLLL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLLW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRLRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLRW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRLWL": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLWR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRLWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRRRLL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRLR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRLW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRRRL": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRRR": {
+   "canonical": "WRLLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRRW": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRRWL": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRWR": {
+   "canonical": "WRLLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRRWW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRRWLL": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRWLR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRWLW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRWRL": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRWRR": {
+   "canonical": "WRLWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRRWRW": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRRWWL": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRRWWR": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRRWWW": {
+   "canonical": "WWWWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WRWLLL": {
+   "canonical": "WRWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLLR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLLW": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWLRL": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLRR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLRW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWLWL": {
+   "canonical": "WRWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLWR": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWLWW": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRWRLL": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRLR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRLW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWRRL": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRRR": {
+   "canonical": "WRWLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRRW": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWRWL": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRWR": {
+   "canonical": "WRWLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WRWLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WRWRWW": {
+   "canonical": "WWWRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WRWWLL": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWLR": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWLW": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWWRL": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWRR": {
+   "canonical": "WWLLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWRW": {
+   "canonical": "WWRWWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WRWWWL": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWWR": {
+   "canonical": "WWWLWR",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WRWWWW": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    2
+   ]
+  },
+  "WWLLLL": {
+   "canonical": "WWLLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLL",
+    "SM_Tile_Lake_WWLLLL_Dock",
+    "SM_Tile_Lake_WWLLLL_Point",
+    "SM_Tile_Lake_WWLLLL_Marsh"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLLR": {
+   "canonical": "WWLLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLLW": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLLRL": {
+   "canonical": "WWLLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLRR": {
+   "canonical": "WWLLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLRW": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLLWL": {
+   "canonical": "WWLLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLWR": {
+   "canonical": "WWLLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLLWW": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWLRLL": {
+   "canonical": "WWLRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRLR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRLW": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLRRL": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRRR": {
+   "canonical": "WWLRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRRW": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLRWL": {
+   "canonical": "WWLRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRWR": {
+   "canonical": "WWLRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLRWW": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWLWLL": {
+   "canonical": "WWLWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLWLR": {
+   "canonical": "WWLWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLWLW": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLWRL": {
+   "canonical": "WWLWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLWRR": {
+   "canonical": "WWLWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWLWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWLWRW": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWLWWL": {
+   "canonical": "WWLWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWLWWL",
+    "SM_Tile_Lake_WWLWWL_Island",
+    "SM_Tile_Lake_WWLWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    2
+   ],
+   "yawSteps": [
+    0,
+    3
+   ]
+  },
+  "WWLWWR": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WWLWWW": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WWRLLL": {
+   "canonical": "WWRLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLLR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLLW": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRLRL": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLRR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLRW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRLWL": {
+   "canonical": "WWRLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLWR": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRLWW": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWRRLL": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRLR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRLW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRRRL": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRRR": {
+   "canonical": "WWRLLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRRW": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRRWL": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRWR": {
+   "canonical": "WWRLWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRLWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRRWW": {
+   "canonical": "WWWWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWRWLL": {
+   "canonical": "WWRWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWLR": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWLW": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRWRL": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWRR": {
+   "canonical": "WWRWLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWRW": {
+   "canonical": "WWWRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWRWWL": {
+   "canonical": "WWRWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWWR": {
+   "canonical": "WWRWWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWRWWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWRWWW": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    3
+   ]
+  },
+  "WWWLLL": {
+   "canonical": "WWWLLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLL",
+    "SM_Tile_Lake_WWWLLL_Dock",
+    "SM_Tile_Lake_WWWLLL_Point",
+    "SM_Tile_Lake_WWWLLL_Marsh",
+    "SM_Tile_Lake_WWWLLL_Island"
+   ],
+   "weights": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLLR": {
+   "canonical": "WWWLLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLLW": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWLRL": {
+   "canonical": "WWWLRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLRR": {
+   "canonical": "WWWLRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWLRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLRW": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWLWL": {
+   "canonical": "WWWLWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWL",
+    "SM_Tile_Lake_WWWLWL_Island"
+   ],
+   "weights": [
+    4,
+    2
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLWR": {
+   "canonical": "WWWLWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWLWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWLWW": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWWRLL": {
+   "canonical": "WWWRLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRLR": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRLW": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWRRL": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRRR": {
+   "canonical": "WWWRLL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRLL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRRW": {
+   "canonical": "WWWWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWRWL": {
+   "canonical": "WWWRWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRWR": {
+   "canonical": "WWWRWL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWRWL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWRWW": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    4
+   ]
+  },
+  "WWWWLL": {
+   "canonical": "WWWWLL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLL",
+    "SM_Tile_Lake_WWWWLL_Dock",
+    "SM_Tile_Lake_WWWWLL_Island",
+    "SM_Tile_Lake_WWWWLL_Marsh",
+    "SM_Tile_Lake_WWWWLL_Isles"
+   ],
+   "weights": [
+    4,
+    1,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWLR": {
+   "canonical": "WWWWLR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWLR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWLW": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWWRL": {
+   "canonical": "WWWWRL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWRR": {
+   "canonical": "WWWWRL",
+   "exact": false,
+   "meshes": [
+    "SM_Tile_Lake_WWWWRL"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWRW": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    5
+   ]
+  },
+  "WWWWWL": {
+   "canonical": "WWWWWL",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWL",
+    "SM_Tile_Lake_WWWWWL_Island",
+    "SM_Tile_Lake_WWWWWL_Point",
+    "SM_Tile_Lake_WWWWWL_Marsh",
+    "SM_Tile_Lake_WWWWWL_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWWR": {
+   "canonical": "WWWWWR",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWR"
+   ],
+   "weights": [
+    4
+   ],
+   "yawSteps": [
+    0
+   ]
+  },
+  "WWWWWW": {
+   "canonical": "WWWWWW",
+   "exact": true,
+   "meshes": [
+    "SM_Tile_Lake_WWWWWW",
+    "SM_Tile_Lake_WWWWWW_Island",
+    "SM_Tile_Lake_WWWWWW_Marsh",
+    "SM_Tile_Lake_WWWWWW_Isles"
+   ],
+   "weights": [
+    4,
+    2,
+    1,
+    2
+   ],
+   "yawSteps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "riverTiles": {
+  "RLLRLL": {
+   "canonical": "RLLRLL",
+   "meshes": [
+    "SM_Tile_River_Straight"
+   ]
+  },
+  "RLRLLL": {
+   "canonical": "RLRLLL",
+   "meshes": [
+    "SM_Tile_River_Bend"
+   ]
+  },
+  "RLRLRL": {
+   "canonical": "RLRLRL",
+   "meshes": [
+    "SM_Tile_River_RLRLRL"
+   ]
+  },
+  "RRLLLL": {
+   "canonical": "RRLLLL",
+   "meshes": [
+    "SM_Tile_River_RRLLLL"
+   ]
+  },
+  "RRLRLL": {
+   "canonical": "RRLRLL",
+   "meshes": [
+    "SM_Tile_River_RRLRLL"
+   ]
+  }
+ },
+ "rotationRule": "local side k ends up on world side (k + yawSteps) % 6 for a +60*yawSteps degree yaw",
+ "sideOrder": "0=-Z (S), 1=SW, 2=NW, 3=+Z (N), 4=NE, 5=SE (tile-local; Unity yaw 0)"
+}
