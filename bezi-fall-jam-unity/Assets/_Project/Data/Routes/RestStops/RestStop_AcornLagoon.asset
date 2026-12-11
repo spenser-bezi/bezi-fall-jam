@@ -22,7 +22,7 @@ MonoBehaviour:
   nextStops:
   - {fileID: 11400000, guid: 00fae10b8e50a4b64b4357fce45f7fc8, type: 2}
   leg:
-    distanceMeters: 2200
+    distanceMeters: 440
     windSpeed: 2
     weather: 1
     hazardLevel: 2

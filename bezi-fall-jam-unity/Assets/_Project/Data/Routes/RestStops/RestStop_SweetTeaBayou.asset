@@ -21,7 +21,7 @@ MonoBehaviour:
   recruitsOnArrival: 0
   nextStops: []
   leg:
-    distanceMeters: 2200
+    distanceMeters: 440
     windSpeed: 0
     weather: 1
     hazardLevel: 3

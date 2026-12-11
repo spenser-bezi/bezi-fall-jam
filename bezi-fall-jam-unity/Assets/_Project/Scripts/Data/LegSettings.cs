@@ -13,7 +13,7 @@ namespace FallIsLife.Data
         public const int MinRating = 1;
         public const int MaxRating = 3;
 
-        [Min(0f)] public float distanceMeters = 1500f;
+        [Min(0f)] public float distanceMeters = 300f;
         [Tooltip("Signed m/s along the forward axis. Positive = tailwind, negative = headwind.")]
         public float windSpeed;
         public WeatherType weather = WeatherType.Clear;

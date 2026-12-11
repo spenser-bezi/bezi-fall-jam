@@ -23,7 +23,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 78e10f7b1d62d485b9a51d8f5da01c8d, type: 2}
   - {fileID: 11400000, guid: 980cda115d7bd42238fda211181c0476, type: 2}
   leg:
-    distanceMeters: 2000
+    distanceMeters: 400
     windSpeed: 4
     weather: 1
     hazardLevel: 2
