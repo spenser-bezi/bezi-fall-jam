@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FallIsLife.Audio;
 using FallIsLife.Core;
 using FallIsLife.Flight;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace FallIsLife.UI
 {
-    /// <summary>Pause overlay during Flight: Resume, return to the Main Menu, or adjust the camera angle and zoom.</summary>
+    /// <summary>Pause overlay during Flight: Resume, return to the Main Menu, or adjust camera angle/zoom and music/SFX volume.</summary>
     public class PauseMenu : UIScreen
     {
         private const string OverlayName = "pause-overlay";
@@ -18,8 +19,13 @@ namespace FallIsLife.UI
         private const string PitchValueName = "camera-pitch-value";
         private const string ZoomSliderName = "camera-zoom-slider";
         private const string ZoomValueName = "camera-zoom-value";
+        private const string MusicSliderName = "music-volume-slider";
+        private const string MusicValueName = "music-volume-value";
+        private const string SfxSliderName = "sfx-volume-slider";
+        private const string SfxValueName = "sfx-volume-value";
         private const float PitchStep = 1f;
         private const float ZoomStep = 0.05f;
+        private const float VolumeStep = 0.05f;
 
         private readonly List<Action> sliderRefreshers = new List<Action>();
         private VisualElement overlay;
@@ -43,6 +49,10 @@ namespace FallIsLife.UI
                 () => CameraSettings.Pitch, PitchStep, value => CameraSettings.Pitch = value, value => $"{value:0}°");
             BindSettingSlider(root, ZoomSliderName, ZoomValueName, CameraSettings.MinZoom, CameraSettings.MaxZoom,
                 () => CameraSettings.Zoom, ZoomStep, value => CameraSettings.Zoom = value, value => $"{value:0.0#}×");
+            BindSettingSlider(root, MusicSliderName, MusicValueName, 0f, 1f,
+                () => VolumeSettings.Music, VolumeStep, value => VolumeSettings.Music = value, FormatPercent);
+            BindSettingSlider(root, SfxSliderName, SfxValueName, 0f, 1f,
+                () => VolumeSettings.Sfx, VolumeStep, value => VolumeSettings.Sfx = value, FormatPercent);
             FlightSceneController.PauseChanged += HandlePauseChanged;
             HandlePauseChanged(false);
         }
@@ -63,7 +73,7 @@ namespace FallIsLife.UI
             }
         }
 
-        /// <summary>Binds a slider + value label to a camera setting; changes apply live, and the slider re-syncs each time the menu opens.</summary>
+        /// <summary>Binds a slider + value label to a setting; changes apply live, and the slider re-syncs each time the menu opens.</summary>
         private void BindSettingSlider(VisualElement root, string sliderName, string valueLabelName, float min, float max,
             Func<float> read, float step, Action<float> apply, Func<float, string> format)
         {
@@ -98,6 +108,8 @@ namespace FallIsLife.UI
                 }
             });
         }
+
+        private static string FormatPercent(float value) => $"{value * 100f:0}%";
 
         private void HandlePauseChanged(bool isPaused)
         {

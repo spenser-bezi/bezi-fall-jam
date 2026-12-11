@@ -12,7 +12,9 @@ namespace FallIsLife.Audio
     {
         [SerializeField] private SfxLibrary sfxLibrary;
         [SerializeField] private MusicLibrary musicLibrary;
+        [Tooltip("Mix level; scaled by the player's VolumeSettings.Music.")]
         [Range(0f, 1f)] [SerializeField] private float musicVolume = 0.6f;
+        [Tooltip("Mix level; scaled by the player's VolumeSettings.Sfx.")]
         [Range(0f, 1f)] [SerializeField] private float sfxVolume = 0.9f;
         [SerializeField] private float minHonkPitch = 0.9f;
         [SerializeField] private float maxHonkPitch = 1.15f;
@@ -26,9 +28,10 @@ namespace FallIsLife.Audio
 
         private void Awake()
         {
-            musicSource = CreateSource(loop: true, musicVolume);
-            sfxSource = CreateSource(loop: false, sfxVolume);
-            honkSource = CreateSource(loop: false, sfxVolume);
+            musicSource = CreateSource(loop: true);
+            sfxSource = CreateSource(loop: false);
+            honkSource = CreateSource(loop: false);
+            ApplyVolumes();
         }
 
         private void OnEnable()
@@ -39,6 +42,7 @@ namespace FallIsLife.Audio
             GameEvents.GooseRecruited += HandleGooseRecruited;
             GameEvents.PickupCollected += HandlePickupCollected;
             GameEvents.HazardWarning += HandleHazardWarning;
+            VolumeSettings.Changed += ApplyVolumes;
         }
 
         private void OnDisable()
@@ -49,6 +53,7 @@ namespace FallIsLife.Audio
             GameEvents.GooseRecruited -= HandleGooseRecruited;
             GameEvents.PickupCollected -= HandlePickupCollected;
             GameEvents.HazardWarning -= HandleHazardWarning;
+            VolumeSettings.Changed -= ApplyVolumes;
         }
 
         /// <summary>Plays a one-shot clip on the SFX source. Null clips are ignored.</summary>
@@ -106,12 +111,19 @@ namespace FallIsLife.Audio
 
         private void HandleHazardWarning(string label, Vector3 worldPosition) => PlaySfx(sfxLibrary != null ? sfxLibrary.hazardWarning : null);
 
-        private AudioSource CreateSource(bool loop, float volume)
+        private void ApplyVolumes()
+        {
+            float sfx = sfxVolume * VolumeSettings.Sfx;
+            musicSource.volume = musicVolume * VolumeSettings.Music;
+            sfxSource.volume = sfx;
+            honkSource.volume = sfx;
+        }
+
+        private AudioSource CreateSource(bool loop)
         {
             AudioSource source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.loop = loop;
-            source.volume = volume;
             source.spatialBlend = 0f;
             return source;
         }
