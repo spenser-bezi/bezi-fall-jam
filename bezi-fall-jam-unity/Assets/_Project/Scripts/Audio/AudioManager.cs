@@ -18,10 +18,14 @@ namespace FallIsLife.Audio
         [Range(0f, 1f)] [SerializeField] private float sfxVolume = 0.9f;
         [SerializeField] private float minHonkPitch = 0.9f;
         [SerializeField] private float maxHonkPitch = 1.15f;
+        [SerializeField] private float minQuackPitch = 0.95f;
+        [SerializeField] private float maxQuackPitch = 1.08f;
 
         private AudioSource musicSource;
         private AudioSource sfxSource;
         private AudioSource honkSource;
+        private AudioSource quackSource;
+        private int lastQuackIndex = -1;
 
         public SfxLibrary Sfx => sfxLibrary;
         public MusicLibrary Music => musicLibrary;
@@ -31,6 +35,7 @@ namespace FallIsLife.Audio
             musicSource = CreateSource(loop: true);
             sfxSource = CreateSource(loop: false);
             honkSource = CreateSource(loop: false);
+            quackSource = CreateSource(loop: false);
             ApplyVolumes();
         }
 
@@ -38,6 +43,7 @@ namespace FallIsLife.Audio
         {
             GameEvents.PhaseChanged += HandlePhaseChanged;
             GameEvents.HonkPerformed += HandleHonk;
+            GameEvents.QuackPerformed += HandleQuack;
             GameEvents.GooseLost += HandleGooseLost;
             GameEvents.GooseRecruited += HandleGooseRecruited;
             GameEvents.PickupCollected += HandlePickupCollected;
@@ -49,6 +55,7 @@ namespace FallIsLife.Audio
         {
             GameEvents.PhaseChanged -= HandlePhaseChanged;
             GameEvents.HonkPerformed -= HandleHonk;
+            GameEvents.QuackPerformed -= HandleQuack;
             GameEvents.GooseLost -= HandleGooseLost;
             GameEvents.GooseRecruited -= HandleGooseRecruited;
             GameEvents.PickupCollected -= HandlePickupCollected;
@@ -103,6 +110,28 @@ namespace FallIsLife.Audio
             honkSource.PlayOneShot(clip);
         }
 
+        private void HandleQuack()
+        {
+            AudioClip[] clips = sfxLibrary != null ? sfxLibrary.quack : null;
+            if (clips == null || clips.Length == 0 || quackSource == null)
+            {
+                return;
+            }
+            // Avoid playing the same quack twice in a row.
+            int index = Random.Range(0, clips.Length);
+            if (clips.Length > 1 && index == lastQuackIndex)
+            {
+                index = (index + 1 + Random.Range(0, clips.Length - 1)) % clips.Length;
+            }
+            lastQuackIndex = index;
+            if (clips[index] == null)
+            {
+                return;
+            }
+            quackSource.pitch = Random.Range(minQuackPitch, maxQuackPitch);
+            quackSource.PlayOneShot(clips[index]);
+        }
+
         private void HandleGooseLost(GooseLossReason reason) => PlaySfx(sfxLibrary != null ? sfxLibrary.gooseLost : null);
 
         private void HandleGooseRecruited() => PlaySfx(sfxLibrary != null ? sfxLibrary.gooseRecruited : null);
@@ -117,6 +146,7 @@ namespace FallIsLife.Audio
             musicSource.volume = musicVolume * VolumeSettings.Music;
             sfxSource.volume = sfx;
             honkSource.volume = sfx;
+            quackSource.volume = sfx;
         }
 
         private AudioSource CreateSource(bool loop)

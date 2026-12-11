@@ -14,6 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.SfxLibrary
   honk: []
   wingFlap: []
+  quack:
+  - {fileID: 8300000, guid: ad78a32277db4b07a29a0a7b3567d1b3, type: 3}
+  - {fileID: 8300000, guid: 24fdcff8d4464c79b1a8f5e1b1b625c9, type: 3}
+  - {fileID: 8300000, guid: 5d16cd4dda804fc38307dec5991108ff, type: 3}
+  - {fileID: 8300000, guid: 4f4c43b0d1f04fe2adce80fd8b7ca2a1, type: 3}
+  - {fileID: 8300000, guid: d54d9367b8bd406a91cb19894f1aefe8, type: 3}
+  - {fileID: 8300000, guid: 63e9a73dcd7349a2a9491069aa6383a5, type: 3}
+  - {fileID: 8300000, guid: e357218ca9e341be8e6219de81592c90, type: 3}
+  - {fileID: 8300000, guid: 7237bceac4bf4564bbdf98208752e3b1, type: 3}
+  - {fileID: 8300000, guid: d5ce9584d0b74205beb687baf64b37e9, type: 3}
+  - {fileID: 8300000, guid: 180265b19921447c90f2a8d292b6582c, type: 3}
+  - {fileID: 8300000, guid: 97bbf52943f840cea0927c9709ac78ff, type: 3}
+  - {fileID: 8300000, guid: 1a5eacae35d34ed89ceb31fa3b358bfc, type: 3}
+  - {fileID: 8300000, guid: 99452d8ae4cd43d48921dcbf4f5317c5, type: 3}
   gooseLost: {fileID: 0}
   gooseRecruited: {fileID: 0}
   pickup: {fileID: 0}

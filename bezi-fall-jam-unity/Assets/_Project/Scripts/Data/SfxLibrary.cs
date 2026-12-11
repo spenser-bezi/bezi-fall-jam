@@ -8,6 +8,7 @@ namespace FallIsLife.Data
     {
         public AudioClip[] honk = new AudioClip[0];
         public AudioClip[] wingFlap = new AudioClip[0];
+        public AudioClip[] quack = new AudioClip[0];
         public AudioClip gooseLost;
         public AudioClip gooseRecruited;
         public AudioClip pickup;

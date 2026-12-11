@@ -133,6 +133,16 @@ namespace FallIsLife.Input
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Quack"",
+                    ""type"": ""Button"",
+                    ""id"": ""a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a55"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -309,6 +319,17 @@ namespace FallIsLife.Input
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Zoom"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b70"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Quack"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -579,6 +600,7 @@ namespace FallIsLife.Input
             m_Flight_Honk = m_Flight.FindAction("Honk", throwIfNotFound: true);
             m_Flight_Pause = m_Flight.FindAction("Pause", throwIfNotFound: true);
             m_Flight_Zoom = m_Flight.FindAction("Zoom", throwIfNotFound: true);
+            m_Flight_Quack = m_Flight.FindAction("Quack", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -671,6 +693,7 @@ namespace FallIsLife.Input
         private readonly InputAction m_Flight_Honk;
         private readonly InputAction m_Flight_Pause;
         private readonly InputAction m_Flight_Zoom;
+        private readonly InputAction m_Flight_Quack;
         /// <summary>
         /// Provides access to input actions defined in input action map "Flight".
         /// </summary>
@@ -698,6 +721,10 @@ namespace FallIsLife.Input
             /// Provides access to the underlying input action "Flight/Zoom".
             /// </summary>
             public InputAction @Zoom => m_Wrapper.m_Flight_Zoom;
+            /// <summary>
+            /// Provides access to the underlying input action "Flight/Quack".
+            /// </summary>
+            public InputAction @Quack => m_Wrapper.m_Flight_Quack;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -736,6 +763,9 @@ namespace FallIsLife.Input
                 @Zoom.started += instance.OnZoom;
                 @Zoom.performed += instance.OnZoom;
                 @Zoom.canceled += instance.OnZoom;
+                @Quack.started += instance.OnQuack;
+                @Quack.performed += instance.OnQuack;
+                @Quack.canceled += instance.OnQuack;
             }
 
             /// <summary>
@@ -759,6 +789,9 @@ namespace FallIsLife.Input
                 @Zoom.started -= instance.OnZoom;
                 @Zoom.performed -= instance.OnZoom;
                 @Zoom.canceled -= instance.OnZoom;
+                @Quack.started -= instance.OnQuack;
+                @Quack.performed -= instance.OnQuack;
+                @Quack.canceled -= instance.OnQuack;
             }
 
             /// <summary>
@@ -967,6 +1000,13 @@ namespace FallIsLife.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnZoom(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Quack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnQuack(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
