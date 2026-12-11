@@ -15,10 +15,12 @@ namespace FallIsLife.UI
     /// </summary>
     public class RoutePlanningScreen : UIScreen
     {
+        private const string RootName = "route-planning";
         private const string TitleName = "header-title";
         private const string SubtitleName = "header-subtitle";
         private const string FlockStatusName = "flock-status";
         private const string MapContainerName = "route-map-container";
+        private const string CarouselViewportName = "carousel-viewport";
         private const string CarouselName = "card-carousel";
         private const string PreviousButtonName = "prev-button";
         private const string NextButtonName = "next-button";
@@ -26,6 +28,8 @@ namespace FallIsLife.UI
         private const float MillisecondsPerSecond = 1000f;
         private const int MaxObstacleNamesPerCard = 3;
         private const float DefaultHazardPipStep = 0.5f;
+        private const float CardWidthFraction = 0.82f;
+        private const float CardHeightFraction = 0.92f;
 
         [Tooltip("Seconds the APPROVED stamp shows before taking off.")]
         [SerializeField] private float stampDelay = 0.7f;
@@ -37,6 +41,8 @@ namespace FallIsLife.UI
 
         private readonly List<RouteCardElement> cards = new List<RouteCardElement>();
         private RouteMapView mapView;
+        private VisualElement carouselViewport;
+        private VisualElement carouselTrack;
         private int selectedIndex;
         private bool isConfirming;
 
@@ -54,6 +60,12 @@ namespace FallIsLife.UI
 
             List<RestStopData> options = run.Route.GetNextStops(run.CurrentStop).Where(stop => stop != null).ToList();
 
+            VisualElement rootPanel = root.Q<VisualElement>(RootName);
+            if (rootPanel != null && run.CurrentStop.postcard != null)
+            {
+                rootPanel.style.backgroundImage = new StyleBackground(run.CurrentStop.postcard);
+            }
+
             root.Q<Label>(TitleName).text = $"Night at {run.CurrentStop.displayName}";
             root.Q<Label>(SubtitleName).text = $"Day {run.DayIndex} of {run.TotalLegs}: choose tomorrow's lake";
             root.Q<Label>(FlockStatusName).text =
@@ -65,16 +77,19 @@ namespace FallIsLife.UI
             mapContainer.Add(mapView);
             mapView.SetData(routeMap, run.Route, run.CurrentStop, options, run.VisitedStops);
 
-            VisualElement carousel = root.Q<VisualElement>(CarouselName);
-            carousel.Clear();
+            carouselViewport = root.Q<VisualElement>(CarouselViewportName);
+            carouselTrack = root.Q<VisualElement>(CarouselName);
+            carouselTrack.Clear();
             cards.Clear();
+            carouselViewport.RegisterCallback<GeometryChangedEvent>(_ => ApplyCardSizes());
             float maxDistance = routeMap.MaxLegDistance;
             for (int i = 0; i < options.Count; i++)
             {
                 var card = new RouteCardElement(options[i], maxDistance, GetTopHazardNames(options[i], routeMap.MaxRow));
                 int cardIndex = i;
                 card.RegisterCallback<ClickEvent>(_ => Select(cardIndex));
-                carousel.Add(card);
+                card.RegisterCallback<GeometryChangedEvent>(_ => RecenterTrack());
+                carouselTrack.Add(card);
                 cards.Add(card);
             }
 
@@ -122,6 +137,46 @@ namespace FallIsLife.UI
                 cards[i].SetSelected(i == selectedIndex);
             }
             mapView?.SetSelected(cards[selectedIndex].Stop);
+            RecenterTrack();
+        }
+
+        /// <summary>Sizes every card to fill most of the viewport, so the carousel area matches its layout slot.</summary>
+        private void ApplyCardSizes()
+        {
+            if (cards.Count == 0 || carouselViewport == null)
+            {
+                return;
+            }
+            float viewportWidth = carouselViewport.resolvedStyle.width;
+            float viewportHeight = carouselViewport.resolvedStyle.height;
+            if (float.IsNaN(viewportWidth) || viewportWidth <= 0f || float.IsNaN(viewportHeight) || viewportHeight <= 0f)
+            {
+                return;
+            }
+            float cardWidth = viewportWidth * CardWidthFraction;
+            float cardHeight = viewportHeight * CardHeightFraction;
+            foreach (RouteCardElement card in cards)
+            {
+                card.style.width = cardWidth;
+                card.style.height = cardHeight;
+            }
+        }
+
+        /// <summary>Slides the carousel track so the selected card's center lands in the viewport's center.</summary>
+        private void RecenterTrack()
+        {
+            if (cards.Count == 0 || carouselViewport == null || carouselTrack == null)
+            {
+                return;
+            }
+            float viewportWidth = carouselViewport.resolvedStyle.width;
+            if (float.IsNaN(viewportWidth) || viewportWidth <= 0f)
+            {
+                return;
+            }
+            Rect cardLayout = cards[selectedIndex].layout;
+            float cardCenter = cardLayout.x + cardLayout.width / 2f;
+            carouselTrack.style.left = viewportWidth / 2f - cardCenter;
         }
 
         private void Confirm()

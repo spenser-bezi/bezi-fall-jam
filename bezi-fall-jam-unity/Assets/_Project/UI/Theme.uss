@@ -118,10 +118,17 @@
 .overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(20, 22, 40, 0.7); align-items: center; justify-content: center; }
 
 /* Route planning */
-.planning { flex-grow: 1; flex-direction: row; padding: 24px; }
+.planning { flex-grow: 1; flex-direction: row; padding: 24px; background-color: var(--charcoal); -unity-background-scale-mode: scale-and-crop; }
+.scene-scrim { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.1); }
 .planning__map { width: 34%; background-color: var(--paper-bg); border-radius: 14px; padding: 12px; margin-right: 20px; }
 .planning__main { flex-grow: 1; }
-.carousel { flex-direction: row; justify-content: center; align-items: flex-start; flex-grow: 1; margin-top: 12px; }
+
+.carousel-viewport { position: relative; flex-grow: 1; margin-top: 16px; overflow: hidden; }
+.carousel-track { position: absolute; top: 0; left: 0; bottom: 0; flex-direction: row; align-items: center; }
+.carousel-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; margin: 0; padding: 0; border-radius: 24px; border-width: 0; font-size: 22px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: var(--pumpkin); color: var(--chinstrap); }
+.carousel-arrow:hover { background-color: var(--maple-red); }
+.carousel-arrow--prev { left: 6px; }
+.carousel-arrow--next { right: 6px; }
 
 .route-map { flex-grow: 1; }
 .route-map__node { align-items: center; translate: -50% -50%; }
@@ -133,23 +140,23 @@
 .route-map__node--selected .route-map__dot { background-color: var(--maple-red); width: 26px; height: 26px; border-radius: 13px; }
 .route-map__node--selected .route-map__label { -unity-font-style: bold; color: var(--maple-red); }
 
-.route-card { width: 320px; margin: 0 10px; background-color: var(--paper-bg); border-radius: 12px; padding: 12px; opacity: 0.75; scale: 0.94 0.94; border-width: 3px; border-color: rgba(0, 0, 0, 0); }
+.route-card { position: relative; width: 520px; height: 340px; margin: 0 20px; border-radius: 16px; padding: 0; opacity: 0.4; scale: 0.8 0.8; border-width: 3px; border-color: rgba(0, 0, 0, 0); background-color: var(--lake-teal); -unity-background-scale-mode: scale-and-crop; }
 .route-card--selected { opacity: 1; scale: 1 1; border-color: var(--pumpkin); }
-.route-card__postcard { height: 120px; background-color: var(--lake-teal); border-radius: 8px; padding: 10px; justify-content: flex-end; -unity-background-scale-mode: scale-and-crop; }
-.route-card__title { font-size: 24px; color: var(--chinstrap); -unity-font-style: bold; }
+.route-card__title-plate { position: absolute; left: 0; top: 0; right: 25%; padding: 14px 18px; background-color: rgba(42, 42, 46, 0.45); }
+.route-card__title { font-size: 26px; color: var(--chinstrap); -unity-font-style: bold; white-space: normal; }
 .route-card__subtitle { font-size: 14px; color: var(--chinstrap); white-space: normal; }
-.route-card__stats { margin-top: 8px; }
-.route-card__row { flex-direction: row; align-items: center; justify-content: space-between; margin: 3px 0; }
-.route-card__label { font-size: 15px; color: var(--soil); }
-.route-card__value { font-size: 15px; color: var(--charcoal); -unity-font-style: bold; }
-.route-card__section { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }
-.route-card__section-title { font-size: 13px; color: var(--soil); -unity-font-style: bold; letter-spacing: 1px; margin-bottom: 2px; }
-.route-card__distance-bar { max-width: 90px; height: 10px; margin-left: 8px; }
-.route-card__obstacles { font-size: 13px; color: var(--maple-red); -unity-text-align: middle-right; }
-.route-card__traits { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }
-.route-card__trait { font-size: 17px; color: var(--maple-red); -unity-font-style: bold; }
-.route-card__trait-description { font-size: 13px; color: var(--soil); white-space: normal; }
-.route-card__stamp { position: absolute; top: 40%; left: 30px; right: 30px; font-size: 40px; color: var(--maple-red); border-width: 4px; border-color: var(--maple-red); border-radius: 8px; -unity-text-align: middle-center; rotate: -12deg; opacity: 0; -unity-font-style: bold; }
+.route-card__stats { position: absolute; top: 0; right: 0; bottom: 0; width: 25%; background-color: var(--paper-bg); padding: 14px 14px 12px 16px; }
+.route-card__row { flex-direction: row; align-items: flex-start; justify-content: space-between; margin: 2px 0; }
+.route-card__label { font-size: 13px; color: var(--soil); white-space: normal; flex-shrink: 1; }
+.route-card__value { font-size: 13px; color: var(--charcoal); -unity-font-style: bold; flex-shrink: 0; margin-left: 6px; }
+.route-card__section { margin-top: 6px; padding-top: 4px; border-top-width: 1px; border-color: var(--soil); }
+.route-card__section-title { font-size: 11px; color: var(--soil); -unity-font-style: bold; letter-spacing: 1px; margin-bottom: 2px; }
+.route-card__distance-bar { max-width: 56px; height: 8px; margin-left: 6px; }
+.route-card__obstacles { font-size: 11px; color: var(--maple-red); white-space: normal; margin-bottom: 2px; }
+.route-card__traits { margin-top: 4px; padding-top: 4px; border-top-width: 1px; border-color: var(--soil); }
+.route-card__trait { font-size: 14px; color: var(--maple-red); -unity-font-style: bold; }
+.route-card__trait-description { font-size: 11px; color: var(--soil); white-space: normal; }
+.route-card__stamp { position: absolute; top: 38%; left: 40px; right: 40px; font-size: 40px; color: var(--maple-red); border-width: 4px; border-color: var(--maple-red); border-radius: 8px; -unity-text-align: middle-center; rotate: -12deg; opacity: 0; -unity-font-style: bold; }
 .route-card--stamped .route-card__stamp { opacity: 1; }
 
 /* Night */

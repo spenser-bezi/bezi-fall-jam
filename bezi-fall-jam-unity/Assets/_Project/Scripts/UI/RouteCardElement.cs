@@ -5,8 +5,9 @@ using UnityEngine.UIElements;
 namespace FallIsLife.UI
 {
     /// <summary>
-    /// Postcard-style route card for a RestStopData: name + illustration, distance, a hazards section
-    /// (hunters, obstacles + top obstacle types), a resources section (snacks, lake food), and traits.
+    /// Landscape postcard route card: the lake illustration fills the card, with name/subtitle plated over the
+    /// top-left and every other field (distance, a hazards section, a resources section, traits) stacked in a
+    /// paper panel overlaid on the right.
     /// </summary>
     public class RouteCardElement : VisualElement
     {
@@ -28,15 +29,16 @@ namespace FallIsLife.UI
             AddToClassList(CardClass);
             LegSettings leg = stop.leg;
 
-            var postcard = new VisualElement();
-            postcard.AddToClassList("route-card__postcard");
             if (stop.postcard != null)
             {
-                postcard.style.backgroundImage = new StyleBackground(stop.postcard);
+                style.backgroundImage = new StyleBackground(stop.postcard);
             }
-            postcard.Add(UIFormat.Label(stop.displayName, "route-card__title"));
-            postcard.Add(UIFormat.Label(stop.subtitle, "route-card__subtitle"));
-            Add(postcard);
+
+            var titlePlate = new VisualElement();
+            titlePlate.AddToClassList("route-card__title-plate");
+            titlePlate.Add(UIFormat.Label(stop.displayName, "route-card__title"));
+            titlePlate.Add(UIFormat.Label(stop.subtitle, "route-card__subtitle"));
+            Add(titlePlate);
 
             var stats = new VisualElement();
             stats.AddToClassList("route-card__stats");
@@ -52,7 +54,7 @@ namespace FallIsLife.UI
             UIFormat.SetFill(fill, maxDistance > 0f ? leg.distanceMeters / maxDistance : 0f);
             distanceRow.Add(bar);
 
-            VisualElement hazards = AddSection("Hazards");
+            VisualElement hazards = AddSection(stats, "Hazards");
             VisualElement hunterRow = AddRow(hazards, "Hunters", string.Empty);
             hunterRow.Add(UIFormat.BuildPips(leg.hunterLevel, LegSettings.MaxRating));
             VisualElement obstacleRow = AddRow(hazards, "Obstacles", string.Empty);
@@ -62,7 +64,7 @@ namespace FallIsLife.UI
                 hazards.Add(UIFormat.Label(string.Join(", ", topObstacleNames), "route-card__obstacles"));
             }
 
-            VisualElement resources = AddSection("Resources");
+            VisualElement resources = AddSection(stats, "Resources");
             VisualElement snackRow = AddRow(resources, "Snacks en route", string.Empty);
             snackRow.Add(UIFormat.BuildPips(leg.snackDensity, LegSettings.MaxRating));
             AddRow(resources, "Lake food", stop.foodCapacity > 0 ? $"Feeds ~{stop.foodCapacity}" : NoCapacityText);
@@ -80,7 +82,7 @@ namespace FallIsLife.UI
                 traits.Add(traitName);
                 traits.Add(UIFormat.Label(trait.description, "route-card__trait-description"));
             }
-            Add(traits);
+            stats.Add(traits);
 
             stampLabel = UIFormat.Label(StampText, "route-card__stamp");
             Add(stampLabel);
@@ -98,12 +100,12 @@ namespace FallIsLife.UI
             AddToClassList(StampedClass);
         }
 
-        private VisualElement AddSection(string title)
+        private static VisualElement AddSection(VisualElement parent, string title)
         {
             var section = new VisualElement();
             section.AddToClassList("route-card__section");
             section.Add(UIFormat.Label(title, "route-card__section-title"));
-            Add(section);
+            parent.Add(section);
             return section;
         }
 
