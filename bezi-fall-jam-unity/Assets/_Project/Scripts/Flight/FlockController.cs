@@ -228,9 +228,23 @@ namespace FallIsLife.Flight
             followers.Add(follower);
         }
 
+        /// <summary>Kills a follower outright (a hunter's shot): it falls out of the sky and counts as lost.</summary>
+        public void KillFollower(FollowerGoose follower, GooseLossReason reason, Vector3 impulse)
+        {
+            if (follower == null || follower.State == GooseState.Leaving || follower.State == GooseState.Dying)
+            {
+                return;
+            }
+            followers.Remove(follower);
+            Vector3 flockVelocity = leader != null ? leader.Velocity : Vector3.zero;
+            follower.BeginDying(flockVelocity + impulse);
+            RefreshSlots();
+            RecordLoss(reason);
+        }
+
         private void LoseFollower(FollowerGoose follower, GooseLossReason reason)
         {
-            if (follower == null || follower.State == GooseState.Leaving)
+            if (follower == null || follower.State == GooseState.Leaving || follower.State == GooseState.Dying)
             {
                 return;
             }

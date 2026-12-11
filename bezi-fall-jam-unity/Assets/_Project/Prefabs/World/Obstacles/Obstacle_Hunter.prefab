@@ -9890,6 +9890,8 @@ MonoBehaviour:
   muzzleFlashIntensity: 12
   muzzleFlashDuration: 0.08
   effects: {fileID: 2479215343033849911}
+  shotsAreLethal: 1
+  shotImpulse: 4
 --- !u!114 &2479215343033849911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9908,7 +9910,7 @@ MonoBehaviour:
   muzzleSmoke: {fileID: 3789905735120478874}
   feathers: {fileID: 4080657173422256945}
   smokeCount: 6
-  featherCount: 14
+  featherCount: 6
   targetHeightOffset: 0.3
   aimColor: {r: 1, g: 0.2, b: 0.15, a: 0.85}
   aimWidth: 0.22

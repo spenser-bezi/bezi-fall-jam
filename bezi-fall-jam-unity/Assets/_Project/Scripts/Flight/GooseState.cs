@@ -5,6 +5,7 @@ namespace FallIsLife.Flight
     {
         InFormation,
         Straggling,
-        Leaving
+        Leaving,
+        Dying
     }
 }

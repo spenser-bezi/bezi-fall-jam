@@ -48,6 +48,13 @@ namespace FallIsLife.Flight
         private const float WobbleRoll = 5f;
         private const float NoiseSeedRange = 1000f;
 
+        // Death fall after a hunter's shot.
+        private const float DeathGravity = 16f;
+        private const float DeathAirDrag = 1.2f;            // horizontal speed lost per second (fraction)
+        private const float DeathSpinSpeed = 420f;          // degrees per second while tumbling
+        private const float DeathGroundHeight = 0.25f;
+        private const float DeathLieDuration = 2.5f;        // seconds on the ground before it is removed
+
         private GooseAgent agent;
         private FlockController flock;
         private FlockBalance balance;
@@ -64,6 +71,14 @@ namespace FallIsLife.Flight
         private float glideRemaining;
         private float noiseSeed;
         private float bobFrequency;
+        private Vector3 deathVelocity;
+        private Vector3 deathSpinAxis;
+        private bool hasLanded;
+        private float lieTimeRemaining;
+        private GooseDeathFX deathFx;
+
+        [Tooltip("Feathers and blood spawned when this goose is shot.")]
+        [SerializeField] private GooseDeathFX deathFxPrefab;
 
         public GooseAgent Agent => agent;
         public GooseState State => agent.State;
@@ -128,6 +143,24 @@ namespace FallIsLife.Flight
             stragglerOffset = Vector3.zero;
         }
 
+        /// <summary>Shot: goes limp, bursts feathers and a little blood, and tumbles to the ground.</summary>
+        public void BeginDying(Vector3 initialVelocity)
+        {
+            agent.SetState(GooseState.Dying);
+            StragglerTimeRemaining = 0f;
+            deathVelocity = initialVelocity;
+            deathSpinAxis = Random.onUnitSphere;
+            hasLanded = false;
+            smoothedFlap = 0f;
+            agent.AnimationDriver?.SetFlapSpeed(0f);
+            agent.AnimationDriver?.TriggerTumble();
+            if (deathFxPrefab != null)
+            {
+                deathFx = Instantiate(deathFxPrefab, transform.position, Quaternion.identity);
+                deathFx.Hit(transform.position);
+            }
+        }
+
         /// <summary>Flies off and despawns ("joined another flock").</summary>
         public void BeginLeaving()
         {
@@ -157,6 +190,10 @@ namespace FallIsLife.Flight
                 case GooseState.Leaving:
                     UpdateLeaving(deltaTime);
                     break;
+                case GooseState.Dying:
+                    UpdateDying(deltaTime);
+                    lastPosition = transform.position;
+                    return;
             }
             UpdateVisuals(deltaTime);
             lastPosition = transform.position;
@@ -188,6 +225,58 @@ namespace FallIsLife.Flight
             if (leaveTimeRemaining <= 0f)
             {
                 Destroy(gameObject);
+            }
+        }
+
+        private void UpdateDying(float deltaTime)
+        {
+            if (hasLanded)
+            {
+                lieTimeRemaining -= deltaTime;
+                if (lieTimeRemaining <= 0f)
+                {
+                    deathFx?.Release();
+                    Destroy(gameObject);
+                }
+                return;
+            }
+
+            deathVelocity.y -= DeathGravity * deltaTime;
+            float drag = Mathf.Clamp01(1f - DeathAirDrag * deltaTime);
+            deathVelocity.x *= drag;
+            deathVelocity.z *= drag;
+            Vector3 position = transform.position + deathVelocity * deltaTime;
+            if (agent.VisualRoot != null)
+            {
+                agent.VisualRoot.localRotation = Quaternion.AngleAxis(DeathSpinSpeed * deltaTime, deathSpinAxis) * agent.VisualRoot.localRotation;
+            }
+
+            if (position.y > DeathGroundHeight)
+            {
+                transform.position = position;
+                deathFx?.Follow(position);
+                return;
+            }
+
+            position.y = DeathGroundHeight;
+            transform.position = position;
+            hasLanded = true;
+            lieTimeRemaining = DeathLieDuration;
+            if (agent.VisualRoot != null)
+            {
+                // Lies on its side where it fell.
+                agent.VisualRoot.localPosition = Vector3.zero;
+                agent.VisualRoot.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 90f);
+            }
+            deathFx?.Impact(position);
+        }
+
+        private void OnDestroy()
+        {
+            // Unloading mid-fall: let the effects finish and clean themselves up.
+            if (deathFx != null && agent != null && agent.State == GooseState.Dying)
+            {
+                deathFx.Release();
             }
         }
 
@@ -252,6 +341,8 @@ namespace FallIsLife.Flight
                     return StragglerFlapSpeed * personalFlapScale;
                 case GooseState.Leaving:
                     return LeavingFlapSpeed * personalFlapScale;
+                case GooseState.Dying:
+                    return 0f;
             }
 
             Vector3 velocity = (transform.position - lastPosition) / deltaTime;

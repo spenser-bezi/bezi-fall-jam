@@ -34,6 +34,10 @@ namespace FallIsLife.World
         [SerializeField] private float muzzleFlashIntensity = 12f;
         [SerializeField] private float muzzleFlashDuration = 0.08f;
         [SerializeField] private HunterShotEffects effects;
+        [Tooltip("A shot kills the follower it hits (it falls out of the sky). The leader is never killed by a shot: it wobbles.")]
+        [SerializeField] private bool shotsAreLethal = true;
+        [Tooltip("Extra push from the shot on a killed goose, in m/s.")]
+        [SerializeField] private float shotImpulse = 4f;
 
         private readonly HashSet<GooseAgent> geeseInRange = new HashSet<GooseAgent>();
         private readonly List<GooseAgent> shotCandidates = new List<GooseAgent>();
@@ -183,7 +187,17 @@ namespace FallIsLife.World
             lastShot = victim;
             lastShotTime = Time.time;
             effects?.PlayShot(victim != null ? victim.transform.position : (Vector3?)null);
-            if (victim != null)
+            if (victim == null)
+            {
+                return;
+            }
+            FollowerGoose follower = victim.IsLeader ? null : victim.GetComponent<FollowerGoose>();
+            if (shotsAreLethal && follower != null && victim.Flock != null)
+            {
+                Vector3 push = (victim.transform.position - transform.position).normalized * shotImpulse + Vector3.up * 2f;
+                victim.Flock.KillFollower(follower, GooseLossReason.Shot, push);
+            }
+            else
             {
                 victim.OnObstacleHit(this);
             }

@@ -16,6 +16,7 @@ namespace FallIsLife.UI
         private const string ArrivedName = "arrived-label";
         private const string CollisionsName = "lost-collisions";
         private const string HungerName = "lost-hunger";
+        private const string ShotByHuntersName = "lost-hunters";
         private const string SnacksName = "snacks-label";
         private const string MapContainerName = "route-map-container";
         private const string PlayAgainButtonName = "play-again-button";
@@ -61,7 +62,9 @@ namespace FallIsLife.UI
             int arrived = won ? run.FlockSize : 0;
             root.Q<Label>(ArrivedName).text = $"Geese arrived: {arrived} / {run.TotalGeeseThisRun}";
             int collisions = run.GetLost(GooseLossReason.Collision) + run.GetLost(GooseLossReason.Straggled);
-            root.Q<Label>(CollisionsName).text = $"Lost to collisions: {collisions}";
+            Label collisionsLabel = root.Q<Label>(CollisionsName);
+            collisionsLabel.text = $"Lost to collisions: {collisions}";
+            AddStatLineAfter(collisionsLabel, ShotByHuntersName, $"Shot by hunters: {run.GetLost(GooseLossReason.Shot)}");
             root.Q<Label>(HungerName).text = $"Lost to hunger: {run.GetLost(GooseLossReason.Hunger)}";
             root.Q<Label>(SnacksName).text = $"Snacks eaten: {run.SnacksEaten}";
 
@@ -76,6 +79,26 @@ namespace FallIsLife.UI
         protected override void OnSubmit()
         {
             ReturnToMenu();
+        }
+
+        /// <summary>Adds (or updates) a stat line styled like <paramref name="template"/>, right after it.</summary>
+        private static void AddStatLineAfter(Label template, string name, string text)
+        {
+            if (template == null || template.parent == null)
+            {
+                return;
+            }
+            Label line = template.parent.Q<Label>(name);
+            if (line == null)
+            {
+                line = new Label { name = name };
+                foreach (string className in template.GetClasses())
+                {
+                    line.AddToClassList(className);
+                }
+                template.parent.Insert(template.parent.IndexOf(template) + 1, line);
+            }
+            line.text = text;
         }
 
         private void PlayAgain()

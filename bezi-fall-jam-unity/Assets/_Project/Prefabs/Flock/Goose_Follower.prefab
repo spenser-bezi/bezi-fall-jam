@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.GooseAnimationDriver
   swimOnStart: 0
+  randomizeCyclePhase: 1
 --- !u!114 &4024082797002099256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,6 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74f85db28009d405d96f45913c329a03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.FollowerGoose
+  deathFxPrefab: {fileID: 565046186689694192, guid: 8eb41924022514496b1766c71dce8775, type: 3}
 --- !u!1 &5560096178217119527
 GameObject:
   m_ObjectHideFlags: 0
