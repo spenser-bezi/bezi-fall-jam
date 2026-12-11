@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Hayride Hollow
   subtitle: Watch for crop dusters
   row: 3
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 000867a931ec6440cb1976caecaac757, type: 3}
   foodCapacity: 12
   recruitsOnArrival: 0
   nextStops:

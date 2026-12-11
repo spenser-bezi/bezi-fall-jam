@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Pumpkin Spice Pond
   subtitle: Basic? Maybe. Delicious? Definitely.
   row: 2
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 1a661c6bd5bf74116adfc9aff6d57945, type: 3}
   foodCapacity: 16
   recruitsOnArrival: 0
   nextStops:

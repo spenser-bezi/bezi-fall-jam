@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Acorn Lagoon
   subtitle: Nuts about new friends
   row: 3
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 8ed692ac96ed34237be5f9bf68a42a52, type: 3}
   foodCapacity: 10
   recruitsOnArrival: 0
   nextStops:
