@@ -1,4 +1,3 @@
-using FallIsLife.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,8 +12,6 @@ namespace FallIsLife.UI
         public const float MetersPerKilometer = 1000f;
         public const float SecondsPerMinute = 60f;
         public const float PercentScale = 100f;
-        public const float WindSpeedPerPip = 2f;
-        public const int MaxWindPips = 2;
         public const string PipClass = "pip";
         public const string PipFilledClass = "pip--filled";
 
@@ -55,12 +52,6 @@ namespace FallIsLife.UI
             }
             return windSpeed < 0f ? "^" : "-";
         }
-
-        /// <summary>Wind strength in pips (0-2), 1 pip per WindSpeedPerPip m/s.</summary>
-        public static int WindPips(float windSpeed) => Mathf.Clamp(Mathf.RoundToInt(Mathf.Abs(windSpeed) / WindSpeedPerPip), 0, MaxWindPips);
-
-        /// <summary>Weather label.</summary>
-        public static string Weather(WeatherType weather) => weather.ToString();
 
         /// <summary>Builds a row of pip elements with <paramref name="filled"/> of <paramref name="total"/> filled.</summary>
         public static VisualElement BuildPips(int filled, int total)

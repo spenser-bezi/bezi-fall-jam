@@ -107,6 +107,8 @@
 .route-card__row { flex-direction: row; align-items: center; justify-content: space-between; margin: 3px 0; }
 .route-card__label { font-size: 15px; color: var(--soil); }
 .route-card__value { font-size: 15px; color: var(--charcoal); -unity-font-style: bold; }
+.route-card__section { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }
+.route-card__section-title { font-size: 13px; color: var(--soil); -unity-font-style: bold; letter-spacing: 1px; margin-bottom: 2px; }
 .route-card__distance-bar { max-width: 90px; height: 10px; margin-left: 8px; }
 .route-card__obstacles { font-size: 13px; color: var(--maple-red); -unity-text-align: middle-right; }
 .route-card__traits { margin-top: 8px; padding-top: 6px; border-top-width: 1px; border-color: var(--soil); }
