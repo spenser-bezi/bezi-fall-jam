@@ -3,39 +3,46 @@
     <Style src="Powerups.uss" />
     <ui:VisualElement name="flight-hud" class="hud" picking-mode="Ignore">
         <ui:VisualElement name="marker-layer" class="marker-layer" picking-mode="Ignore" />
-        <ui:VisualElement picking-mode="Ignore">
-            <ui:VisualElement class="hud__bar" picking-mode="Ignore">
-                <ui:Label name="flight-code" text="FLIGHT HONK-01" class="hud__text hud__accent" />
-                <ui:Label name="route-label" text="From -&gt; To" class="hud__text" />
-            </ui:VisualElement>
-            <ui:VisualElement class="hud__bar" style="margin-top: 6px;" picking-mode="Ignore">
-                <ui:VisualElement class="hud__row" picking-mode="Ignore">
-                    <ui:Label name="altitude-label" text="ALT 0 ft" class="hud__text" />
-                    <ui:Label name="band-label" text="LOW" class="hud__text hud__accent" />
-                    <ui:Label name="speed-label" text="GS 0 mph" class="hud__text" />
-                    <ui:Label name="eta-label" text="ETA 0:00" class="hud__text" />
+        <ui:VisualElement class="hud-top" picking-mode="Ignore">
+            <ui:Label name="flight-code" text="HONK-01 · DAY 1 OF 5" class="hud-top__code" />
+            <ui:VisualElement class="hud-route" picking-mode="Ignore">
+                <ui:Label name="route-from" text="From" class="hud-route__stop" />
+                <ui:VisualElement class="hud-route__track" picking-mode="Ignore">
+                    <ui:VisualElement name="progress-fill" class="hud-route__fill" picking-mode="Ignore" />
+                    <ui:VisualElement name="progress-dot" class="hud-route__dot" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement class="bar" style="max-width: 420px;" picking-mode="Ignore">
-                    <ui:VisualElement name="progress-fill" class="bar__fill bar__fill--progress" style="width: 0%;" />
-                </ui:VisualElement>
+                <ui:Label name="route-to" text="To" class="hud-route__stop" />
             </ui:VisualElement>
+            <ui:Label name="eta-label" text="ETA 0:00" class="hud-top__eta" />
         </ui:VisualElement>
-        <ui:VisualElement name="ability-bar" class="ability-bar" picking-mode="Ignore" />
-        <ui:Label name="traffic-warning" text="[!] TRAFFIC -&gt;" class="hud__warning hidden" />
-        <ui:VisualElement class="hud__bar" picking-mode="Ignore">
-            <ui:VisualElement class="hud__row" picking-mode="Ignore">
-                <ui:Label name="geese-label" text="GEESE x 12" class="hud__text" />
-                <ui:Label name="tighten-label" text="V READY" class="hud__text hud__accent" />
-                <ui:VisualElement name="geese-icons" class="goose-row" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="hud__row" picking-mode="Ignore">
-                <ui:VisualElement class="hud__meter" picking-mode="Ignore">
-                    <ui:Label text="FOOD" class="hud__text" />
-                    <ui:VisualElement class="bar" picking-mode="Ignore">
-                        <ui:VisualElement name="food-fill" class="bar__fill bar__fill--food" style="width: 100%;" />
+        <ui:VisualElement class="hud-warning-row" picking-mode="Ignore">
+            <ui:Label name="traffic-warning" text="TRAFFIC" class="hud__warning hidden" />
+        </ui:VisualElement>
+        <ui:VisualElement class="hud-bottom" picking-mode="Ignore">
+            <ui:VisualElement class="hud-bottom__side" picking-mode="Ignore">
+                <ui:VisualElement name="speed-gauge-host" class="hud-cluster" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-cluster__side" picking-mode="Ignore">
+                        <ui:VisualElement name="altimeter-host" class="altimeter-host" picking-mode="Ignore" />
+                        <ui:Label name="wind-label" text="" class="hud-wind" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label name="wind-label" text="Wind - Calm" class="hud__text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-flock" picking-mode="Ignore">
+                <ui:VisualElement class="hud-flock__row" picking-mode="Ignore">
+                    <ui:Label name="geese-label" text="12" class="hud-flock__count" />
+                    <ui:Label text="GEESE" class="hud-caption" />
+                    <ui:Label name="tighten-label" text="" class="hud-flock__tighten" />
+                </ui:VisualElement>
+                <ui:VisualElement name="geese-icons" class="goose-row hud-flock__icons" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-food" picking-mode="Ignore">
+                    <ui:Label text="FOOD" class="hud-caption" />
+                    <ui:VisualElement class="hud-food__track" picking-mode="Ignore">
+                        <ui:VisualElement name="food-fill" class="hud-food__fill" style="width: 100%;" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-bottom__side hud-bottom__side--right" picking-mode="Ignore">
+                <ui:VisualElement name="ability-bar" class="ability-bar" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
