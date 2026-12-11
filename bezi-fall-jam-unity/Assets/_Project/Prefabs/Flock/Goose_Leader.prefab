@@ -175,7 +175,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &83023605015771552
 Transform:
   m_ObjectHideFlags: 0
@@ -204,17 +204,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.WindWisps
   material: {fileID: 2100000, guid: 1c932844d350649babb6030da86180b1, type: 2}
-  maxWisps: 4
-  spawnIntervalRange: {x: 1.2, y: 3.2}
+  maxWisps: 3
+  spawnIntervalRange: {x: 2.5, y: 5.5}
   spawnCenter: {x: 0, y: 2, z: 10}
-  spawnExtents: {x: 14, y: 4, z: 8}
+  spawnExtents: {x: 20, y: 4, z: 8}
+  centerClearance: 9
   lengthRange: {x: 10, y: 16}
-  maxWidth: 0.3
-  opacity: 0.85
-  waveAmplitude: 0.5
+  maxWidth: 0.18
+  opacity: 0.55
+  waveAmplitude: 0.4
   waveCyclesRange: {x: 0.8, y: 1.6}
-  curlChance: 0.7
-  curlRadiusRange: {x: 1.1, y: 1.9}
+  curlChance: 0.5
+  curlRadiusRange: {x: 0.7, y: 1.2}
   curlSpan: 0.22
   lifetimeRange: {x: 1.8, y: 2.6}
   flowSpeed: 14

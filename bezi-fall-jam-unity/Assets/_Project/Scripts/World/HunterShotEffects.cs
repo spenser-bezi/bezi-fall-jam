@@ -13,6 +13,8 @@ namespace FallIsLife.World
         private const float SkyShotDistance = 30f;
 
         [SerializeField] private Transform muzzle;
+        [Tooltip("Kicks the hunter's gun back on each shot.")]
+        [SerializeField] private HunterAim aim;
         [SerializeField] private Material lineMaterial;
         [Tooltip("World-space smoke particles at the muzzle; emitted on each shot.")]
         [SerializeField] private ParticleSystem muzzleSmoke;
@@ -68,6 +70,7 @@ namespace FallIsLife.World
         public void PlayShot(Vector3? hitPosition)
         {
             HideAim();
+            aim?.Kick();
             Vector3 from = MuzzlePosition;
             Vector3 to = hitPosition.HasValue
                 ? hitPosition.Value + Vector3.up * targetHeightOffset

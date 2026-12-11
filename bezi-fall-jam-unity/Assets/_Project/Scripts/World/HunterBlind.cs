@@ -14,6 +14,7 @@ namespace FallIsLife.World
     public class HunterBlind : Obstacle
     {
         public const string WarningLabel = "HUNTERS";
+        private const float LookAfterShotSeconds = 1.2f;
 
         private enum HunterState { Idle, Aiming, Reloading, OutOfShots }
 
@@ -44,6 +45,22 @@ namespace FallIsLife.World
         private bool hadGeeseInRange;
         private float lastCalloutTime = float.NegativeInfinity;
         private GooseAgent aimTarget;
+        private GooseAgent lastShot;
+        private float lastShotTime = float.NegativeInfinity;
+
+        /// <summary>The goose being aimed at, or the one just shot (briefly, while reloading); null when waiting.</summary>
+        public Transform LookTarget
+        {
+            get
+            {
+                if (aimTarget != null)
+                {
+                    return aimTarget.transform;
+                }
+                bool justShot = lastShot != null && Time.time - lastShotTime < LookAfterShotSeconds;
+                return justShot ? lastShot.transform : null;
+            }
+        }
 
         private void Start()
         {
@@ -163,6 +180,8 @@ namespace FallIsLife.World
 
             GooseAgent victim = aimTarget != null && geeseInRange.Contains(aimTarget) ? aimTarget : PickVictim();
             aimTarget = null;
+            lastShot = victim;
+            lastShotTime = Time.time;
             effects?.PlayShot(victim != null ? victim.transform.position : (Vector3?)null);
             if (victim != null)
             {

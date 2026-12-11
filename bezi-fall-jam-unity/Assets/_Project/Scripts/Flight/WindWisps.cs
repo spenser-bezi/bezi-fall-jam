@@ -18,22 +18,24 @@ namespace FallIsLife.Flight
         private const float EraseStartShare = 0.4f; // when the tail starts following the head
 
         [SerializeField] private Material material;
-        [SerializeField] private int maxWisps = 4;
+        [SerializeField] private int maxWisps = 3;
         [Tooltip("Seconds between wisps (random in this range) at the reference speed.")]
-        [SerializeField] private Vector2 spawnIntervalRange = new Vector2(1.2f, 3.2f);
+        [SerializeField] private Vector2 spawnIntervalRange = new Vector2(2.5f, 5.5f);
 
         [Header("Placement (local space; the flock flies along +Z)")]
         [SerializeField] private Vector3 spawnCenter = new Vector3(0f, 2f, 10f);
-        [SerializeField] private Vector3 spawnExtents = new Vector3(14f, 4f, 8f);
+        [SerializeField] private Vector3 spawnExtents = new Vector3(20f, 4f, 8f);
+        [Tooltip("Wisps start at least this far to the side of the leader, so they flow around the flock's edges.")]
+        [SerializeField] private float centerClearance = 9f;
 
         [Header("Shape")]
         [SerializeField] private Vector2 lengthRange = new Vector2(10f, 16f);
-        [SerializeField] private float maxWidth = 0.3f;
-        [Range(0f, 1f)] [SerializeField] private float opacity = 0.85f;
-        [SerializeField] private float waveAmplitude = 0.5f;
+        [SerializeField] private float maxWidth = 0.18f;
+        [Range(0f, 1f)] [SerializeField] private float opacity = 0.55f;
+        [SerializeField] private float waveAmplitude = 0.4f;
         [SerializeField] private Vector2 waveCyclesRange = new Vector2(0.8f, 1.6f);
-        [Range(0f, 1f)] [SerializeField] private float curlChance = 0.7f;
-        [SerializeField] private Vector2 curlRadiusRange = new Vector2(1.1f, 1.9f);
+        [Range(0f, 1f)] [SerializeField] private float curlChance = 0.5f;
+        [SerializeField] private Vector2 curlRadiusRange = new Vector2(0.7f, 1.2f);
         [Tooltip("Share of the ribbon's length the curl takes up.")]
         [SerializeField] private float curlSpan = 0.22f;
 
@@ -123,8 +125,10 @@ namespace FallIsLife.Flight
             wisp.active = true;
             wisp.age = 0f;
             wisp.lifetime = Random.Range(lifetimeRange.x, lifetimeRange.y);
-            wisp.origin = spawnCenter + new Vector3(Random.Range(-spawnExtents.x, spawnExtents.x),
-                Random.Range(-spawnExtents.y, spawnExtents.y), Random.Range(-spawnExtents.z, spawnExtents.z));
+            float side = Random.value < 0.5f ? -1f : 1f;
+            float lateral = side * Random.Range(Mathf.Min(centerClearance, spawnExtents.x), spawnExtents.x);
+            wisp.origin = spawnCenter + new Vector3(lateral, Random.Range(-spawnExtents.y, spawnExtents.y),
+                Random.Range(-spawnExtents.z, spawnExtents.z));
             wisp.length = Random.Range(lengthRange.x, lengthRange.y);
             wisp.waveAxis = Vector3.Slerp(Vector3.right, Vector3.up, Random.value).normalized;
             wisp.waveCycles = Random.Range(waveCyclesRange.x, waveCyclesRange.y);
@@ -132,8 +136,7 @@ namespace FallIsLife.Flight
             wisp.hasCurl = Random.value < curlChance;
             wisp.curlStart = Random.Range(0.25f, 0.75f - curlSpan);
             wisp.curlRadius = Random.Range(curlRadiusRange.x, curlRadiusRange.y);
-            // Tilt the curl between flat and upright so it reads as a loop from the high chase camera.
-            float side = Random.value < 0.5f ? -1f : 1f;
+            // Tilt the curl between flat and upright, curling away from the flock, so it reads as a loop.
             wisp.curlAxis = Vector3.Slerp(Vector3.right * side, Vector3.up, Random.Range(0.2f, 0.6f)).normalized;
             wisp.line.gameObject.SetActive(true);
         }

@@ -1,6 +1,10 @@
-"""Hunter blind (Low band hazard): a straw-bundle duck blind with a camo net roof, a bearded hunter in camo and a
-blaze-orange cap aiming a double-barrel shotgun up at the flock, Canada goose decoys out front and cattails around
-the base.
+"""Hunter blind (Low band hazard), in three assets so the hunter can turn and aim in Unity:
+    SM_HunterBlind  straw-bundle duck blind, grass-mat roof, Canada goose decoys and cattails; SOCKET_Hunter marks
+                    where the hunter stands (torso base)
+    SM_Hunter_Body  bearded hunter in camo and a blaze-orange cap (pivot at the torso base, turns to face a target);
+                    SOCKET_Gun marks the shoulder pivot
+    SM_Hunter_Gun   both arms and the double-barrel shotgun (pivot at the shoulders, tilts to aim); SOCKET_Muzzle
+                    marks the barrel tip
 
 Pivot at the base center (z = 0). Parts are laid out facing +Y, then the whole model is turned 180 degrees so it
 faces Blender -Y: checked in Unity, Blender +Y comes out as Unity +Z (the flight direction, the opposite of the
@@ -19,6 +23,8 @@ from obstacles.common import BASE, DARK, EXTRA_DARK, LIGHT
 
 BAND_NOTE = "Low band 4-12 m: the hunter shoots geese flying low over the blind"
 MUZZLE_SOCKET = "SOCKET_Muzzle"
+HUNTER_SOCKET = "SOCKET_Hunter"
+GUN_SOCKET = "SOCKET_Gun"
 
 STRAW_STRIP = "CornRows"           # DryGrass / Mustard bands: reads as bundled straw
 STRAW_STRIPE_SPAN = 0.35           # fraction of the strip mapped across one bundle (about 3-4 stripes)
@@ -86,6 +92,7 @@ GUN_BARREL_WIDTH = 0.08
 GUN_BARREL_SPACING = 0.1
 GUN_FORE_END = (0.45, 0.95)        # fraction along the gun from the receiver
 GUN_FORE_END_WIDTH = (0.15, 0.13)
+GUN_PIVOT = Vector((0.0, 0.08, 1.13))   # midpoint between the shoulders: arms and gun tilt about this point
 
 # ---------------------------------------------------------------- Canada goose decoys (x, y, yaw degrees, feeding)
 DECOYS = ((-1.9, 3.5, 20.0, False), (0.7, 4.4, -35.0, True), (2.3, 3.1, 60.0, False))
@@ -94,9 +101,11 @@ DECOY_HEAD_RADIUS = 0.17
 DECOY_HEAD_STRETCH = (0.85, 1.35, 0.9)
 
 RULES = {
-    "SM_HunterBlind": common.AssetRules(common.PIVOT_BASE, (4.0, 6.5), sockets=(MUZZLE_SOCKET,),
-                                        band_note=BAND_NOTE),
+    "SM_HunterBlind": common.AssetRules(common.PIVOT_BASE, (2.5, 5.0), sockets=(HUNTER_SOCKET,), band_note=BAND_NOTE),
+    "SM_Hunter_Body": common.AssetRules(common.PIVOT_BASE, (1.8, 3.2), sockets=(GUN_SOCKET,), band_note=BAND_NOTE),
+    # SM_Hunter_Gun pivots at the shoulders, not its bounds center; _gun_rules() supplies the expected center.
 }
+FACE_FLOCK = Matrix.Rotation(math.pi, 4, "Z")  # built facing +Y, turned to face -Y (= Unity -Z, the oncoming flock)
 
 
 def _scale(x, y, z):
@@ -235,10 +244,15 @@ def _shotgun(builder, place):
     common.add(builder, common.beam(fore_start, fore_end, *GUN_FORE_END_WIDTH), "Wood", DARK, place)
 
 
-def _hunter(builder, rng):
-    """Builds the hunter and returns the barrel tip in model space."""
+def _hunter_base():
+    """Hunter torso base in blind space (before recentering)."""
     x, y = HUNTER_POSITION
-    place = Matrix.Translation((x, y, BLIND_SIZE[2] - HUNTER_SINK)) @ Matrix.Scale(HUNTER_SCALE, 4)
+    return Vector((x, y, BLIND_SIZE[2] - HUNTER_SINK))
+
+
+def _hunter_body(builder, rng):
+    """Torso, vest, head, beard and cap, with the pivot at the torso base."""
+    place = Matrix.Scale(HUNTER_SCALE, 4)
 
     torso = common.lathe(TORSO_PROFILE, TORSO_SIDES, angle_offset=math.pi / TORSO_SIDES)
     common.add(builder, torso, "Moss", matrix=place @ _scale(1.0, TORSO_DEPTH_SCALE, 1.0), uv_for_face=_camo(rng))
@@ -271,10 +285,30 @@ def _hunter(builder, rng):
         common.add(builder, common.centered_box(flap_x, flap_y, flap_z, CAP_Z - flap_z + 0.04, x=side * bottom * 0.95),
                    "Pumpkin", DARK, place)
 
+
+
+def _hunter_gun(builder, rng):
+    """Both arms and the shotgun, with the pivot at the shoulders. Returns the barrel tip."""
+    place = Matrix.Scale(HUNTER_SCALE, 4) @ Matrix.Translation(-GUN_PIVOT)
     _limb(builder, rng, RIGHT_ARM, ARM_WIDTH, place)
     _limb(builder, rng, LEFT_ARM, ARM_WIDTH, place)
     _shotgun(builder, place)
     return place @ GUN_TIP
+
+
+def _gun_rules():
+    """Gun rules with the bounds center its shoulder pivot implies (geometry is seed-independent)."""
+    builder = common.new_builder()
+    _hunter_gun(builder, random.Random(0))
+    vertices = [FACE_FLOCK @ v for v in builder.vertices]
+    low = Vector(tuple(min(v[i] for v in vertices) for i in range(3)))
+    high = Vector(tuple(max(v[i] for v in vertices) for i in range(3)))
+    return common.AssetRules(common.PIVOT_CENTER, (1.0, 2.6), expected_center=tuple((low + high) * 0.5),
+                             sockets=(MUZZLE_SOCKET,), band_note=BAND_NOTE)
+
+
+def _rules(spec):
+    return _gun_rules() if spec.mesh_name == "SM_Hunter_Gun" else RULES[spec.mesh_name]
 
 
 # ------------------------------------------------------------------------------------------------ decoys
@@ -311,32 +345,45 @@ def _decoys(builder, rng):
                    "GooseCharcoal", EXTRA_DARK, place)
 
 
+def _face_flock(builder):
+    builder.vertices = [FACE_FLOCK @ vertex for vertex in builder.vertices]
+
+
 def build(spec, seed):
-    """Builds the hunter blind and returns its mesh object (with SOCKET_Muzzle at the barrel tip)."""
+    """Builds one hunter piece (chosen by spec.mesh_name) and returns its mesh object with its socket."""
     rng = random.Random(seed)
     builder = common.new_builder()
-    _blind(builder, rng)
-    _cattails(builder, rng)
-    muzzle = _hunter(builder, rng)
-    _decoys(builder, rng)
-    offset = common.recenter(builder, keep_z=True)  # decoys sit out front; keep the footprint centered on the pivot
-    face_flock = Matrix.Rotation(math.pi, 4, "Z")
-    builder.vertices = [face_flock @ vertex for vertex in builder.vertices]
-    obj = common.finish(builder, spec)
-    common.add_socket(obj, MUZZLE_SOCKET, face_flock @ (muzzle - offset))
+    if spec.mesh_name == "SM_HunterBlind":
+        _blind(builder, rng)
+        _cattails(builder, rng)
+        _decoys(builder, rng)
+        offset = common.recenter(builder, keep_z=True)  # decoys sit out front; keep the footprint centered
+        _face_flock(builder)
+        obj = common.finish(builder, spec)
+        common.add_socket(obj, HUNTER_SOCKET, FACE_FLOCK @ (_hunter_base() - offset))
+    elif spec.mesh_name == "SM_Hunter_Body":
+        _hunter_body(builder, rng)
+        _face_flock(builder)
+        obj = common.finish(builder, spec)
+        common.add_socket(obj, GUN_SOCKET, FACE_FLOCK @ (GUN_PIVOT * HUNTER_SCALE))
+    else:
+        muzzle = _hunter_gun(builder, rng)
+        _face_flock(builder)
+        obj = common.finish(builder, spec)
+        common.add_socket(obj, MUZZLE_SOCKET, FACE_FLOCK @ muzzle)
     return obj
 
 
 def validate(obj, spec):
-    """Generic + obstacle checks (pivot, height, muzzle socket, winding)."""
-    return checks.validate_asset(obj, spec, RULES[spec.mesh_name])
+    """Generic + obstacle checks (pivot, height, socket, winding)."""
+    return checks.validate_asset(obj, spec, _rules(spec))
 
 
 def export(obj, spec, filepath):
-    """Plain FBX export (the muzzle socket exports as an empty)."""
-    return checks.export_asset(obj, spec, RULES[spec.mesh_name], filepath)
+    """Plain FBX export (sockets export as empties)."""
+    return checks.export_asset(obj, spec, _rules(spec), filepath)
 
 
 def preview(spec, seed):
     """Auto-framed contact sheet with goose-size marker and altitude bands."""
-    return preview_sheets.contact_sheet(spec, RULES[spec.mesh_name])
+    return preview_sheets.contact_sheet(spec, _rules(spec))
