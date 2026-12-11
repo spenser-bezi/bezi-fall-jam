@@ -18,7 +18,7 @@ namespace FallIsLife.Data
         public float windSpeed;
         public WeatherType weather = WeatherType.Clear;
         [Range(MinRating, MaxRating)] public int hazardLevel = MinRating;
-        [Tooltip("Hunter presence shown on route cards (0 = none).")]
+        [Tooltip("Hunters on this leg: one per pip, shown on route cards (0 = none). Spawned by HunterSpawner.")]
         [Range(0, MaxRating)] public int hunterLevel;
         [Range(MinRating, MaxRating)] public int snackDensity = MinRating;
         [Min(0)] public int lostGeeseCount = 1;

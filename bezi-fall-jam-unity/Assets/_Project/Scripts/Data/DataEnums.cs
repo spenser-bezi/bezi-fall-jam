@@ -18,7 +18,8 @@ namespace FallIsLife.Data
         PowerLines,
         Balloon,
         Plane,
-        StormCloud
+        StormCloud,
+        Hunter
     }
 
     /// <summary>Pickup kinds from GDD §5.7.</summary>

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7693133460145677949}
   - component: {fileID: 6269489211695678024}
   - component: {fileID: 9004499300799131082}
+  - component: {fileID: 5657105140025078003}
   m_Layer: 0
   m_Name: WorldGenerator
   m_TagString: Untagged
@@ -89,3 +90,20 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
   obstacleSpawner: {fileID: 7693133460145677949}
   pickupSpawner: {fileID: 6269489211695678024}
+  hunterSpawner: {fileID: 5657105140025078003}
+--- !u!114 &5657105140025078003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6234214736514385954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 547fae3ff174f413d8f8e9c885bd2a18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.World.HunterSpawner
+  settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
+  flightBalance: {fileID: 11400000, guid: 2de5fb46ed7324134b202318cac834d2, type: 2}
+  hunterDefinition: {fileID: 11400000, guid: 9d8ed6c3c9d4a4e61a4a1af165a5090c, type: 2}
+  lateralSpread: 0.6

@@ -17,6 +17,7 @@ namespace FallIsLife.World
         [SerializeField] private WorldGenSettings settings;
         [SerializeField] private ObstacleSpawner obstacleSpawner;
         [SerializeField] private PickupSpawner pickupSpawner;
+        [SerializeField] private HunterSpawner hunterSpawner;
 
         private readonly Dictionary<int, List<PooledTile>> activeRows = new Dictionary<int, List<PooledTile>>();
         private readonly Dictionary<GameObject, Stack<GameObject>> pool = new Dictionary<GameObject, Stack<GameObject>>();
@@ -62,6 +63,7 @@ namespace FallIsLife.World
 
             obstacleSpawner?.BeginLeg(leg, followTarget, random.Next());
             pickupSpawner?.BeginLeg(leg, followTarget, random.Next());
+            hunterSpawner?.BeginLeg(leg, followTarget, random.Next());
         }
 
         private void Update()

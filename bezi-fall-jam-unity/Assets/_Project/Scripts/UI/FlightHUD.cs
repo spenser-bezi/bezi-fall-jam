@@ -32,6 +32,8 @@ namespace FallIsLife.UI
         private const float MarkerHeightOffset = 2.5f;
 
         [SerializeField] private float warningDisplayDuration = 2.5f;
+        [Tooltip("Hazards within this many meters (X) of the leader read as AHEAD instead of left/right.")]
+        [SerializeField] private float hazardAheadHalfWidth = 15f;
         [Range(0f, 1f)]
         [SerializeField] private float lowMeterThreshold = 0.25f;
 
@@ -164,8 +166,15 @@ namespace FallIsLife.UI
             }
             FlightSceneController flight = FlightSceneController.Current;
             float leaderX = flight != null && flight.Leader != null ? flight.Leader.transform.position.x : 0f;
-            string arrow = worldPosition.x >= leaderX ? "->" : "<-";
-            trafficWarning.text = worldPosition.x >= leaderX ? $"[!] {label} {arrow}" : $"{arrow} {label} [!]";
+            float offsetX = worldPosition.x - leaderX;
+            if (Mathf.Abs(offsetX) <= hazardAheadHalfWidth)
+            {
+                trafficWarning.text = $"[!] {label} AHEAD";
+            }
+            else
+            {
+                trafficWarning.text = offsetX > 0f ? $"[!] {label} ->" : $"<- {label} [!]";
+            }
             trafficWarning.RemoveFromClassList(HiddenClass);
             warningTimeRemaining = warningDisplayDuration;
         }

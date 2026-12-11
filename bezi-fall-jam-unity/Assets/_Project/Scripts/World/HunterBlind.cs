@@ -1,0 +1,183 @@
+using System.Collections.Generic;
+using FallIsLife.Core;
+using FallIsLife.Flight;
+using UnityEngine;
+
+namespace FallIsLife.World
+{
+    /// <summary>
+    /// Hunter in a duck blind. Its trigger covers the Low band above the blind: flying Mid or High passes safely.
+    /// Raises the HUD "HUNTERS" warning as the flock approaches. While geese are in range it aims (blinking red
+    /// light), then fires: one goose in range is knocked out of formation (honk to recall it). Limited shots.
+    /// </summary>
+    public class HunterBlind : Obstacle
+    {
+        public const string WarningLabel = "HUNTERS";
+
+        private enum HunterState { Idle, Aiming, Reloading, OutOfShots }
+
+        [Tooltip("Raise the HUD warning when the flock leader is this many meters (along Z) from the blind.")]
+        [SerializeField] private float warningDistance = 55f;
+        [SerializeField] private float aimDuration = 0.9f;
+        [SerializeField] private float reloadDuration = 1.6f;
+        [Min(1)] [SerializeField] private int maxShots = 2;
+
+        [Header("Telegraph")]
+        [SerializeField] private Light aimLight;
+        [SerializeField] private float aimLightIntensity = 6f;
+        [SerializeField] private float aimBlinkFrequency = 14f;
+        [SerializeField] private Light muzzleFlash;
+        [SerializeField] private float muzzleFlashIntensity = 12f;
+        [SerializeField] private float muzzleFlashDuration = 0.08f;
+
+        private readonly HashSet<GooseAgent> geeseInRange = new HashSet<GooseAgent>();
+        private readonly List<GooseAgent> shotCandidates = new List<GooseAgent>();
+        private HunterState state = HunterState.Idle;
+        private float stateTimer;
+        private float flashTimer;
+        private int shotsFired;
+        private bool hasWarned;
+
+        private void Start()
+        {
+            SetLight(aimLight, 0f);
+            SetLight(muzzleFlash, 0f);
+        }
+
+        /// <inheritdoc />
+        protected override void OnGooseEnter(GooseAgent goose)
+        {
+            geeseInRange.Add(goose);
+        }
+
+        /// <inheritdoc />
+        protected override void OnGooseExit(GooseAgent goose)
+        {
+            geeseInRange.Remove(goose);
+        }
+
+        private void Update()
+        {
+            UpdateWarning();
+            UpdateMuzzleFlash();
+            geeseInRange.RemoveWhere(goose => goose == null || !goose.IsActiveInFlock);
+
+            switch (state)
+            {
+                case HunterState.Idle:
+                    if (geeseInRange.Count > 0)
+                    {
+                        state = HunterState.Aiming;
+                        stateTimer = aimDuration;
+                    }
+                    break;
+                case HunterState.Aiming:
+                    UpdateAiming();
+                    break;
+                case HunterState.Reloading:
+                    stateTimer -= Time.deltaTime;
+                    if (stateTimer <= 0f)
+                    {
+                        state = HunterState.Idle;
+                    }
+                    break;
+            }
+        }
+
+        private void UpdateWarning()
+        {
+            if (hasWarned || Target == null)
+            {
+                return;
+            }
+            float distanceAhead = transform.position.z - Target.position.z;
+            if (distanceAhead <= warningDistance)
+            {
+                hasWarned = true;
+                GameEvents.RaiseHazardWarning(WarningLabel, transform.position);
+            }
+        }
+
+        private void UpdateAiming()
+        {
+            if (geeseInRange.Count == 0)
+            {
+                // The flock climbed or slipped out of range before the shot: stand down.
+                SetLight(aimLight, 0f);
+                state = HunterState.Idle;
+                return;
+            }
+
+            stateTimer -= Time.deltaTime;
+            float blink = Mathf.Sin(Time.time * aimBlinkFrequency) > 0f ? 1f : 0f;
+            SetLight(aimLight, blink * aimLightIntensity);
+            if (stateTimer > 0f)
+            {
+                return;
+            }
+
+            SetLight(aimLight, 0f);
+            Fire();
+            shotsFired++;
+            state = shotsFired >= maxShots ? HunterState.OutOfShots : HunterState.Reloading;
+            stateTimer = reloadDuration;
+        }
+
+        private void Fire()
+        {
+            flashTimer = muzzleFlashDuration;
+            SetLight(muzzleFlash, muzzleFlashIntensity);
+
+            GooseAgent victim = PickVictim();
+            if (victim != null)
+            {
+                victim.OnObstacleHit(this);
+            }
+        }
+
+        /// <summary>Prefers a follower in range; the leader is only targeted when it is alone in range.</summary>
+        private GooseAgent PickVictim()
+        {
+            shotCandidates.Clear();
+            GooseAgent leaderInRange = null;
+            foreach (GooseAgent goose in geeseInRange)
+            {
+                if (goose.IsLeader)
+                {
+                    leaderInRange = goose;
+                }
+                else
+                {
+                    shotCandidates.Add(goose);
+                }
+            }
+            if (shotCandidates.Count > 0)
+            {
+                return shotCandidates[Random.Range(0, shotCandidates.Count)];
+            }
+            return leaderInRange;
+        }
+
+        private void UpdateMuzzleFlash()
+        {
+            if (flashTimer <= 0f)
+            {
+                return;
+            }
+            flashTimer -= Time.deltaTime;
+            if (flashTimer <= 0f)
+            {
+                SetLight(muzzleFlash, 0f);
+            }
+        }
+
+        private static void SetLight(Light light, float intensity)
+        {
+            if (light != null)
+            {
+                light.intensity = intensity;
+                light.enabled = intensity > 0f;
+            }
+        }
+    }
+}
