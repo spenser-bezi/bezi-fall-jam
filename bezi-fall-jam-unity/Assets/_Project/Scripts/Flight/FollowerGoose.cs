@@ -16,6 +16,17 @@ namespace FallIsLife.Flight
         private const float BankFromLateralSpeedDivisor = 10f;
         private const float MaxVisualBankAngle = 25f;
 
+        // Wing flap speed (Animator FlapSpeed: 0 glide, 1 cruise, 2 max). Mirrors the leader's climb/glide feel.
+        private const float CruiseFlapSpeed = 1f;
+        private const float PersonalFlapVariation = 0.1f;
+        private const float CatchUpFlapBoost = 0.5f;
+        private const float CatchUpRelativeSpeed = 4f;
+        private const float ClimbFlapBoost = 0.8f;
+        private const float GlideFlapReduction = 0.6f;
+        private const float VerticalSpeedForFullEffect = 6f;
+        private const float StragglerFlapSpeed = 1.5f;
+        private const float LeavingFlapSpeed = 1.2f;
+
         private GooseAgent agent;
         private FlockController flock;
         private FlockBalance balance;
@@ -26,6 +37,7 @@ namespace FallIsLife.Flight
         private Vector3 leaveDirection;
         private float leaveTimeRemaining;
         private Vector3 lastPosition;
+        private float personalFlapScale = 1f;
 
         public GooseAgent Agent => agent;
         public GooseState State => agent.State;
@@ -48,6 +60,7 @@ namespace FallIsLife.Flight
             balance = flockBalance;
             agent.Initialize(owner);
             lastPosition = transform.position;
+            personalFlapScale = 1f + Random.Range(-PersonalFlapVariation, PersonalFlapVariation);
         }
 
         /// <summary>Sets the slot offset relative to the leader (world axes; the flock always faces +Z).</summary>
@@ -161,6 +174,27 @@ namespace FallIsLife.Flight
             }
             agent.VisualRoot.localRotation = Quaternion.Euler(0f, 0f, roll);
             agent.AnimationDriver?.SetBank(bank);
+            agent.AnimationDriver?.SetFlapSpeed(CalculateFlapSpeed(deltaTime));
+        }
+
+        /// <summary>Cruise flap with a personal pace; harder while moving relative to the leader or climbing, easier descending.</summary>
+        private float CalculateFlapSpeed(float deltaTime)
+        {
+            switch (agent.State)
+            {
+                case GooseState.Straggling:
+                    return StragglerFlapSpeed * personalFlapScale;
+                case GooseState.Leaving:
+                    return LeavingFlapSpeed * personalFlapScale;
+            }
+
+            Vector3 velocity = (transform.position - lastPosition) / deltaTime;
+            float climb = Mathf.Clamp(velocity.y / VerticalSpeedForFullEffect, -1f, 1f);
+            float flap = CruiseFlapSpeed + Mathf.Max(0f, climb) * ClimbFlapBoost - Mathf.Max(0f, -climb) * GlideFlapReduction;
+            // Moving relative to the leader means changing slots or catching up (in steady flight it is ~0).
+            Vector3 leaderVelocity = flock.Leader != null ? flock.Leader.Velocity : velocity;
+            flap += Mathf.Clamp01((velocity - leaderVelocity).magnitude / CatchUpRelativeSpeed) * CatchUpFlapBoost;
+            return flap * personalFlapScale;
         }
     }
 }

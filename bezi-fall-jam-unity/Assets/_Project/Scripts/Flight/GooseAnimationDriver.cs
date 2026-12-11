@@ -28,6 +28,8 @@ namespace FallIsLife.Flight
 
         [Tooltip("Set swimming on start (e.g. geese floating in the Night diorama).")]
         [SerializeField] private bool swimOnStart;
+        [Tooltip("Start the animation at a random point in its cycle so a flock does not flap in lockstep.")]
+        [SerializeField] private bool randomizeCyclePhase = true;
 
         private Animator animator;
         private readonly HashSet<int> availableParameters = new HashSet<int>();
@@ -42,6 +44,10 @@ namespace FallIsLife.Flight
             if (swimOnStart)
             {
                 SetSwimming(true);
+            }
+            if (randomizeCyclePhase && animator != null && animator.isActiveAndEnabled)
+            {
+                animator.Play(0, 0, Random.value);  // state hash 0 = keep the current state, only move its time
             }
         }
 
