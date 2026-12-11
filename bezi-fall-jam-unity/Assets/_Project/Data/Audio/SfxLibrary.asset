@@ -47,6 +47,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1420d51169f742b59a244474e48ad00b, type: 3}
   - {fileID: 8300000, guid: 48efda9c2d9746e58d797d5e779e97e8, type: 3}
   - {fileID: 8300000, guid: 49f464117c794433a9a77d439df25f0b, type: 3}
+  hunterVoiceFemale:
+  - {fileID: 8300000, guid: f4f727b227b4743209b3ce1e75137469, type: 3}
+  - {fileID: 8300000, guid: 8fcecd71f9b1f4c21a33ef4092019d1c, type: 3}
+  - {fileID: 8300000, guid: eb5f7a2aa6f2b499c8c14b6d4d01d80c, type: 3}
+  - {fileID: 8300000, guid: 50a0515292a334849ba7a0301adc61ea, type: 3}
+  - {fileID: 8300000, guid: fe08f2b9f77814d8baeec20e2051fb57, type: 3}
+  - {fileID: 8300000, guid: 8e50cbd4fdb5b41ea95d1415ad354cf4, type: 3}
   gooseLost: {fileID: 0}
   gooseRecruited: {fileID: 0}
   pickup: {fileID: 0}

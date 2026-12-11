@@ -14,6 +14,8 @@ namespace FallIsLife.Data
         public AudioClip[] gunshot = new AudioClip[0];
         [Tooltip("Played when geese first fly into a hunter's range.")]
         public AudioClip[] hunterVoice = new AudioClip[0];
+        [Tooltip("Female hunters' callouts (blender/scripts/audio/feminize_voice.py makes them from hunterVoice).")]
+        public AudioClip[] hunterVoiceFemale = new AudioClip[0];
         public AudioClip gooseLost;
         public AudioClip gooseRecruited;
         public AudioClip pickup;

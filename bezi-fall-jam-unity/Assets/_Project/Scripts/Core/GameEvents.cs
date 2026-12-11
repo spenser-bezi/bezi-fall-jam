@@ -22,6 +22,8 @@ namespace FallIsLife.Core
         public static event Action<PickupType> PickupCollected;
         public static event Action QuackPerformed;
         public static event Action<Vector3> HunterSpotted;
+        /// <summary>A hunter calls out as geese fly into range (position, true for a female hunter): picks the voice.</summary>
+        public static event Action<Vector3, bool> HunterCalledOut;
         public static event Action<Vector3> HunterShot;
         public static event Action<PowerupType> PowerupActivated;
         public static event Action<PowerupType, int> PowerupPurchased;
@@ -42,6 +44,7 @@ namespace FallIsLife.Core
             PickupCollected = null;
             QuackPerformed = null;
             HunterSpotted = null;
+            HunterCalledOut = null;
             HunterShot = null;
             PowerupActivated = null;
             PowerupPurchased = null;
@@ -82,6 +85,9 @@ namespace FallIsLife.Core
 
         /// <summary>Raises <see cref="HunterSpotted"/> when geese fly into a hunter's range (hunter at <paramref name="worldPosition"/>).</summary>
         public static void RaiseHunterSpotted(Vector3 worldPosition) => HunterSpotted?.Invoke(worldPosition);
+
+        /// <summary>Raises <see cref="HunterCalledOut"/> with the hunter's position and whether the hunter is female.</summary>
+        public static void RaiseHunterCalledOut(Vector3 worldPosition, bool isFemale) => HunterCalledOut?.Invoke(worldPosition, isFemale);
 
         /// <summary>Raises <see cref="HunterShot"/> when a hunter fires (hunter at <paramref name="worldPosition"/>).</summary>
         public static void RaiseHunterShot(Vector3 worldPosition) => HunterShot?.Invoke(worldPosition);

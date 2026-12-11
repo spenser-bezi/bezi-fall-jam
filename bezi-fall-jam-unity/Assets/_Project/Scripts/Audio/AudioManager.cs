@@ -66,7 +66,7 @@ namespace FallIsLife.Audio
             GameEvents.GooseRecruited += HandleGooseRecruited;
             GameEvents.PickupCollected += HandlePickupCollected;
             GameEvents.HazardWarning += HandleHazardWarning;
-            GameEvents.HunterSpotted += HandleHunterSpotted;
+            GameEvents.HunterCalledOut += HandleHunterCalledOut;
             GameEvents.HunterShot += HandleHunterShot;
             GameEvents.PowerupActivated += HandlePowerupActivated;
             GameEvents.PowerupPurchased += HandlePowerupPurchased;
@@ -82,7 +82,7 @@ namespace FallIsLife.Audio
             GameEvents.GooseRecruited -= HandleGooseRecruited;
             GameEvents.PickupCollected -= HandlePickupCollected;
             GameEvents.HazardWarning -= HandleHazardWarning;
-            GameEvents.HunterSpotted -= HandleHunterSpotted;
+            GameEvents.HunterCalledOut -= HandleHunterCalledOut;
             GameEvents.HunterShot -= HandleHunterShot;
             GameEvents.PowerupActivated -= HandlePowerupActivated;
             GameEvents.PowerupPurchased -= HandlePowerupPurchased;
@@ -155,8 +155,16 @@ namespace FallIsLife.Audio
 
         private void HandlePowerupPurchased(PowerupType type, int newLevel) => PlaySfx(sfxLibrary != null ? sfxLibrary.pickup : null);
 
-        private void HandleHunterSpotted(Vector3 hunterPosition) =>
-            hunterVoicePlayer.Play(sfxLibrary != null ? sfxLibrary.hunterVoice : null, minHunterVoicePitch, maxHunterVoicePitch, hunterVoiceVolume);
+        private void HandleHunterCalledOut(Vector3 hunterPosition, bool isFemale)
+        {
+            AudioClip[] voices = null;
+            if (sfxLibrary != null)
+            {
+                bool hasFemaleVoices = sfxLibrary.hunterVoiceFemale != null && sfxLibrary.hunterVoiceFemale.Length > 0;
+                voices = isFemale && hasFemaleVoices ? sfxLibrary.hunterVoiceFemale : sfxLibrary.hunterVoice;
+            }
+            hunterVoicePlayer.Play(voices, minHunterVoicePitch, maxHunterVoicePitch, hunterVoiceVolume);
+        }
 
         private void HandleHunterShot(Vector3 hunterPosition) =>
             gunshotPlayer.Play(sfxLibrary != null ? sfxLibrary.gunshot : null, minGunshotPitch, maxGunshotPitch, gunshotVolume);

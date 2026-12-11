@@ -49,6 +49,7 @@ namespace FallIsLife.World
         private bool hadGeeseInRange;
         private float lastCalloutTime = float.NegativeInfinity;
         private GooseAgent aimTarget;
+        private HunterLook look;
         private GooseAgent lastShot;
         private float lastShotTime = float.NegativeInfinity;
 
@@ -68,6 +69,7 @@ namespace FallIsLife.World
 
         private void Start()
         {
+            look = GetComponentInChildren<HunterLook>(true);
             SetLight(aimLight, 0f);
             SetLight(muzzleFlash, 0f);
         }
@@ -137,6 +139,7 @@ namespace FallIsLife.World
             {
                 lastCalloutTime = Time.time;
                 GameEvents.RaiseHunterSpotted(transform.position);
+                GameEvents.RaiseHunterCalledOut(transform.position, look != null && look.IsFemale);
             }
             hadGeeseInRange = hasGeeseInRange;
         }
