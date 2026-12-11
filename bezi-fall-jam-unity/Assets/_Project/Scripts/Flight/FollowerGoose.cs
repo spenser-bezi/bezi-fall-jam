@@ -79,6 +79,8 @@ namespace FallIsLife.Flight
 
         [Tooltip("Feathers and blood spawned when this goose is shot.")]
         [SerializeField] private GooseDeathFX deathFxPrefab;
+        [Tooltip("Angel that carries this goose's spirit to heaven when it is shot.")]
+        [SerializeField] private GooseAscension ascensionPrefab;
 
         public GooseAgent Agent => agent;
         public GooseState State => agent.State;
@@ -144,7 +146,7 @@ namespace FallIsLife.Flight
         }
 
         /// <summary>Shot: goes limp, bursts feathers and a little blood, and tumbles to the ground.</summary>
-        public void BeginDying(Vector3 initialVelocity)
+        public void BeginDying(Vector3 initialVelocity, Vector3 flockVelocity)
         {
             agent.SetState(GooseState.Dying);
             StragglerTimeRemaining = 0f;
@@ -158,6 +160,10 @@ namespace FallIsLife.Flight
             {
                 deathFx = Instantiate(deathFxPrefab, transform.position, Quaternion.identity);
                 deathFx.Hit(transform.position);
+            }
+            if (ascensionPrefab != null)
+            {
+                Instantiate(ascensionPrefab).Begin(transform.position, flockVelocity);
             }
         }
 

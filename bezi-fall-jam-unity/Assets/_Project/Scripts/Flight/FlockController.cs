@@ -237,7 +237,7 @@ namespace FallIsLife.Flight
             }
             followers.Remove(follower);
             Vector3 flockVelocity = leader != null ? leader.Velocity : Vector3.zero;
-            follower.BeginDying(flockVelocity + impulse);
+            follower.BeginDying(flockVelocity + impulse, flockVelocity);
             RefreshSlots();
             RecordLoss(reason);
         }

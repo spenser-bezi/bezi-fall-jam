@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.FollowerGoose
   deathFxPrefab: {fileID: 565046186689694192, guid: 8eb41924022514496b1766c71dce8775, type: 3}
+  ascensionPrefab: {fileID: 2422492028034052751, guid: f7046247eeac24ee8a5ba4fb7f67a745, type: 3}
 --- !u!1 &5560096178217119527
 GameObject:
   m_ObjectHideFlags: 0
