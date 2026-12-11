@@ -3,7 +3,7 @@ using UnityEngine;
 namespace FallIsLife.Flight
 {
     /// <summary>
-    /// Follow camera per GDD §5.1: perspective ~35° FOV, pitched ~50° down, behind and above the leader,
+    /// Follow camera per GDD §5.1: perspective ~35° FOV, pitched down by the player-adjustable <see cref="CameraSettings.Pitch"/>, behind and above the leader,
     /// with the leader ~40% from the bottom of the screen, smooth lag, steer drift, and shake on wobble.
     /// </summary>
     public class FlightCameraRig : MonoBehaviour
@@ -13,8 +13,7 @@ namespace FallIsLife.Flight
 
         [SerializeField] private Camera rigCamera;
         [SerializeField] private float fieldOfView = 35f;
-        [SerializeField] private float pitchAngle = 50f;
-        [Tooltip("Distance from the camera to the leader along the view ray.")]
+        [Tooltip("Distance from the camera to the leader along the view ray at 1x zoom; divided by CameraSettings.Zoom.")]
         [SerializeField] private float followDistance = 58f;
         [Range(0f, 1f)]
         [SerializeField] private float leaderScreenHeight = 0.4f;
@@ -29,8 +28,37 @@ namespace FallIsLife.Flight
         private Vector3 followVelocity;
         private float drift;
         private float driftVelocity;
+        private float pitchAngle = CameraSettings.DefaultPitch;
+        private float zoom = CameraSettings.DefaultZoom;
 
         public Camera Camera => rigCamera;
+
+        private void OnEnable()
+        {
+            ReadSettings();
+            CameraSettings.Changed += HandleSettingsChanged;
+        }
+
+        private void OnDisable()
+        {
+            CameraSettings.Changed -= HandleSettingsChanged;
+        }
+
+        private void ReadSettings()
+        {
+            pitchAngle = CameraSettings.Pitch;
+            zoom = CameraSettings.Zoom;
+        }
+
+        private void HandleSettingsChanged()
+        {
+            ReadSettings();
+            if (target != null)
+            {
+                transform.position = CalculateDesiredPosition(drift);
+                transform.rotation = Quaternion.Euler(pitchAngle, 0f, 0f);
+            }
+        }
 
         /// <summary>Starts following a leader and snaps to its position.</summary>
         public void SetTarget(LeaderGooseController leader)
@@ -76,7 +104,7 @@ namespace FallIsLife.Flight
             float extraPitchDegrees = Mathf.Atan(offsetFromCenter * Mathf.Tan(halfFovRadians)) * Mathf.Rad2Deg;
             float rayPitchRadians = (pitchAngle + extraPitchDegrees) * Mathf.Deg2Rad;
 
-            Vector3 offset = new Vector3(0f, Mathf.Sin(rayPitchRadians), -Mathf.Cos(rayPitchRadians)) * followDistance;
+            Vector3 offset = new Vector3(0f, Mathf.Sin(rayPitchRadians), -Mathf.Cos(rayPitchRadians)) * (followDistance / zoom);
             Vector3 leaderPosition = target.transform.position;
             leaderPosition.x += lateralDrift;
             return leaderPosition + offset;

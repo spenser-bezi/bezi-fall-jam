@@ -5,6 +5,20 @@
             <ui:Label text="Paused" class="title" style="font-size: 48px;" />
             <ui:Button name="resume-button" text="Resume" class="button" />
             <ui:Button name="menu-button" text="Main Menu" class="button" />
+            <ui:VisualElement class="setting">
+                <ui:VisualElement class="setting__header">
+                    <ui:Label text="Camera Angle" class="body-text" />
+                    <ui:Label name="camera-pitch-value" text="25°" class="body-text" />
+                </ui:VisualElement>
+                <ui:Slider name="camera-pitch-slider" class="setting__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="setting">
+                <ui:VisualElement class="setting__header">
+                    <ui:Label text="Camera Zoom" class="body-text" />
+                    <ui:Label name="camera-zoom-value" text="2.0×" class="body-text" />
+                </ui:VisualElement>
+                <ui:Slider name="camera-zoom-slider" class="setting__slider" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

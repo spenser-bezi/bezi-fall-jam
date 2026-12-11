@@ -41,6 +41,11 @@
 .button--small { min-width: 64px; height: 48px; font-size: 22px; }
 .button-row { flex-direction: row; justify-content: center; margin-top: 16px; }
 
+/* Settings */
+.setting { width: 300px; margin-top: 16px; }
+.setting__header { flex-direction: row; justify-content: space-between; }
+.setting__slider { margin: 4px 0 0 0; }
+
 /* Bars */
 .bar { height: 16px; flex-grow: 1; background-color: rgba(0, 0, 0, 0.35); border-radius: 8px; overflow: hidden; min-width: 120px; }
 .bar__fill { height: 100%; width: 50%; background-color: var(--harvest-gold); border-radius: 8px; }

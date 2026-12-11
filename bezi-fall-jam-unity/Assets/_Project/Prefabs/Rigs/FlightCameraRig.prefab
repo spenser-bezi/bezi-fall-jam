@@ -175,7 +175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.FlightCameraRig
   rigCamera: {fileID: 5957397735269712437}
   fieldOfView: 35
-  pitchAngle: 50
   followDistance: 58
   leaderScreenHeight: 0.4
   followSmoothTime: 0.35
