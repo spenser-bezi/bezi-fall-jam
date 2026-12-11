@@ -39,3 +39,15 @@ MonoBehaviour:
       weight: 1
     traits:
     - {fileID: 11400000, guid: aa7b200d3837749c09c94b3c172e3c0a, type: 2}
+  layoutSeeds:
+  - seed: 1
+    approvedFingerprint: 
+    note: score 0.25
+  - seed: 100
+    approvedFingerprint: 
+    note: score 0.25
+  - seed: 99
+    approvedFingerprint: 
+    note: score 0.25
+  fixedPlacements: []
+  fixedPatterns: []

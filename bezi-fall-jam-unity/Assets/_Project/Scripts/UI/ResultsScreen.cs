@@ -69,7 +69,7 @@ namespace FallIsLife.UI
             mapContainer.Clear();
             var mapView = new RouteMapView();
             mapContainer.Add(mapView);
-            mapView.SetData(flowManager.RouteMap, run.CurrentStop, null, run.VisitedStops);
+            mapView.SetData(flowManager.RouteMap, run.Route, run.CurrentStop, null, run.VisitedStops);
         }
 
         /// <inheritdoc />

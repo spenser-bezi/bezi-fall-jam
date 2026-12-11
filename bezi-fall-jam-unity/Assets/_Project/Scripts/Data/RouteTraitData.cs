@@ -10,7 +10,8 @@ namespace FallIsLife.Data
         public string displayName;
         [TextArea] public string description;
         public Sprite icon;
-        public List<ObstacleMultiplier> obstacleMultipliers = new List<ObstacleMultiplier>();
+        [Tooltip("Boosts hazards, collectables and patterns carrying these tags. Boosted hazards can appear below their min difficulty.")]
+        public List<TagMultiplier> tagMultipliers = new List<TagMultiplier>();
         [Min(0f)] public float snackMultiplier = 1f;
         [Tooltip("Extra tailwind (m/s) while in the High band.")]
         [Min(0f)] public float jetStreamBonus;
@@ -20,17 +21,30 @@ namespace FallIsLife.Data
         [Tooltip("Geese that join overnight at this lake.")]
         [Min(0)] public int recruitsBonus;
 
-        /// <summary>Returns this trait's multiplier for an obstacle category (1 when unlisted).</summary>
-        public float GetObstacleMultiplier(ObstacleCategory category)
+        /// <summary>Returns the product of this trait's multipliers for every listed tag (1 when none match).</summary>
+        public float GetTagMultiplier(IReadOnlyList<SpawnTag> tags)
         {
-            foreach (ObstacleMultiplier entry in obstacleMultipliers)
+            float multiplier = 1f;
+            if (tags == null)
             {
-                if (entry.category == category)
+                return multiplier;
+            }
+            foreach (TagMultiplier entry in tagMultipliers)
+            {
+                if (entry.tag == null)
                 {
-                    return entry.multiplier;
+                    continue;
+                }
+                foreach (SpawnTag tag in tags)
+                {
+                    if (tag == entry.tag)
+                    {
+                        multiplier *= entry.multiplier;
+                        break;
+                    }
                 }
             }
-            return 1f;
+            return multiplier;
         }
     }
 }

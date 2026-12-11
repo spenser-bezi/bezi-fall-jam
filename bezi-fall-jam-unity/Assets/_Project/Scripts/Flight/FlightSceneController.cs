@@ -85,7 +85,8 @@ namespace FallIsLife.Flight
             LegWorldGenerator world = FindFirstObjectByType<LegWorldGenerator>();
             if (world != null)
             {
-                world.BeginLeg(Leg, flock.Leader.transform);
+                int maxRow = flowManager.RouteMap != null ? flowManager.RouteMap.MaxRow : destination.row;
+                world.BeginLeg(destination, maxRow, RunState.Seed, flock.Leader.transform);
             }
 
             FlightCameraRig cameraRig = FindFirstObjectByType<FlightCameraRig>();

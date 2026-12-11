@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using FallIsLife.Data;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -219,9 +220,10 @@ namespace FallIsLife.Core
 
             RestStopData start = routeMap != null ? routeMap.startStop : null;
             RestStopData destination = debugNextStop;
-            if (destination == null && start != null && start.nextStops.Count > 0)
+            IReadOnlyList<RestStopData> startOptions = state.Route.GetNextStops(start);
+            if (destination == null && startOptions.Count > 0)
             {
-                destination = start.nextStops[0];
+                destination = startOptions[0];
             }
             state.NextStop = destination;
 

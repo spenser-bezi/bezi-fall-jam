@@ -10,14 +10,11 @@ namespace FallIsLife.World
     /// </summary>
     public class Obstacle : MonoBehaviour
     {
-        [SerializeField] private ObstacleCategory category;
-
-        public ObstacleCategory Category => category;
-        public ObstacleDefinition Definition { get; private set; }
+        public HazardDefinition Definition { get; private set; }
         protected Transform Target { get; private set; }
 
-        /// <summary>Called by ObstacleSpawner right after spawning.</summary>
-        public virtual void Initialize(ObstacleDefinition definition, Transform target)
+        /// <summary>Called by LegWorldGenerator right after spawning.</summary>
+        public virtual void Initialize(HazardDefinition definition, Transform target)
         {
             Definition = definition;
             Target = target;

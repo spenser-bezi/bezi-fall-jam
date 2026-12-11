@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Jet Stream
   description: High band gets +3 m/s tailwind.
   icon: {fileID: 0}
-  obstacleMultipliers: []
+  tagMultipliers: []
   snackMultiplier: 1
   jetStreamBonus: 3
   enableFog: 0

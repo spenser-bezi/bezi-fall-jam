@@ -15,6 +15,10 @@ namespace FallIsLife.Data
         public float wideBackSpacing = 1.8f;
         public float tightenSpacingMultiplier = 0.45f;
         public float spacingSmoothTime = 0.3f;
+        [Tooltip("Longest the V can stay tightened in one go (seconds).")]
+        public float maxTightenDuration = 2.5f;
+        [Tooltip("Seconds after tightening ends before the V can tighten again.")]
+        public float tightenCooldown = 3f;
         public float followerSmoothTime = 0.25f;
 
         [Header("Honk (GDD §10)")]

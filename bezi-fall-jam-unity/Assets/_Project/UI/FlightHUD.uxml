@@ -23,6 +23,7 @@
         <ui:VisualElement class="hud__bar" picking-mode="Ignore">
             <ui:VisualElement class="hud__row" picking-mode="Ignore">
                 <ui:Label name="geese-label" text="GEESE x 12" class="hud__text" />
+                <ui:Label name="tighten-label" text="V READY" class="hud__text hud__accent" />
                 <ui:VisualElement name="geese-icons" class="goose-row" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud__row" picking-mode="Ignore">

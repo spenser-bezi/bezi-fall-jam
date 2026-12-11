@@ -24,8 +24,8 @@ namespace FallIsLife.World
         /// <summary>Effect amount (food points, geese, or climb meters).</summary>
         public float Amount => amount;
 
-        /// <summary>Called by PickupSpawner right after spawning to apply data values.</summary>
-        public virtual void Initialize(PickupDefinition definition)
+        /// <summary>Called by LegWorldGenerator right after spawning to apply data values.</summary>
+        public virtual void Initialize(CollectableDefinition definition)
         {
             if (definition != null)
             {

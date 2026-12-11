@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Thunderheads
   description: Storm clouds.
   icon: {fileID: 0}
-  obstacleMultipliers:
-  - category: 6
+  tagMultipliers:
+  - tag: {fileID: 11400000, guid: c57e163546c464c6db6c4fa9f1ea0bac, type: 2}
     multiplier: 4
   snackMultiplier: 1
   jetStreamBonus: 0

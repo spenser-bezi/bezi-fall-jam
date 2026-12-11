@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cf6a5989d99426b8bfc26a43b2a99f, type: 3}
+  m_Name: Collectable_Pumpkin
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.CollectableDefinition
+  displayName: Pumpkin
+  prefab: {fileID: 1949463740347403712, guid: 9fa42c0501d5f4293a52c0a17d692d6e, type: 3}
+  tags:
+  - {fileID: 11400000, guid: 951bcd4a7ae7a46969de3fc698df9f7c, type: 2}
+  - {fileID: 11400000, guid: 58630c3c54cdb4e5891275c8dea410ea, type: 2}
+  band: 0
+  groundAnchored: 1
+  weight: 1
+  minDifficulty: 0
+  maxPerLeg: 0
+  requiredGroundTags: []
+  forbiddenGroundTags:
+  - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
+  volumes:
+  - m_Center: {x: 0, y: 6, z: 0}
+    m_Extent: {x: 4.5, y: 6, z: 4.5}
+  driftExtents: {x: 0, y: 0}
+  type: 0
+  amount: 12
+  budgetCost: 12
+  scatter: 0

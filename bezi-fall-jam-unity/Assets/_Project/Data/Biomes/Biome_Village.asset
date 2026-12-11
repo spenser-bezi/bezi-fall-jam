@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Biome_Village
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: village
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}
   tiles:
   - prefab: {fileID: 5093360543476417227, guid: 54c40849db5604684841422e09f74227, type: 3}
     weight: 1

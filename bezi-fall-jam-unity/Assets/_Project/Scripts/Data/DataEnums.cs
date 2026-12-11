@@ -9,18 +9,6 @@ namespace FallIsLife.Data
         Stormy
     }
 
-    /// <summary>Obstacle families from GDD §5.8. Traits scale spawn weights per category.</summary>
-    public enum ObstacleCategory
-    {
-        Tree,
-        Steeple,
-        Windmill,
-        PowerLines,
-        Balloon,
-        Plane,
-        StormCloud
-    }
-
     /// <summary>Pickup kinds from GDD §5.7.</summary>
     public enum PickupType
     {

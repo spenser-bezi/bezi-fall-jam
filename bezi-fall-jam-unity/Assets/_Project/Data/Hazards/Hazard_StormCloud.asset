@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d889bfb15d90f4db98acf83f8d173937, type: 3}
+  m_Name: Hazard_StormCloud
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.ObstacleDefinition
+  displayName: Storm Clouds
+  prefab: {fileID: 7195836837761887831, guid: c64d033d962474cd2b179f9ff70361d4, type: 3}
+  tags:
+  - {fileID: 11400000, guid: c57e163546c464c6db6c4fa9f1ea0bac, type: 2}
+  - {fileID: 11400000, guid: 6844527316f084caf95832bf02226adb, type: 2}
+  band: 2
+  groundAnchored: 0
+  weight: 0.4
+  minDifficulty: 0.6
+  maxPerLeg: 0
+  requiredGroundTags: []
+  forbiddenGroundTags: []
+  volumes:
+  - m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 15, y: 15, z: 15}
+  driftExtents: {x: 0, y: 0}
+  warnsOnHud: 0
+  crossesCorridor: 0

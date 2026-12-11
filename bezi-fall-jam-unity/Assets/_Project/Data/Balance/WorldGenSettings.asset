@@ -21,17 +21,84 @@ MonoBehaviour:
   destinationRows: 5
   spawnAheadDistance: 320
   despawnBehindDistance: 40
-  spawnHalfWidth: 60
-  legStartClearDistance: 90
-  legEndClearDistance: 140
-  obstacleSpacingByHazard:
-  - 70
-  - 50
-  - 36
-  snackSpacingByDensity:
-  - 80
-  - 55
-  - 38
-  spacingJitter: 0.35
-  minObstacleLateralGap: 22
+  corridorHalfWidth: 60
+  legStartClearDistance: 30
+  legEndClearDistance: 60
+  minPatternGap: 4
+  hazardPipStep: 0.5
+  easiest:
+    reactionInterval: 2.6
+    patternDifficulty: 0.25
+    maxIdleSeconds: 4
+    narrowingBudget: 0
+  hardest:
+    reactionInterval: 1.3
+    patternDifficulty: 0.8
+    maxIdleSeconds: 2
+    narrowingBudget: 2
+  intensityOverLeg:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.55
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.75
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.9
+      value: 0.75
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  foodPerSecondBySnackDensity:
+  - 0.6
+  - 0.9
+  - 1.25
+  thermalsBySnackDensity:
+  - 0
+  - 1
+  - 1
+  validationFlockSize: 12
+  gooseRadius: 0.6
+  volumePadding: 0.5
+  gridCellSize: 1
+  sliceLength: 1.5
+  seedSearchAttempts: 24
   fogDensityMultiplier: 2.5

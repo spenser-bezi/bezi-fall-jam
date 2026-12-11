@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Biome_WindFarm
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: wind_farm
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: 044e5083d17e841788a62394afc142ca, type: 2}
+  - {fileID: 11400000, guid: ea8a64c44cf654d41964c1f410347d69, type: 2}
   tiles:
   - prefab: {fileID: 8655718819775040444, guid: 36a0a0e8f82b842bf843d2a18b16cfae, type: 3}
     weight: 1

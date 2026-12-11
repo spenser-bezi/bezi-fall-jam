@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24336c5a7cabe40d68e9e3564d30b1c3, type: 3}
+  m_Name: Pattern_TreeLineGap
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.EncounterPattern
+  displayName: Tree Line Gap
+  tags: []
+  length: 12
+  difficulty: 0.25
+  minDifficulty: 0
+  maxDifficulty: 0.8
+  weight: 1
+  mirrorable: 1
+  lateralShift: 15
+  requiresNarrowing: 0
+  isBreather: 0
+  slots:
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: -45, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: -27, y: 2}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: -9, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: 39, y: 2}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: 57, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 1
+    tags:
+    - {fileID: 11400000, guid: 910531e944fc543259eb708e1ef5e7ed, type: 2}
+    position: {x: 15, y: 4}
+    altitudeMode: 0
+    altitude: 8
+    chance: 0.6

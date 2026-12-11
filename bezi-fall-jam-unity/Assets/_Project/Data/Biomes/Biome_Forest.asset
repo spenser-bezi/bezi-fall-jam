@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Biome_Forest
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: forest
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: 81fc88e1ff63f420ab091bd9f9c994ac, type: 2}
   tiles:
   - prefab: {fileID: 6446159345379089199, guid: 0838fb7e2322d476ba78eaae58f1d432, type: 3}
     weight: 1

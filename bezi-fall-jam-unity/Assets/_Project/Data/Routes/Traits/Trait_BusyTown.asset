@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Busy Town
   description: Steeples, chimneys, and silos.
   icon: {fileID: 0}
-  obstacleMultipliers:
-  - category: 1
+  tagMultipliers:
+  - tag: {fileID: 11400000, guid: 79fa5107cc651428e830519da78934ee, type: 2}
     multiplier: 3
   snackMultiplier: 1
   jetStreamBonus: 0

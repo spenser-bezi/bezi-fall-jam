@@ -5,29 +5,25 @@ using UnityEngine;
 namespace FallIsLife.World
 {
     /// <summary>
-    /// Streams hex tile rows ahead of the leader and recycles rows behind it (pooled). Biomes are picked
-    /// with Perlin noise mapped onto the leg's biome weights so they form natural patches. The last rows of
-    /// the leg use the destination biome so the lake appears on the horizon. Also starts the spawners.
+    /// Runtime side of level generation. At the start of a leg it builds the leg's layout (a pinned seed from the
+    /// destination's pool, see LegLayoutGenerator), then streams hex tile rows (pooled) and the layout's hazards
+    /// and collectables around the leader as it flies.
     /// </summary>
     public class LegWorldGenerator : MonoBehaviour
     {
-        private const float NoiseOffsetRange = 10000f;
-        private const int ColumnCenterDivisor = 2;
-
         [SerializeField] private WorldGenSettings settings;
-        [SerializeField] private ObstacleSpawner obstacleSpawner;
-        [SerializeField] private PickupSpawner pickupSpawner;
+        [SerializeField] private LevelCatalog catalog;
+        [SerializeField] private FlightBalance flightBalance;
+        [SerializeField] private FlockBalance flockBalance;
 
         private readonly Dictionary<int, List<PooledTile>> activeRows = new Dictionary<int, List<PooledTile>>();
         private readonly Dictionary<GameObject, Stack<GameObject>> pool = new Dictionary<GameObject, Stack<GameObject>>();
         private readonly List<int> rowsToRecycle = new List<int>();
-        private LegSettings leg;
+        private readonly List<Placement> orderedPlacements = new List<Placement>();
+        private readonly List<GameObject> spawned = new List<GameObject>();
         private Transform target;
-        private HexGrid grid;
-        private System.Random random;
-        private Vector2 noiseOffset;
         private Vector3 origin;
-        private int destinationStartRow;
+        private int nextPlacement;
         private bool isRunning;
 
         private struct PooledTile
@@ -37,31 +33,36 @@ namespace FallIsLife.World
         }
 
         public WorldGenSettings Settings => settings;
+        public LevelCatalog Catalog => catalog;
 
-        /// <summary>Starts streaming a leg around the target (the leader). Called by FlightSceneController.</summary>
-        public void BeginLeg(LegSettings legSettings, Transform followTarget)
+        /// <summary>The layout being flown (null before BeginLeg).</summary>
+        public LegLayout Layout { get; private set; }
+
+        /// <summary>Builds the leg's layout and starts streaming it around the leader. Called by FlightSceneController.</summary>
+        public void BeginLeg(RestStopData destination, int maxRow, int runSeed, Transform followTarget)
         {
-            leg = legSettings;
-            target = followTarget;
-            grid = new HexGrid(settings.hexRadius);
-            int seed = System.Environment.TickCount;
-            random = new System.Random(seed);
-            noiseOffset = new Vector2(RandomRange(0f, NoiseOffsetRange), RandomRange(0f, NoiseOffsetRange));
-            origin = new Vector3(0f, 0f, followTarget.position.z);
-            int legRows = Mathf.CeilToInt(leg.distanceMeters / grid.RowSpacing);
-            destinationStartRow = legRows - settings.destinationRows;
+            var context = new LegGenerationContext(destination, maxRow, settings, catalog, flightBalance, flockBalance);
+            Layout = LegLayoutGenerator.GenerateForRun(context, runSeed);
+            LogLayout(destination);
 
+            target = followTarget;
+            origin = new Vector3(0f, 0f, followTarget.position.z);
+            ClearSpawned();
             RecycleAllRows();
+
+            orderedPlacements.Clear();
+            orderedPlacements.AddRange(Layout.Placements);
+            orderedPlacements.Sort((a, b) => a.Position.z.CompareTo(b.Position.z));
+            nextPlacement = 0;
+
             isRunning = true;
             UpdateRows();
+            UpdatePlacements();
 
-            if (leg.HasFog)
+            if (destination.leg.HasFog)
             {
                 RenderSettings.fogDensity *= settings.fogDensityMultiplier;
             }
-
-            obstacleSpawner?.BeginLeg(leg, followTarget, random.Next());
-            pickupSpawner?.BeginLeg(leg, followTarget, random.Next());
         }
 
         private void Update()
@@ -69,11 +70,45 @@ namespace FallIsLife.World
             if (isRunning && target != null)
             {
                 UpdateRows();
+                UpdatePlacements();
             }
         }
 
+        private void OnDestroy()
+        {
+            ClearSpawned();
+        }
+
+        private void LogLayout(RestStopData destination)
+        {
+            LegMetrics metrics = Layout.Metrics;
+            string status = Layout.IsValid ? "valid" : "INVALID";
+            Debug.Log($"[LegWorldGenerator] {destination.displayName}: seed {Layout.Seed} ({status}), difficulty {Layout.Context.Difficulty:0.00}, " +
+                      $"{metrics.HazardCount} hazards, {metrics.FoodPlaced:0}/{metrics.FoodBudget:0} food, {metrics.Narrowing.Count} tighten(s).");
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            foreach (LayoutSeed pinned in destination.layoutSeeds)
+            {
+                if (pinned.seed == Layout.Seed && !string.IsNullOrEmpty(pinned.approvedFingerprint) &&
+                    pinned.approvedFingerprint != Layout.ComputeFingerprint())
+                {
+                    Debug.LogWarning($"[LegWorldGenerator] {destination.displayName} seed {Layout.Seed} changed since it was approved. Re-review it in Fall Is Life > Level Review.");
+                }
+            }
+            foreach (LayoutIssue issue in Layout.Issues)
+            {
+                if (issue.Severity != IssueSeverity.Info)
+                {
+                    Debug.LogWarning($"[LegWorldGenerator] {destination.displayName} seed {Layout.Seed}: {issue}");
+                }
+            }
+#endif
+        }
+
+        // ------------------------------------------------------------ tiles
+
         private void UpdateRows()
         {
+            HexGrid grid = Layout.Ground.Grid;
             int currentRow = grid.WorldZToRow(target.position.z - origin.z);
             int firstRow = currentRow - settings.rowsBehind;
             int lastRow = currentRow + settings.rowsAhead;
@@ -102,39 +137,20 @@ namespace FallIsLife.World
 
         private void BuildRow(int row)
         {
+            LegGroundMap ground = Layout.Ground;
             var tiles = new List<PooledTile>(settings.columns);
-            int halfColumns = settings.columns / ColumnCenterDivisor;
-            for (int columnIndex = 0; columnIndex < settings.columns; columnIndex++)
+            for (int column = ground.MinColumn; column <= ground.MaxColumn; column++)
             {
-                int column = columnIndex - halfColumns;
-                BiomeData biome = PickBiome(column, row);
-                GameObject prefab = biome != null ? biome.PickTile(RandomValue()) : null;
+                GameObject prefab = ground.GetTilePrefab(column, row);
                 if (prefab == null)
                 {
                     continue;
                 }
                 GameObject instance = GetFromPool(prefab);
-                instance.transform.SetPositionAndRotation(origin + grid.OffsetToWorld(column, row), Quaternion.identity);
+                instance.transform.SetPositionAndRotation(origin + ground.Grid.OffsetToWorld(column, row), Quaternion.identity);
                 tiles.Add(new PooledTile { prefab = prefab, instance = instance });
             }
             activeRows[row] = tiles;
-        }
-
-        private BiomeData PickBiome(int column, int row)
-        {
-            if (row >= destinationStartRow && settings.destinationBiome != null)
-            {
-                return settings.destinationBiome;
-            }
-            if (leg.biomes.Count == 0)
-            {
-                return settings.destinationBiome;
-            }
-            float noise = Mathf.Clamp01(Mathf.PerlinNoise(
-                (column + noiseOffset.x) * settings.biomeNoiseScale,
-                (row + noiseOffset.y) * settings.biomeNoiseScale));
-            int index = WeightedRandom.PickIndex(leg.biomes, entry => entry.biome != null ? entry.weight : 0f, noise);
-            return index >= 0 ? leg.biomes[index].biome : settings.destinationBiome;
         }
 
         private GameObject GetFromPool(GameObject prefab)
@@ -181,8 +197,60 @@ namespace FallIsLife.World
             }
         }
 
-        private float RandomRange(float min, float max) => min + (float)random.NextDouble() * (max - min);
+        // ------------------------------------------------------------ hazards and collectables
 
-        private float RandomValue() => (float)random.NextDouble();
+        private void UpdatePlacements()
+        {
+            float spawnLimit = target.position.z - origin.z + settings.spawnAheadDistance;
+            while (nextPlacement < orderedPlacements.Count && orderedPlacements[nextPlacement].Position.z <= spawnLimit)
+            {
+                Spawn(orderedPlacements[nextPlacement++]);
+            }
+
+            float despawnZ = target.position.z - settings.despawnBehindDistance;
+            for (int i = spawned.Count - 1; i >= 0; i--)
+            {
+                GameObject item = spawned[i];
+                if (item == null)
+                {
+                    spawned.RemoveAt(i);
+                }
+                else if (item.transform.position.z < despawnZ)
+                {
+                    Destroy(item);
+                    spawned.RemoveAt(i);
+                }
+            }
+        }
+
+        private void Spawn(Placement placement)
+        {
+            if (placement.Definition == null || placement.Definition.prefab == null)
+            {
+                return;
+            }
+            GameObject instance = Instantiate(placement.Definition.prefab, origin + placement.Position, Quaternion.identity, transform);
+            spawned.Add(instance);
+            if (placement.Definition is HazardDefinition hazard && instance.TryGetComponent(out Obstacle obstacle))
+            {
+                obstacle.Initialize(hazard, target);
+            }
+            else if (placement.Definition is CollectableDefinition collectable && instance.TryGetComponent(out Pickup pickup))
+            {
+                pickup.Initialize(collectable);
+            }
+        }
+
+        private void ClearSpawned()
+        {
+            foreach (GameObject item in spawned)
+            {
+                if (item != null)
+                {
+                    Destroy(item);
+                }
+            }
+            spawned.Clear();
+        }
     }
 }

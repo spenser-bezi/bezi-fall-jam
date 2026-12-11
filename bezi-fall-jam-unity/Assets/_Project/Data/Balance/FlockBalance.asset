@@ -18,6 +18,8 @@ MonoBehaviour:
   wideBackSpacing: 1.8
   tightenSpacingMultiplier: 0.45
   spacingSmoothTime: 0.3
+  maxTightenDuration: 2.5
+  tightenCooldown: 3
   followerSmoothTime: 0.25
   honkTapMaxDuration: 0.2
   stragglerDuration: 5

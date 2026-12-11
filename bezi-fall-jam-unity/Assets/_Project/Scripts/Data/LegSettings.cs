@@ -94,15 +94,15 @@ namespace FallIsLife.Data
             }
         }
 
-        /// <summary>Product of all trait multipliers for an obstacle category.</summary>
-        public float GetObstacleMultiplier(ObstacleCategory category)
+        /// <summary>Product of all trait multipliers for content carrying these tags.</summary>
+        public float GetTagMultiplier(IReadOnlyList<SpawnTag> tags)
         {
             float multiplier = 1f;
             foreach (RouteTraitData trait in traits)
             {
                 if (trait != null)
                 {
-                    multiplier *= trait.GetObstacleMultiplier(category);
+                    multiplier *= trait.GetTagMultiplier(tags);
                 }
             }
             return multiplier;

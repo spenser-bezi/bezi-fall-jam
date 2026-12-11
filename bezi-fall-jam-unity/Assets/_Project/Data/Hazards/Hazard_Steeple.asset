@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d889bfb15d90f4db98acf83f8d173937, type: 3}
+  m_Name: Hazard_Steeple
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.ObstacleDefinition
+  displayName: Steeples
+  prefab: {fileID: 9145149695759030911, guid: c822c2f3dd1c44697ad7f5f1a7d7d422, type: 3}
+  tags:
+  - {fileID: 11400000, guid: 79fa5107cc651428e830519da78934ee, type: 2}
+  - {fileID: 11400000, guid: a66634810ed7b408a9a8e7f1cb723fee, type: 2}
+  band: 0
+  groundAnchored: 1
+  weight: 1.5
+  minDifficulty: 0
+  maxPerLeg: 0
+  requiredGroundTags:
+  - {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}
+  forbiddenGroundTags:
+  - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
+  volumes:
+  - m_Center: {x: 0, y: 14, z: 0}
+    m_Extent: {x: 3, y: 14, z: 3}
+  driftExtents: {x: 0, y: 0}
+  warnsOnHud: 0
+  crossesCorridor: 0

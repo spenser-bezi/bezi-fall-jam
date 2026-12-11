@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Biome_PumpkinPatch
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: pumpkin_patch
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: 044e5083d17e841788a62394afc142ca, type: 2}
   tiles:
   - prefab: {fileID: 2065637658014905854, guid: 276d5d09f3630416b8e32c894934bc4f, type: 3}
     weight: 1

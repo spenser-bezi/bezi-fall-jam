@@ -19,6 +19,10 @@ namespace FallIsLife.Core
     {
         /// <summary>1-based day of the leg that is planned or being flown next.</summary>
         public int DayIndex { get; set; } = 1;
+        /// <summary>Seed for this run: picks the route connections and each leg's pinned layout seed.</summary>
+        public int Seed { get; private set; }
+        /// <summary>This run's connections between rest stops.</summary>
+        public RouteGraph Route { get; private set; } = new RouteGraph();
         public RestStopData CurrentStop { get; set; }
         public RestStopData NextStop { get; set; }
         public int FlockSize { get; set; }
@@ -34,11 +38,19 @@ namespace FallIsLife.Core
         public List<RestStopData> VisitedStops { get; } = new List<RestStopData>();
         public Dictionary<GooseLossReason, int> GeeseLostByReason { get; } = new Dictionary<GooseLossReason, int>();
 
-        /// <summary>Creates a fresh run at the route's start stop using balance start values.</summary>
+        /// <summary>Creates a fresh run at the route's start stop using balance start values and a random seed.</summary>
         public static RunState CreateNew(RouteMapData routeMap, FlockBalance flockBalance, ResourceBalance resourceBalance)
+        {
+            return CreateNew(routeMap, flockBalance, resourceBalance, System.Environment.TickCount);
+        }
+
+        /// <summary>Creates a fresh run with a specific seed (same seed = same route connections and leg layouts).</summary>
+        public static RunState CreateNew(RouteMapData routeMap, FlockBalance flockBalance, ResourceBalance resourceBalance, int seed)
         {
             var state = new RunState
             {
+                Seed = seed,
+                Route = RouteGraph.Create(routeMap, seed),
                 CurrentStop = routeMap != null ? routeMap.startStop : null,
                 FlockSize = flockBalance.startingFlockSize,
                 StartingFlockSize = flockBalance.startingFlockSize,

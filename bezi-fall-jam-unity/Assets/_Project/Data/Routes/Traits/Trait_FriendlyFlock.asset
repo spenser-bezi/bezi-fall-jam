@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Friendly Flock
   description: +2 geese overnight.
   icon: {fileID: 0}
-  obstacleMultipliers: []
+  tagMultipliers: []
   snackMultiplier: 1
   jetStreamBonus: 0
   enableFog: 0
