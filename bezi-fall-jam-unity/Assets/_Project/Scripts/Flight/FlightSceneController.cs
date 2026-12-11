@@ -91,7 +91,7 @@ namespace FallIsLife.Flight
             FlightCameraRig cameraRig = FindFirstObjectByType<FlightCameraRig>();
             if (cameraRig != null)
             {
-                cameraRig.SetTarget(flock.Leader);
+                cameraRig.SetTarget(flock.Leader, input);
             }
 
             IsReady = true;

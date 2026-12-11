@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using FallIsLife.Core;
 using FallIsLife.Flight;
 using UnityEngine;
@@ -19,6 +21,7 @@ namespace FallIsLife.UI
         private const float PitchStep = 1f;
         private const float ZoomStep = 0.05f;
 
+        private readonly List<Action> sliderRefreshers = new List<Action>();
         private VisualElement overlay;
         private bool isShown;
 
@@ -35,10 +38,11 @@ namespace FallIsLife.UI
             overlay = root.Q<VisualElement>(OverlayName);
             BindButton(root, ResumeButtonName, Resume);
             BindButton(root, MenuButtonName, QuitToMenu);
+            sliderRefreshers.Clear();
             BindSettingSlider(root, PitchSliderName, PitchValueName, CameraSettings.MinPitch, CameraSettings.MaxPitch,
-                CameraSettings.Pitch, PitchStep, value => CameraSettings.Pitch = value, value => $"{value:0}°");
+                () => CameraSettings.Pitch, PitchStep, value => CameraSettings.Pitch = value, value => $"{value:0}°");
             BindSettingSlider(root, ZoomSliderName, ZoomValueName, CameraSettings.MinZoom, CameraSettings.MaxZoom,
-                CameraSettings.Zoom, ZoomStep, value => CameraSettings.Zoom = value, value => $"{value:0.0#}×");
+                () => CameraSettings.Zoom, ZoomStep, value => CameraSettings.Zoom = value, value => $"{value:0.0#}×");
             FlightSceneController.PauseChanged += HandlePauseChanged;
             HandlePauseChanged(false);
         }
@@ -59,9 +63,9 @@ namespace FallIsLife.UI
             }
         }
 
-        /// <summary>Binds a slider + value label to a camera setting; changes apply live.</summary>
+        /// <summary>Binds a slider + value label to a camera setting; changes apply live, and the slider re-syncs each time the menu opens.</summary>
         private void BindSettingSlider(VisualElement root, string sliderName, string valueLabelName, float min, float max,
-            float current, float step, System.Action<float> apply, System.Func<float, string> format)
+            Func<float> read, float step, Action<float> apply, Func<float, string> format)
         {
             Slider slider = root.Q<Slider>(sliderName);
             Label valueLabel = root.Q<Label>(valueLabelName);
@@ -73,11 +77,17 @@ namespace FallIsLife.UI
             slider.focusable = false;
             slider.lowValue = min;
             slider.highValue = max;
-            slider.SetValueWithoutNotify(current);
-            if (valueLabel != null)
+            void Refresh()
             {
-                valueLabel.text = format(current);
+                float current = read();
+                slider.SetValueWithoutNotify(current);
+                if (valueLabel != null)
+                {
+                    valueLabel.text = format(current);
+                }
             }
+            Refresh();
+            sliderRefreshers.Add(Refresh);
             slider.RegisterValueChangedCallback(evt =>
             {
                 float value = Mathf.Round(evt.newValue / step) * step;
@@ -92,6 +102,14 @@ namespace FallIsLife.UI
         private void HandlePauseChanged(bool isPaused)
         {
             isShown = isPaused;
+            if (isPaused)
+            {
+                // Zoom can change mid-flight via the scroll wheel.
+                foreach (Action refresh in sliderRefreshers)
+                {
+                    refresh();
+                }
+            }
             overlay?.EnableInClassList(HiddenClass, !isPaused);
         }
 

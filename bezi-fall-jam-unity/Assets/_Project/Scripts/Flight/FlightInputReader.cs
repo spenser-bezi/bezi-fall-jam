@@ -34,6 +34,9 @@ namespace FallIsLife.Flight
         /// <summary>True on the frame a hold (tighten) started.</summary>
         public bool HonkHoldStarted => inputEnabled && holdStartedFrame == Time.frameCount;
 
+        /// <summary>Camera zoom input this frame (mouse scroll; positive = zoom in). About ±1 per wheel notch.</summary>
+        public float Zoom => inputEnabled && controls != null ? controls.Flight.Zoom.ReadValue<float>() : 0f;
+
         /// <summary>True on the frame pause was pressed (works while gameplay input is disabled).</summary>
         public bool PausePressed => controls != null && controls.Flight.Pause.WasPressedThisFrame();
 
