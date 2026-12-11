@@ -26,16 +26,16 @@ FILLER_TILES = ("tile.base", "tile.forest_a", "tile.hills_a", "tile.farm_a", "ti
 # tile replacements: asset id, anchor (q, r), extra footprint hexes
 TILE_LANDMARKS = (
     ("obstacle.mountain_ridge_arch", (0, 0), ((-1, 1), (1, 0))),
-    ("obstacle.mountain_peak", (-4, 2), ()),
-    ("obstacle.mountain_spires", (3, -1), ()),
-    ("obstacle.mountain_ridge_pass", (-1, -2), ((-2, -1), (0, -2))),
+    ("obstacle.mountain_massif_7hex", (-4, 2), ((-4, 1), (-4, 3), (-3, 1), (-3, 2), (-5, 2), (-5, 3))),
+    ("obstacle.mountain_massif_4hex", (3, 0), ((4, 0), (4, -1), (5, -1))),
+    ("obstacle.mountain_range_6hex", (-1, -3), ((-2, -2), (-2, -3), (0, -3), (0, -4), (1, -4))),
 )
 # sit on a base tile: asset id, (q, r)
 TOWERS = (
-    ("obstacle.skyscraper_twin", (2, -5)),
-    ("obstacle.skyscraper_cluster", (4, -5)),
-    ("obstacle.skyscraper_tall", (-3, -3)),
-    ("obstacle.skyscraper_deco", (-4, -2)),
+    ("obstacle.skyscraper_twin", (3, -5)),
+    ("obstacle.skyscraper_cluster", (5, -6)),
+    ("obstacle.skyscraper_tall", (-4, -2)),
+    ("obstacle.skyscraper_deco", (-5, -2)),
     ("obstacle.skyscraper_block", (3, -3)),
 )
 GOOSE_SPOTS = ((0.0, 14.0, 9.0), (-1.2, 18.0, 9.5), (1.3, 18.5, 9.2), (-15.0, -26.0, 24.0))

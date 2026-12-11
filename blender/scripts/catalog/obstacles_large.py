@@ -7,6 +7,7 @@ from registry import LANDMARK_TRIANGLE_BUDGET, AssetSpec
 OBSTACLE_CATEGORY = "Environment/Obstacles"
 MOUNTAIN_MODULE = "obstacles.mountains"
 SKYSCRAPER_MODULE = "obstacles.skyscrapers"
+MASSIF_MODULE = "obstacles.massifs"
 KIND = "obstacle"
 
 
@@ -19,6 +20,9 @@ ASSETS = [
     _landmark("obstacle.mountain_spires", "SM_Mountain_Spires", MOUNTAIN_MODULE, 4202),
     _landmark("obstacle.mountain_ridge_pass", "SM_Mountain_RidgePass", MOUNTAIN_MODULE, 4203),
     _landmark("obstacle.mountain_ridge_arch", "SM_Mountain_RidgeArch", MOUNTAIN_MODULE, 4203),
+    _landmark("obstacle.mountain_massif_4hex", "SM_Mountain_Massif_4Hex", MASSIF_MODULE, 4204),
+    _landmark("obstacle.mountain_range_6hex", "SM_Mountain_Range_6Hex", MASSIF_MODULE, 4205),
+    _landmark("obstacle.mountain_massif_7hex", "SM_Mountain_Massif_7Hex", MASSIF_MODULE, 4206),
     _landmark("obstacle.skyscraper_tall", "SM_Skyscraper_Tall", SKYSCRAPER_MODULE, 4251),
     _landmark("obstacle.skyscraper_deco", "SM_Skyscraper_Deco", SKYSCRAPER_MODULE, 4252),
     _landmark("obstacle.skyscraper_block", "SM_Skyscraper_Block", SKYSCRAPER_MODULE, 4253),
@@ -28,6 +32,7 @@ ASSETS = [
 
 GROUPS = {
     "obstacles_large": [spec.asset_id for spec in ASSETS],
-    "mountains": [spec.asset_id for spec in ASSETS if spec.module == MOUNTAIN_MODULE],
+    "mountains": [spec.asset_id for spec in ASSETS if spec.module in (MOUNTAIN_MODULE, MASSIF_MODULE)],
+    "massifs": [spec.asset_id for spec in ASSETS if spec.module == MASSIF_MODULE],
     "skyscrapers": [spec.asset_id for spec in ASSETS if spec.module == SKYSCRAPER_MODULE],
 }

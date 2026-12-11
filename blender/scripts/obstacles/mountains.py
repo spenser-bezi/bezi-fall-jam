@@ -208,7 +208,7 @@ def clamp_to_footprint(part, hexes, axis_x, axis_y):
     """Pulls vertices that stick out of the footprint hexes back toward the crag axis (keeps neighbors clean)."""
     for vertex in part.vertices:
         for _ in range(CLAMP_ITERATIONS):
-            if _inside_footprint(vertex.x, vertex.y, hexes, FOOTPRINT_MARGIN):
+            if inside_footprint(vertex.x, vertex.y, hexes, FOOTPRINT_MARGIN):
                 break
             vertex.x = axis_x + (vertex.x - axis_x) * CLAMP_STEP
             vertex.y = axis_y + (vertex.y - axis_y) * CLAMP_STEP
@@ -238,34 +238,35 @@ def arch_bridge(rng):
 # ------------------------------------------------------------------------------------------------ painting
 
 
-def _face_normal(points):
+def face_normal(points):
     normal = Vector((0.0, 0.0, 0.0))
     for a, b in zip(points, points[1:] + points[:1]):
         normal += Vector(((a.y - b.y) * (a.z + b.z), (a.z - b.z) * (a.x + b.x), (a.x - b.x) * (a.y + b.y)))
     return normal.normalized() if normal.length > 1e-9 else Vector((0.0, 0.0, 1.0))
 
 
+def rock_uv(rng, band_noise, centroid, normal_z):
+    """Rock face swatch by altitude and slope: grassy ledges low, banded stone, snow above the snow line."""
+    if centroid.z > SNOW_LINE and normal_z > SNOW_MIN_NORMAL_Z:
+        return palette.flat_uv("Chinstrap", rng.choice((BASE, BASE, LIGHT)))
+    if centroid.z > SNOW_LINE - 3.0 and normal_z > 0.45:
+        return palette.flat_uv("Cloud", rng.choice((BASE, LIGHT)))
+    if centroid.z < GRASS_LINE and normal_z > GRASS_MIN_NORMAL_Z:
+        return palette.flat_uv(rng.choice(("Moss", "DryGrass", "LightMoss")), rng.choice((BASE, DARK)))
+    if band_noise.sample(centroid.x * 0.3, centroid.z, ROCK_BAND_FREQUENCY) > ROCK_BAND_DARK:
+        return palette.flat_uv("Slate", rng.choice((BASE, LIGHT)))
+    return palette.flat_uv("Stone", rng.choice((BASE, BASE, LIGHT, DARK, EXTRA_DARK)))
+
+
 def add_rock(builder, part, rng, band_noise):
-    """Adds a rock part, painting each face by altitude and slope: grassy ledges low, banded stone, snow on top."""
+    """Adds a rock part, painting each face with rock_uv."""
     base = len(builder.vertices)
     for vertex in part.vertices:
         builder.add_vertex(vertex)
     for face in part.faces:
         points = [part.vertices[i] for i in face]
         centroid = sum(points, Vector((0.0, 0.0, 0.0))) / len(points)
-        normal_z = _face_normal(points).z
-        if centroid.z > SNOW_LINE and normal_z > SNOW_MIN_NORMAL_Z:
-            uv = palette.flat_uv("Chinstrap", rng.choice((BASE, BASE, LIGHT)))
-        elif centroid.z > SNOW_LINE - 3.0 and normal_z > 0.45:
-            uv = palette.flat_uv("Cloud", rng.choice((BASE, LIGHT)))
-        elif centroid.z < GRASS_LINE and normal_z > GRASS_MIN_NORMAL_Z:
-            uv = palette.flat_uv(rng.choice(("Moss", "DryGrass", "LightMoss")), rng.choice((BASE, DARK)))
-        else:
-            dark_band = band_noise.sample(centroid.x * 0.3, centroid.z, ROCK_BAND_FREQUENCY) > ROCK_BAND_DARK
-            if dark_band:
-                uv = palette.flat_uv("Slate", rng.choice((BASE, LIGHT)))
-            else:
-                uv = palette.flat_uv("Stone", rng.choice((BASE, BASE, LIGHT, DARK, EXTRA_DARK)))
+        uv = rock_uv(rng, band_noise, centroid, face_normal(points).z)
         builder.add_face([base + i for i in face], common.MATERIAL, uv)
 
 
@@ -312,7 +313,7 @@ def _add_ground(builder, rng, layout, seed):
     return world_height
 
 
-def _inside_footprint(x, y, hexes, margin):
+def inside_footprint(x, y, hexes, margin):
     return max(hexgrid.inset_distance(x - hx, y - hy) for hx, hy in hexes) >= margin
 
 
@@ -334,7 +335,7 @@ def _add_trees(builder, rng, layout, ground_height):
         for _ in range(TREE_ATTEMPTS):
             x = rng.uniform(min(xs) - hexgrid.TILE_RADIUS, max(xs) + hexgrid.TILE_RADIUS)
             y = rng.uniform(min(ys) - hexgrid.APOTHEM, max(ys) + hexgrid.APOTHEM)
-            if not _inside_footprint(x, y, hexes, min_inset):
+            if not inside_footprint(x, y, hexes, min_inset):
                 continue
             if any(math.hypot(x - bx, y - by) < br for bx, by, br in blockers):
                 continue
