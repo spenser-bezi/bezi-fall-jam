@@ -69,4 +69,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.UI.NightSummaryScreen
   tickUpDuration: 1.5
-  autoContinueDelay: 10

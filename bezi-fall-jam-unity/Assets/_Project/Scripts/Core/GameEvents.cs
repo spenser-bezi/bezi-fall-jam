@@ -23,6 +23,8 @@ namespace FallIsLife.Core
         public static event Action QuackPerformed;
         public static event Action<Vector3> HunterSpotted;
         public static event Action<Vector3> HunterShot;
+        public static event Action<PowerupType> PowerupActivated;
+        public static event Action<PowerupType, int> PowerupPurchased;
 
         /// <summary>Clears all subscribers so stale listeners never survive a play session without a domain reload.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -41,6 +43,8 @@ namespace FallIsLife.Core
             QuackPerformed = null;
             HunterSpotted = null;
             HunterShot = null;
+            PowerupActivated = null;
+            PowerupPurchased = null;
         }
 
         /// <summary>Raises <see cref="PhaseChanged"/> after a phase scene finished loading.</summary>
@@ -81,5 +85,11 @@ namespace FallIsLife.Core
 
         /// <summary>Raises <see cref="HunterShot"/> when a hunter fires (hunter at <paramref name="worldPosition"/>).</summary>
         public static void RaiseHunterShot(Vector3 worldPosition) => HunterShot?.Invoke(worldPosition);
+
+        /// <summary>Raises <see cref="PowerupActivated"/> when a powerup fires during flight.</summary>
+        public static void RaisePowerupActivated(PowerupType type) => PowerupActivated?.Invoke(type);
+
+        /// <summary>Raises <see cref="PowerupPurchased"/> with the powerup's new level after a store purchase.</summary>
+        public static void RaisePowerupPurchased(PowerupType type, int newLevel) => PowerupPurchased?.Invoke(type, newLevel);
     }
 }

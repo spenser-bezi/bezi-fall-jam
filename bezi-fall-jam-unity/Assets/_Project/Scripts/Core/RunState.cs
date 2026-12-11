@@ -31,6 +31,10 @@ namespace FallIsLife.Core
         public int TotalLegs { get; set; }
         public int TotalRecruits { get; set; }
         public int SnacksEaten { get; set; }
+        /// <summary>Store currency, earned per leg and spent at the night store.</summary>
+        public int Feathers { get; set; }
+        /// <summary>Powerup levels bought this run (all locked at the start).</summary>
+        public PowerupLoadout Powerups { get; } = new PowerupLoadout();
         public RunOutcome Outcome { get; set; } = RunOutcome.InProgress;
         public bool IsDebugRun { get; set; }
         public NightReport LastNight { get; set; }
@@ -66,6 +70,20 @@ namespace FallIsLife.Core
                 state.GeeseLostByReason[reason] = 0;
             }
             return state;
+        }
+
+        /// <summary>Adds feathers earned on a leg to the purse and to the last night's report.</summary>
+        public void AwardFeathers(int amount)
+        {
+            if (amount <= 0)
+            {
+                return;
+            }
+            Feathers += amount;
+            if (LastNight != null)
+            {
+                LastNight.feathersEarned += amount;
+            }
         }
 
         /// <summary>Total geese that ever belonged to the flock this run (start + recruits).</summary>

@@ -68,6 +68,8 @@ namespace FallIsLife.Audio
             GameEvents.HazardWarning += HandleHazardWarning;
             GameEvents.HunterSpotted += HandleHunterSpotted;
             GameEvents.HunterShot += HandleHunterShot;
+            GameEvents.PowerupActivated += HandlePowerupActivated;
+            GameEvents.PowerupPurchased += HandlePowerupPurchased;
             VolumeSettings.Changed += ApplyVolumes;
         }
 
@@ -82,6 +84,8 @@ namespace FallIsLife.Audio
             GameEvents.HazardWarning -= HandleHazardWarning;
             GameEvents.HunterSpotted -= HandleHunterSpotted;
             GameEvents.HunterShot -= HandleHunterShot;
+            GameEvents.PowerupActivated -= HandlePowerupActivated;
+            GameEvents.PowerupPurchased -= HandlePowerupPurchased;
             VolumeSettings.Changed -= ApplyVolumes;
         }
 
@@ -139,6 +143,17 @@ namespace FallIsLife.Audio
         }
 
         private void HandleQuack() => quackPlayer.Play(sfxLibrary != null ? sfxLibrary.quack : null, minQuackPitch, maxQuackPitch);
+
+        // Boost is fired by the quack button, so its sound is the quack itself; Gather swooshes like the tighten.
+        private void HandlePowerupActivated(PowerupType type)
+        {
+            if (type == PowerupType.Gather)
+            {
+                swooshPlayer.Play(sfxLibrary != null ? sfxLibrary.swoosh : null, minSwooshPitch, maxSwooshPitch, swooshVolume);
+            }
+        }
+
+        private void HandlePowerupPurchased(PowerupType type, int newLevel) => PlaySfx(sfxLibrary != null ? sfxLibrary.pickup : null);
 
         private void HandleHunterSpotted(Vector3 hunterPosition) =>
             hunterVoicePlayer.Play(sfxLibrary != null ? sfxLibrary.hunterVoice : null, minHunterVoicePitch, maxHunterVoicePitch, hunterVoiceVolume);

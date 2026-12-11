@@ -1,18 +1,40 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Theme.uss" />
-    <ui:VisualElement name="night-summary" class="screen screen--center">
-        <ui:VisualElement class="panel" style="align-items: center;">
-            <ui:Label name="night-title" text="Day 1 complete" class="title" style="font-size: 42px;" />
-            <ui:Label name="night-subtitle" text="Resting at the lake" class="subtitle" />
-            <ui:VisualElement name="geese-icons" class="goose-row" style="justify-content: center; margin-bottom: 16px;" />
-            <ui:VisualElement class="meter-row">
-                <ui:Label name="food-value" text="FOOD 0" class="meter-label" />
-                <ui:VisualElement class="bar">
-                    <ui:VisualElement name="food-fill" class="bar__fill bar__fill--food" />
+    <Style src="Powerups.uss" />
+    <Style src="NightSummary.uss" />
+    <ui:VisualElement name="night-summary" class="night" picking-mode="Ignore">
+        <ui:VisualElement name="overview" class="night__overview">
+            <ui:VisualElement class="night__overview-main">
+                <ui:Label name="night-title" text="Day 1 complete" class="night__title" />
+                <ui:Label name="night-subtitle" text="12 geese made it to the lake" class="night__subtitle" />
+                <ui:VisualElement name="geese-icons" class="goose-row night__geese" />
+            </ui:VisualElement>
+            <ui:VisualElement class="night__overview-stats">
+                <ui:VisualElement class="night__stat">
+                    <ui:Label name="food-value" text="FOOD 0" class="night__stat-label" />
+                    <ui:VisualElement class="bar night__food-bar">
+                        <ui:VisualElement name="food-fill" class="bar__fill bar__fill--food" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="night__stat">
+                    <ui:Label text="FEATHERS EARNED" class="night__stat-label" />
+                    <ui:Label name="feathers-earned" text="+0" class="night__feathers-earned" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="trait-messages" style="margin-top: 12px;" />
-            <ui:Button name="continue-button" text="Continue" class="button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="trait-messages" class="night__traits" picking-mode="Ignore" />
+        <ui:VisualElement class="night__spacer" picking-mode="Ignore" />
+        <ui:VisualElement name="store" class="store">
+            <ui:VisualElement class="store__info">
+                <ui:Label text="LAKESIDE MARKET" class="store__title" />
+                <ui:Label text="Spend feathers on powerups. Each level stacks on the last." class="store__hint" />
+                <ui:VisualElement class="store__balance">
+                    <ui:VisualElement name="feather-balance-icon" class="store__balance-icon" />
+                    <ui:Label name="feather-balance" text="0" class="store__balance-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="store-cards" class="store__cards" />
+            <ui:Button name="continue-button" text="Fly On" class="button store__continue" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

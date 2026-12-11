@@ -14,6 +14,7 @@ namespace FallIsLife.Core
         public int geeseRecruited;
         public float foodBefore;
         public float foodAfter;
+        public int feathersEarned;
         public List<string> traitMessages = new List<string>();
     }
 }

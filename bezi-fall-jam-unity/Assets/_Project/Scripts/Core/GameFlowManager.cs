@@ -21,8 +21,11 @@ namespace FallIsLife.Core
         [SerializeField] private RouteMapData routeMap;
         [SerializeField] private FlockBalance flockBalance;
         [SerializeField] private ResourceBalance resourceBalance;
+        [SerializeField] private PowerupCatalog powerupCatalog;
         [Tooltip("Destination used by the debug RunState when a phase scene is played on its own.")]
         [SerializeField] private RestStopData debugNextStop;
+        [Tooltip("Powerup level given to every powerup in the debug RunState (a phase scene played on its own). 0 = locked, like a real run.")]
+        [SerializeField] private int debugPowerupLevel = 1;
 
         private Scene loadedPhaseScene;
         private bool isLoading;
@@ -34,6 +37,7 @@ namespace FallIsLife.Core
         public RouteMapData RouteMap => routeMap;
         public FlockBalance FlockBalance => flockBalance;
         public ResourceBalance ResourceBalance => resourceBalance;
+        public PowerupCatalog PowerupCatalog => powerupCatalog;
         public GamePhase CurrentPhase { get; private set; }
         public bool IsLoading => isLoading;
 
@@ -83,6 +87,7 @@ namespace FallIsLife.Core
         public void StartNewRun()
         {
             RunState = RunState.CreateNew(routeMap, flockBalance, resourceBalance);
+            RunState.Feathers = powerupCatalog != null ? powerupCatalog.startingFeathers : 0;
             LoadPhase(GamePhase.RoutePlanning);
         }
 
@@ -130,6 +135,7 @@ namespace FallIsLife.Core
             }
 
             RunState.ApplyNightRest(RunState.CurrentStop, result, resourceBalance, flockBalance);
+            RunState.AwardFeathers(powerupCatalog != null ? powerupCatalog.CalculateLegReward(result) : 0);
             RunState.DayIndex++;
             LoadPhase(GamePhase.Night);
         }
@@ -217,6 +223,14 @@ namespace FallIsLife.Core
         {
             RunState state = RunState.CreateNew(routeMap, flockBalance, resourceBalance);
             state.IsDebugRun = true;
+            if (powerupCatalog != null)
+            {
+                state.Feathers = powerupCatalog.startingFeathers;
+                foreach (PowerupDefinition powerup in powerupCatalog.All)
+                {
+                    state.Powerups.SetLevel(powerup.Type, Mathf.Min(debugPowerupLevel, powerup.MaxLevel));
+                }
+            }
 
             RestStopData start = routeMap != null ? routeMap.startStop : null;
             RestStopData destination = debugNextStop;
@@ -244,6 +258,7 @@ namespace FallIsLife.Core
                 state.VisitedStops.Add(destination);
                 state.NextStop = null;
                 state.ApplyNightRest(destination, debugLeg, resourceBalance, flockBalance);
+                state.AwardFeathers(powerupCatalog != null ? powerupCatalog.CalculateLegReward(debugLeg) : 0);
                 state.DayIndex++;
                 state.Outcome = activeSceneName == SceneNames.Results ? RunOutcome.Won : RunOutcome.InProgress;
             }

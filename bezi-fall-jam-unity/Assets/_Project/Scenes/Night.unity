@@ -338,6 +338,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2686417183978263785, guid: c69c363f2dd6b4bed8120463237cd363, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2686417183978263785, guid: c69c363f2dd6b4bed8120463237cd363, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -24.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2686417183978263785, guid: c69c363f2dd6b4bed8120463237cd363, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99254614
+      objectReference: {fileID: 0}
+    - target: {fileID: 2686417183978263785, guid: c69c363f2dd6b4bed8120463237cd363, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.12186935
+      objectReference: {fileID: 0}
     - target: {fileID: 8685646630145593049, guid: c69c363f2dd6b4bed8120463237cd363, type: 3}
       propertyPath: m_Name
       value: MenuCameraRig
