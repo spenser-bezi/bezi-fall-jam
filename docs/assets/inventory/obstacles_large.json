@@ -23,10 +23,7 @@
       "tile": "replaces hex tile(s): anchor hex center at origin, rim at z = 0, 2 m soil skirt"
     }
   },
-  "extra_images": [
-    "docs/assets/images/obstacles_large/landmarks_field.jpg",
-    "docs/assets/images/obstacles_large/landmarks_field_top.jpg"
-  ],
+  "extra_images": [],
   "assets": [
     {
       "asset_id": "obstacle.mountain_peak",
@@ -41,14 +38,14 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Peak.jpg"
       },
       "validation_passed": true,
-      "triangles": 948,
-      "triangle_budget": 4500,
+      "triangles": 1088,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
       "size_m_blender_xyz": [
         20.0,
-        17.37,
+        17.32,
         58.0
       ],
       "top_z_m": 56.0,
@@ -106,8 +103,8 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Spires.jpg"
       },
       "validation_passed": true,
-      "triangles": 1076,
-      "triangle_budget": 4500,
+      "triangles": 2431,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -171,8 +168,8 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_RidgePass.jpg"
       },
       "validation_passed": true,
-      "triangles": 2626,
-      "triangle_budget": 4500,
+      "triangles": 3805,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -268,8 +265,8 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_RidgeArch.jpg"
       },
       "validation_passed": true,
-      "triangles": 2740,
-      "triangle_budget": 4500,
+      "triangles": 3964,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -365,8 +362,8 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Massif_4Hex.jpg"
       },
       "validation_passed": true,
-      "triangles": 1298,
-      "triangle_budget": 4500,
+      "triangles": 2465,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -475,8 +472,8 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Range_6Hex.jpg"
       },
       "validation_passed": true,
-      "triangles": 1920,
-      "triangle_budget": 4500,
+      "triangles": 4425,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -611,14 +608,14 @@
         "contact_sheet": "docs/assets/images/obstacles_large/SM_Mountain_Massif_7Hex.jpg"
       },
       "validation_passed": true,
-      "triangles": 1762,
-      "triangle_budget": 4500,
+      "triangles": 2718,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
       "size_m_blender_xyz": [
         50.0,
-        52.02,
+        52.08,
         58.84
       ],
       "top_z_m": 56.841,
@@ -761,7 +758,7 @@
       },
       "validation_passed": true,
       "triangles": 420,
-      "triangle_budget": 4500,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall",
         "M_Glow"
@@ -811,7 +808,7 @@
       },
       "validation_passed": true,
       "triangles": 570,
-      "triangle_budget": 4500,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -860,7 +857,7 @@
       },
       "validation_passed": true,
       "triangles": 322,
-      "triangle_budget": 4500,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall"
       ],
@@ -909,7 +906,7 @@
       },
       "validation_passed": true,
       "triangles": 528,
-      "triangle_budget": 4500,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall",
         "M_Glow"
@@ -959,7 +956,7 @@
       },
       "validation_passed": true,
       "triangles": 882,
-      "triangle_budget": 4500,
+      "triangle_budget": 8000,
       "materials": [
         "M_Palette_Fall",
         "M_Glow",

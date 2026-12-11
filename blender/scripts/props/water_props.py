@@ -4,7 +4,7 @@ import math
 from mathutils import Matrix, Vector
 
 from lib import hexgrid, materials, palette, shapes
-from props import buildings
+from props import buildings, trees
 
 MATERIAL = materials.PALETTE_MATERIAL
 
@@ -52,14 +52,8 @@ CATTAIL_SPREAD = 0.3
 CATTAILS_PER_CLUMP = 3
 CATTAIL_SINK = 0.1
 
-PINE_TRUNK_SIDES = 4
-PINE_TRUNK_RADIUS = 0.13
 PINE_TRUNK_HEIGHT = 0.5
-PINE_CONE_SIDES = 6
-PINE_LOWER_TIER_FRACTION = 0.68
-PINE_UPPER_TIER_START = 0.38
 PINE_RADIUS_FACTOR = 0.36
-PINE_TIER_SHRINK = 0.7
 PINE_DECOR_MARGIN = 0.1
 
 BOG_PATCH_POINTS = 7
@@ -194,22 +188,9 @@ def add_cattail_clump(builder, rng, x, y, base_z, count=CATTAILS_PER_CLUMP):
 
 
 def add_shore_pine(builder, rng, x, y, base_z, height):
-    """Adds a stacked-cone pine (trunk + tiers), capped to the decor height limit."""
+    """Adds a droopy tiered pine from the woodland tree kit, capped to the decor height limit."""
     height = min(height, hexgrid.MAX_DECOR_HEIGHT - PINE_DECOR_MARGIN - base_z)
-    placement = _placement(x, y, base_z, rng.uniform(0.0, 2.0 * math.pi))
-    trunk = shapes.prism(PINE_TRUNK_SIDES, PINE_TRUNK_RADIUS, PINE_TRUNK_HEIGHT + 0.2, cap_top=False)
-    builder.add_part(trunk, placement @ Matrix.Translation((0.0, 0.0, -0.1)), MATERIAL,
-                     _flat("Wood", palette.SHADE_DARK))
-    canopy = height - PINE_TRUNK_HEIGHT
-    tiers = ((PINE_TRUNK_HEIGHT, PINE_TRUNK_HEIGHT + canopy * PINE_LOWER_TIER_FRACTION, canopy * PINE_RADIUS_FACTOR,
-              palette.SHADE_BASE),
-             (PINE_TRUNK_HEIGHT + canopy * PINE_UPPER_TIER_START, height,
-              canopy * PINE_RADIUS_FACTOR * PINE_TIER_SHRINK, palette.SHADE_LIGHT))
-    for bottom, top, radius, shade in tiers:
-        span = top - bottom
-        cone = shapes.cone(PINE_CONE_SIDES, radius, span, angle_offset=rng.uniform(0.0, 1.0))
-        builder.add_part(cone, placement @ Matrix.Translation((0.0, 0.0, bottom)), MATERIAL,
-                         _flat("Pine", shade), lambda local, s=span: 0.3 + 0.7 * local.z / s)
+    trees.add_pine_of_height(builder, rng, x, y, base_z, height, pine_radius(height))
 
 
 def pine_radius(height):

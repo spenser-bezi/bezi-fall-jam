@@ -30,6 +30,8 @@ from lib import edge_sockets, hexgrid, materials, palette, shapes
 from lib.builder import MeshBuilder
 from lib.scatter import Noise2D
 from props import kit, water_props
+from props import trees as trees_kit
+from registry import TILE_TRIANGLE_BUDGET
 from tiles import common, water_common
 from tiles import water_river_common as river
 
@@ -157,7 +159,7 @@ TREE_MIN_RADIUS = 0.85
 TREE_MAX_RADIUS = 1.1
 TREE_COLORS = ("MapleRed", "Mustard", "Pumpkin", "MapleRed")
 TREES_PER_LAND_SIDE = 1.0
-DECOR_TRIANGLE_LIMIT = 1380
+DECOR_TRIANGLE_LIMIT = TILE_TRIANGLE_BUDGET - 120
 BUSHES_PER_LAND_SIDE = 0.9
 ROCKS_BASE = 2
 SCATTER_ATTEMPTS = 4000
@@ -1086,7 +1088,7 @@ def _decorate(builder, rng, field, lines):
     for _ in range(SCATTER_ATTEMPTS):
         if len(trees) >= tree_count:
             break
-        if builder.triangle_count() + 80 * (len(trees) + 1) > DECOR_TRIANGLE_LIMIT:
+        if builder.triangle_count() + trees_kit.DECIDUOUS_TRIANGLES * (len(trees) + 1) > DECOR_TRIANGLE_LIMIT:
             break
         radius = rng.uniform(TREE_MIN_RADIUS, TREE_MAX_RADIUS)
         x, y = rng.uniform(-hexgrid.TILE_RADIUS, hexgrid.TILE_RADIUS), rng.uniform(-hexgrid.APOTHEM, hexgrid.APOTHEM)

@@ -194,8 +194,11 @@ def add(builder, part, color, shade=BASE, matrix=None, material=MATERIAL, uv_for
 def merge_scaled(target, source, matrix):
     """Copies every vertex (with sway) and face of source builder into target, transformed by matrix."""
     offset = len(target.vertices)
-    for vertex, sway, ring in zip(source.vertices, source.vertex_sway, source.vertex_ring):
-        target.add_vertex(matrix @ vertex, sway=sway, ring=ring)
+    normal_matrix = matrix.to_3x3().inverted_safe().transposed()
+    for vertex, sway, ring, normal in zip(source.vertices, source.vertex_sway, source.vertex_ring,
+                                          source.vertex_normals):
+        target.add_vertex(matrix @ vertex, sway=sway, ring=ring,
+                          normal=None if normal is None else normal_matrix @ normal)
     for indices, material_index, uvs in source.faces:
         target.add_face([offset + i for i in indices], source.material_names[material_index], uvs)
 

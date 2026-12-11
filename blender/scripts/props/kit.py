@@ -1,21 +1,12 @@
-"""Seam-test prop kit: deciduous tree, bush, rock, reed clump, round hay bale."""
+"""Seam-test prop kit: deciduous tree (delegates to props.trees), bush, rock, reed clump, round hay bale."""
 import math
 
 from mathutils import Matrix
 
-from lib import hexgrid, materials, palette, shapes
+from lib import materials, palette, shapes
+from props import trees
 
-TRUNK_SIDES = 5
-TRUNK_RADIUS = 0.16
-TRUNK_TOP_RADIUS = 0.11
-TRUNK_HEIGHT = 0.8
 TRUNK_SINK = 0.1
-CANOPY_U_SEGMENTS = 7
-CANOPY_V_SEGMENTS = 5
-CANOPY_SQUASH = 1.05
-CANOPY_JITTER = 0.12
-CANOPY_CENTER_FACTOR = 0.75
-DECOR_HEIGHT_MARGIN = 0.1
 
 BUSH_U_SEGMENTS = 6
 BUSH_V_SEGMENTS = 4
@@ -63,26 +54,12 @@ def _placement(x, y, z, rotation, scale=1.0):
 
 def tree_max_canopy_radius(canopy_radius):
     """Planar canopy radius including jitter, used to keep overhang inside the tile limit."""
-    return canopy_radius * (1.0 + CANOPY_JITTER)
+    return trees.deciduous_footprint(trees.KIND_ROUND, canopy_radius)
 
 
 def add_deciduous_tree(builder, rng, x, y, base_z, canopy_radius, color_name):
-    """Adds a trunk + faceted canopy tree, scaled down if needed to respect the decor height limit."""
-    canopy_center = TRUNK_HEIGHT + canopy_radius * CANOPY_CENTER_FACTOR
-    top = base_z + canopy_center + canopy_radius * CANOPY_SQUASH * (1.0 + CANOPY_JITTER)
-    scale = min(1.0, (hexgrid.MAX_DECOR_HEIGHT - DECOR_HEIGHT_MARGIN - base_z) / (top - base_z))
-    base = _placement(x, y, base_z, rng.uniform(0.0, 2.0 * math.pi), scale)
-
-    trunk = shapes.prism(TRUNK_SIDES, TRUNK_RADIUS, canopy_center + TRUNK_SINK, top_radius=TRUNK_TOP_RADIUS,
-                         cap_top=False)
-    builder.add_part(trunk, base @ Matrix.Translation((0.0, 0.0, -TRUNK_SINK)), MATERIAL,
-                     lambda face, centroid: palette.flat_uv("Wood", palette.SHADE_DARK))
-
-    canopy = shapes.blob(CANOPY_U_SEGMENTS, CANOPY_V_SEGMENTS, canopy_radius, CANOPY_SQUASH, CANOPY_JITTER, rng)
-    canopy_height = canopy_radius * CANOPY_SQUASH
-    builder.add_part(canopy, base @ Matrix.Translation((0.0, 0.0, canopy_center)), MATERIAL,
-                     lambda face, centroid: palette.flat_uv(color_name, random_shade(rng)),
-                     lambda local: 0.5 + 0.5 * local.z / canopy_height)
+    """Adds a round clustered-canopy tree from the woodland tree kit (scaled to the decor height limit)."""
+    trees.add_deciduous(builder, rng, x, y, base_z, canopy_radius, color_name, trees.KIND_ROUND)
 
 
 def add_bush(builder, rng, x, y, base_z, radius, color_name="Moss"):
