@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7860923599243643208}
   - component: {fileID: 3453373325471288355}
   - component: {fileID: 8404290551777882927}
+  - component: {fileID: 8902713698068655996}
   m_Layer: 0
   m_Name: FlightSystems
   m_TagString: Untagged
@@ -105,3 +106,20 @@ MonoBehaviour:
   flock: {fileID: 7499228636628302161}
   resources: {fileID: 7860923599243643208}
   progress: {fileID: 3453373325471288355}
+--- !u!114 &8902713698068655996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4585656841888558404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eecfa2ff4dea347e2b90598fb544a6b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Flight.FlockPooper
+  flock: {fileID: 7499228636628302161}
+  poopPrefab: {fileID: 8972232974649076359, guid: 54920198bb3234b898f292977be2ee27, type: 3}
+  intervalRange: {x: 4, y: 10}
+  dropOffset: {x: 0, y: -0.3, z: -0.7}
+  momentumShare: 0.8
