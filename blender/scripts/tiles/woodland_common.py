@@ -19,6 +19,9 @@ SNAP_PROBE_SHRINK = 0.8
 
 VARIANT_A = "A"
 VARIANT_B = "B"
+VARIANT_C = "C"
+VARIANT_D = "D"
+VARIANTS = (VARIANT_A, VARIANT_B, VARIANT_C, VARIANT_D)
 TRUNK_MIN_INSET = 0.8
 GROUND_TRIANGLES = 6 * hexgrid.SUBDIVISIONS ** 2 + 2 * 6 * hexgrid.SUBDIVISIONS
 SOCKET_DISPLAY_SIZE = 0.6
@@ -28,8 +31,9 @@ BLOB_MIN_INSET = 1.3
 
 
 def variant_of(spec):
-    """Returns 'A' or 'B' from the mesh name suffix (SM_Tile_Forest_B -> 'B')."""
-    return VARIANT_B if spec.mesh_name.endswith("_" + VARIANT_B) else VARIANT_A
+    """Returns the variant letter from the mesh name suffix (SM_Tile_Forest_B -> 'B'); defaults to 'A'."""
+    suffix = spec.mesh_name.rsplit("_", 1)[-1]
+    return suffix if suffix in VARIANTS else VARIANT_A
 
 
 def smoothstep(edge0, edge1, value):

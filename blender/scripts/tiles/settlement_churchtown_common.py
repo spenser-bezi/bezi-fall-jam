@@ -24,11 +24,14 @@ CHAPEL_FRONT = "front"
 CHAPEL_SIDE = "side"
 
 
-def build_churchtown(spec, seed, chapel_mode, house_angles_deg, house_styles, roofs):
+def build_churchtown(spec, seed, chapel_mode, house_angles_deg, house_styles, roofs, walls=("WallCream",),
+                     tree_count=TREE_COUNT, bush_count=BUSH_COUNT, extras=None):
     """Builds a church-town tile.
 
     chapel_mode: CHAPEL_FRONT (door gable faces the square) or CHAPEL_SIDE (long wall along the square).
     house_angles_deg: house directions around the square, relative to the chapel direction.
+    extras(builder, rng, settlement, square, chapel_dir, height): optional hook run after the houses and before
+    the trees, for variant-specific dressing (market stalls, a graveyard...).
     """
     rng = random.Random(seed)
     grass = hexgrid.GrassPainter(seed)
@@ -74,13 +77,16 @@ def build_churchtown(spec, seed, chapel_mode, house_angles_deg, house_styles, ro
                     break
                 ring -= HOUSE_RING_STEP
             rotation = town.facing_rotation(position, square) + rng.uniform(-0.2, 0.2)
-            settlement.add_house(builder, rng, position, rotation, roofs[index % len(roofs)], style)
+            settlement.add_house(builder, rng, position, rotation, roofs[index % len(roofs)], style,
+                                 walls[index % len(walls)])
             house_door = town.house_door_point(position, rotation, style)
             towards = (town.planar(house_door) - square).normalized()
             settlement.add_path(builder, town.curved_path(house_door, square + towards * (SQUARE_RADIUS - PATH_END_INSET),
                                                           0.25 * rng.choice((-1, 1))))
-        settlement.add_trees(builder, rng, TREE_COUNT)
-        settlement.add_bushes(builder, rng, BUSH_COUNT)
+        if extras is not None:
+            extras(builder, rng, settlement, square, chapel_dir, height)
+        settlement.add_trees(builder, rng, tree_count)
+        settlement.add_bushes(builder, rng, bush_count)
 
     obj = water_common.assemble_tile(spec, rng, grass.style, height, decorate)
     town.add_steeple_socket(obj, tuple(square.xy), height)
