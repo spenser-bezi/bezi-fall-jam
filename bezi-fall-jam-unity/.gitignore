@@ -62,3 +62,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Bezi Sidekick plugin is managed externally
+/[Pp]ackages/com.bezi.sidekick/
+
+.claude/settings.local.json
