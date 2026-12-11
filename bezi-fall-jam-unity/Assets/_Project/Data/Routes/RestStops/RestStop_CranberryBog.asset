@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Cranberry Bog
   subtitle: Thunder and tart berries
   row: 3
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 15e50281f6bc74231925f11b3d4218b9, type: 3}
   foodCapacity: 14
   recruitsOnArrival: 0
   nextStops:

@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Sweet Tea Bayou
   subtitle: 'Final approach: warm water, journey''s end'
   row: 4
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 155d0178013154fbc962bb3a003407ee, type: 3}
   foodCapacity: 0
   recruitsOnArrival: 0
   nextStops: []
