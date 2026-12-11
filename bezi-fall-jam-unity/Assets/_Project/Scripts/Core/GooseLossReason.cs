@@ -5,7 +5,6 @@ namespace FallIsLife.Core
     {
         Collision,
         Hunger,
-        Thirst,
         Straggled
     }
 }

@@ -32,12 +32,6 @@
                         <ui:VisualElement name="food-fill" class="bar__fill bar__fill--food" style="width: 100%;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="hud__meter" picking-mode="Ignore">
-                    <ui:Label text="WATER" class="hud__text" />
-                    <ui:VisualElement class="bar" picking-mode="Ignore">
-                        <ui:VisualElement name="water-fill" class="bar__fill bar__fill--water" style="width: 100%;" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
                 <ui:Label name="wind-label" text="Wind - Calm" class="hud__text" />
             </ui:VisualElement>
         </ui:VisualElement>

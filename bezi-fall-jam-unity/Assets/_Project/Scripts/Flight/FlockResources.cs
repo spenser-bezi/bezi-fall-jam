@@ -5,8 +5,8 @@ using UnityEngine;
 namespace FallIsLife.Flight
 {
     /// <summary>
-    /// Flock-wide Food/Water meters with GDD §5.6 drain multipliers and the GDD §4 starvation rule
-    /// (while either meter is empty, the rearmost goose leaves every few seconds).
+    /// Flock-wide Food meter with GDD §5.6 drain multipliers and the GDD §4 starvation rule
+    /// (while the meter is empty, the rearmost goose leaves every few seconds).
     /// </summary>
     public class FlockResources : MonoBehaviour
     {
@@ -20,22 +20,19 @@ namespace FallIsLife.Flight
         private bool isRunning;
 
         public float Food { get; private set; }
-        public float Water { get; private set; }
         public float MaxMeter => balance != null ? balance.maxMeter : 0f;
         public float FoodNormalized => MaxMeter > 0f ? Food / MaxMeter : 0f;
-        public float WaterNormalized => MaxMeter > 0f ? Water / MaxMeter : 0f;
         public int SnacksEaten { get; private set; }
         public bool IsInStorm => stormZoneCount > 0;
         public bool IsDrainPaused => drainPaused || timedPauseRemaining > 0f;
 
         /// <summary>Starts draining from the given meter values. Called by FlightSceneController.</summary>
-        public void Initialize(ResourceBalance resourceBalance, FlockController owner, float startFood, float startWater, float windSpeed)
+        public void Initialize(ResourceBalance resourceBalance, FlockController owner, float startFood, float windSpeed)
         {
             balance = resourceBalance;
             flock = owner;
             legWind = windSpeed;
             Food = Mathf.Clamp(startFood, 0f, balance.maxMeter);
-            Water = Mathf.Clamp(startWater, 0f, balance.maxMeter);
             isRunning = true;
             RaiseChanged();
         }
@@ -45,13 +42,6 @@ namespace FallIsLife.Flight
         {
             Food = Mathf.Clamp(Food + amount, 0f, balance.maxMeter);
             SnacksEaten++;
-            RaiseChanged();
-        }
-
-        /// <summary>Adds water (pond pickup).</summary>
-        public void AddWater(float amount)
-        {
-            Water = Mathf.Clamp(Water + amount, 0f, balance.maxMeter);
             RaiseChanged();
         }
 
@@ -92,7 +82,6 @@ namespace FallIsLife.Flight
             if (!IsDrainPaused)
             {
                 Food = Mathf.Max(0f, Food - balance.baseFoodDrain * CalculateFoodMultiplier() * deltaTime);
-                Water = Mathf.Max(0f, Water - balance.baseWaterDrain * CalculateWaterMultiplier() * deltaTime);
                 RaiseChanged();
             }
 
@@ -125,36 +114,9 @@ namespace FallIsLife.Flight
             return multiplier;
         }
 
-        private float CalculateWaterMultiplier()
-        {
-            float multiplier = 1f;
-            if (legWind < 0f)
-            {
-                multiplier *= balance.headwindWaterMultiplier;
-            }
-            else if (legWind > 0f)
-            {
-                multiplier *= balance.tailwindWaterMultiplier;
-            }
-            if (flock.Leader.CurrentBand == AltitudeBand.High)
-            {
-                multiplier *= balance.highBandWaterMultiplier;
-            }
-            if (flock.Leader.IsTightening)
-            {
-                multiplier *= balance.tightenWaterMultiplier;
-            }
-            if (IsInStorm)
-            {
-                multiplier *= balance.stormWaterMultiplier;
-            }
-            return multiplier;
-        }
-
         private void UpdateStarvation(float deltaTime)
         {
-            bool isStarving = Food <= 0f || Water <= 0f;
-            if (!isStarving || flock.FlockSize <= 0)
+            if (Food > 0f || flock.FlockSize <= 0)
             {
                 starvationTimer = 0f;
                 return;
@@ -164,14 +126,13 @@ namespace FallIsLife.Flight
             if (starvationTimer >= balance.starvationLossInterval)
             {
                 starvationTimer = 0f;
-                flock.LoseGoose(Food <= 0f ? GooseLossReason.Hunger : GooseLossReason.Thirst);
+                flock.LoseGoose(GooseLossReason.Hunger);
             }
         }
 
         private void RaiseChanged()
         {
             GameEvents.RaiseResourceChanged(ResourceType.Food, FoodNormalized);
-            GameEvents.RaiseResourceChanged(ResourceType.Water, WaterNormalized);
         }
     }
 }

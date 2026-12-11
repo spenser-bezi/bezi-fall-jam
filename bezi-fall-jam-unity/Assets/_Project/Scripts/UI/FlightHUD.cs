@@ -8,7 +8,7 @@ namespace FallIsLife.UI
 {
     /// <summary>
     /// "Flight tracker for the flock" HUD (GDD §11): flight code, day, route, altitude, ground speed, ETA,
-    /// progress, traffic warning, flock count, Food/Water, wind, and world-space straggler markers.
+    /// progress, traffic warning, flock count, Food, wind, and world-space straggler markers.
     /// </summary>
     public class FlightHUD : UIScreen
     {
@@ -23,7 +23,6 @@ namespace FallIsLife.UI
         private const string GeeseLabelName = "geese-label";
         private const string GeeseIconsName = "geese-icons";
         private const string FoodFillName = "food-fill";
-        private const string WaterFillName = "water-fill";
         private const string WindLabelName = "wind-label";
         private const string MarkerLayerName = "marker-layer";
         private const string HiddenClass = "hidden";
@@ -48,7 +47,6 @@ namespace FallIsLife.UI
         private Label geeseLabel;
         private VisualElement geeseIcons;
         private VisualElement foodFill;
-        private VisualElement waterFill;
         private Label windLabel;
         private VisualElement markerLayer;
         private float warningTimeRemaining;
@@ -69,7 +67,6 @@ namespace FallIsLife.UI
             geeseLabel = root.Q<Label>(GeeseLabelName);
             geeseIcons = root.Q<VisualElement>(GeeseIconsName);
             foodFill = root.Q<VisualElement>(FoodFillName);
-            waterFill = root.Q<VisualElement>(WaterFillName);
             windLabel = root.Q<Label>(WindLabelName);
             markerLayer = root.Q<VisualElement>(MarkerLayerName);
             trafficWarning?.AddToClassList(HiddenClass);
@@ -146,9 +143,12 @@ namespace FallIsLife.UI
 
         private void HandleResourceChanged(ResourceType type, float normalizedValue)
         {
-            VisualElement fill = type == ResourceType.Food ? foodFill : waterFill;
-            UIFormat.SetFill(fill, normalizedValue);
-            fill?.EnableInClassList(LowMeterClass, normalizedValue <= lowMeterThreshold);
+            if (type != ResourceType.Food)
+            {
+                return;
+            }
+            UIFormat.SetFill(foodFill, normalizedValue);
+            foodFill?.EnableInClassList(LowMeterClass, normalizedValue <= lowMeterThreshold);
         }
 
         private void HandleProgressChanged(float normalizedProgress)

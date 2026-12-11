@@ -6,7 +6,7 @@ namespace FallIsLife.UI
 {
     /// <summary>
     /// Postcard-style route card showing every GDD §7 field from RestStopData: name + illustration, distance,
-    /// wind, weather, hazards (+ top obstacle types), snacks, lake food/water, and traits.
+    /// wind, weather, hazards (+ top obstacle types), snacks, lake food, and traits.
     /// </summary>
     public class RouteCardElement : VisualElement
     {
@@ -73,7 +73,6 @@ namespace FallIsLife.UI
             snackRow.Add(UIFormat.BuildPips(leg.snackDensity, LegSettings.MaxRating));
 
             AddRow(stats, "Lake food", stop.foodCapacity > 0 ? $"Feeds ~{stop.foodCapacity}" : NoCapacityText);
-            AddRow(stats, "Lake water", stop.waterCapacity > 0 ? $"Waters ~{stop.waterCapacity}" : NoCapacityText);
 
             var traits = new VisualElement();
             traits.AddToClassList("route-card__traits");

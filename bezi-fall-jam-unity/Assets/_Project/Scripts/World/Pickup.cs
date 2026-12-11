@@ -21,7 +21,7 @@ namespace FallIsLife.World
         /// <summary>The pickup kind, used for events and audio.</summary>
         public abstract PickupType Type { get; }
 
-        /// <summary>Effect amount (food/water points, geese, or climb meters).</summary>
+        /// <summary>Effect amount (food points, geese, or climb meters).</summary>
         public float Amount => amount;
 
         /// <summary>Called by PickupSpawner right after spawning to apply data values.</summary>

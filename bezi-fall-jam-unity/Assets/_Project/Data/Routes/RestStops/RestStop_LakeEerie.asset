@@ -17,7 +17,6 @@ MonoBehaviour:
   row: 1
   postcard: {fileID: 0}
   foodCapacity: 8
-  waterCapacity: 16
   recruitsOnArrival: 0
   nextStops:
   - {fileID: 11400000, guid: 388ad8101f2674c75a213e77c0564207, type: 2}

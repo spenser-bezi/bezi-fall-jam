@@ -51,7 +51,7 @@ namespace FallIsLife.UI
             root.Q<Label>(TitleName).text = $"Night at {run.CurrentStop.displayName}";
             root.Q<Label>(SubtitleName).text = $"Day {run.DayIndex} of {run.TotalLegs}: choose tomorrow's lake";
             root.Q<Label>(FlockStatusName).text =
-                $"GEESE x {run.FlockSize}   FOOD {Mathf.RoundToInt(run.Food)}   WATER {Mathf.RoundToInt(run.Water)}";
+                $"GEESE x {run.FlockSize}   FOOD {Mathf.RoundToInt(run.Food)}";
 
             VisualElement mapContainer = root.Q<VisualElement>(MapContainerName);
             mapContainer.Clear();

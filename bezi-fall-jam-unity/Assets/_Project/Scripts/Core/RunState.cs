@@ -24,7 +24,6 @@ namespace FallIsLife.Core
         public int FlockSize { get; set; }
         public int StartingFlockSize { get; set; }
         public float Food { get; set; }
-        public float Water { get; set; }
         public int TotalLegs { get; set; }
         public int TotalRecruits { get; set; }
         public int SnacksEaten { get; set; }
@@ -44,7 +43,6 @@ namespace FallIsLife.Core
                 FlockSize = flockBalance.startingFlockSize,
                 StartingFlockSize = flockBalance.startingFlockSize,
                 Food = resourceBalance.startingFood,
-                Water = resourceBalance.startingWater,
                 TotalLegs = routeMap != null ? routeMap.TotalLegs : 0
             };
             if (state.CurrentStop != null)
@@ -73,7 +71,6 @@ namespace FallIsLife.Core
             History.Add(result);
             FlockSize = result.geeseAtEnd;
             Food = result.foodAtEnd;
-            Water = result.waterAtEnd;
             TotalRecruits += result.recruits;
             SnacksEaten += result.snacksEaten;
             foreach (GooseLossReason reason in System.Enum.GetValues(typeof(GooseLossReason)))
@@ -94,16 +91,13 @@ namespace FallIsLife.Core
                 lakeName = stop != null ? stop.displayName : string.Empty,
                 geeseStartedLeg = lastLeg.geeseAtStart,
                 geeseArrived = FlockSize,
-                foodBefore = Food,
-                waterBefore = Water
+                foodBefore = Food
             };
 
             if (stop != null && FlockSize > 0)
             {
                 float foodRefill = Mathf.Min(1f, (float)stop.foodCapacity / FlockSize);
-                float waterRefill = Mathf.Min(1f, (float)stop.waterCapacity / FlockSize);
                 Food += (resourceBalance.maxMeter - Food) * foodRefill;
-                Water += (resourceBalance.maxMeter - Water) * waterRefill;
 
                 int recruits = stop.recruitsOnArrival;
                 foreach (RouteTraitData trait in stop.leg.traits)
@@ -124,7 +118,6 @@ namespace FallIsLife.Core
             }
 
             report.foodAfter = Food;
-            report.waterAfter = Water;
             LastNight = report;
             return report;
         }

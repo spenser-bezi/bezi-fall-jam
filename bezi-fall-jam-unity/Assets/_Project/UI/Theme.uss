@@ -50,7 +50,6 @@
 .bar { height: 16px; flex-grow: 1; background-color: rgba(0, 0, 0, 0.35); border-radius: 8px; overflow: hidden; min-width: 120px; }
 .bar__fill { height: 100%; width: 50%; background-color: var(--harvest-gold); border-radius: 8px; }
 .bar__fill--food { background-color: var(--mustard); }
-.bar__fill--water { background-color: var(--lake-teal); }
 .bar__fill--progress { background-color: var(--pumpkin); }
 .bar__fill--low { background-color: var(--maple-red); }
 

@@ -79,7 +79,7 @@ namespace FallIsLife.Flight
 
             Vector3 startPosition = new Vector3(0f, flightBalance.startAltitude, 0f);
             flock.Initialize(flockBalance, flightBalance, input, resources, RunState.FlockSize, startPosition, Leg.windSpeed, Leg.JetStreamBonus);
-            resources.Initialize(resourceBalance, flock, RunState.Food, RunState.Water, Leg.windSpeed);
+            resources.Initialize(resourceBalance, flock, RunState.Food, Leg.windSpeed);
             progress.Initialize(flightBalance, flock, resources, Leg.distanceMeters, destination.displayName);
 
             LegWorldGenerator world = FindFirstObjectByType<LegWorldGenerator>();

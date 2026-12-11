@@ -235,7 +235,6 @@ namespace FallIsLife.Core
                     geeseAtEnd = state.FlockSize - DebugGeeseLost,
                     lostToStraggling = DebugGeeseLost,
                     foodAtEnd = resourceBalance.startingFood * DebugMeterFractionAtEnd,
-                    waterAtEnd = resourceBalance.startingWater * DebugMeterFractionAtEnd,
                     snacksEaten = DebugSnacksEaten
                 };
                 state.ApplyLegResult(debugLeg);

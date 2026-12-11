@@ -125,7 +125,6 @@ namespace FallIsLife.Flight
                 geeseAtEnd = flock.FlockSize,
                 recruits = flock.RecruitsThisLeg,
                 foodAtEnd = resources.Food,
-                waterAtEnd = resources.Water,
                 snacksEaten = resources.SnacksEaten
             };
             foreach (GooseLossReason reason in System.Enum.GetValues(typeof(GooseLossReason)))

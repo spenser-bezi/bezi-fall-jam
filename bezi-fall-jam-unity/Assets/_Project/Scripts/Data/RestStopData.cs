@@ -14,8 +14,6 @@ namespace FallIsLife.Data
         public Sprite postcard;
         [Tooltip("Goose-meals of food the lake provides overnight (GDD §6).")]
         [Min(0)] public int foodCapacity;
-        [Tooltip("Goose-meals of water the lake provides overnight (GDD §6).")]
-        [Min(0)] public int waterCapacity;
         [Min(0)] public int recruitsOnArrival;
         public List<RestStopData> nextStops = new List<RestStopData>();
         public LegSettings leg = new LegSettings();

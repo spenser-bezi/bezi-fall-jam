@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PickupDef_LostGoose
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.PickupDefinition
   prefab: {fileID: 7893471042366578238, guid: ca832b724ca2f47e3b8415f0968ec6ec, type: 3}
-  type: 2
+  type: 1
   band: 1
   amount: 1
   weight: 0

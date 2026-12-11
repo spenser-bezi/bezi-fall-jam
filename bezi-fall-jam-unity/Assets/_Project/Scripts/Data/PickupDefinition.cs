@@ -10,7 +10,7 @@ namespace FallIsLife.Data
         public GameObject prefab;
         public PickupType type;
         public AltitudeBand band = AltitudeBand.Low;
-        [Tooltip("Food/Water points, geese, or thermal climb meters, depending on type.")]
+        [Tooltip("Food points, geese, or thermal climb meters, depending on type.")]
         public float amount = 1f;
         [Min(0f)] public float weight = 1f;
         [Tooltip("Placed on the ground (Y = 0) instead of floating inside its band.")]

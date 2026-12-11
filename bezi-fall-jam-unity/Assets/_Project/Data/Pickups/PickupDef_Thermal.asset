@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PickupDef_Thermal
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.PickupDefinition
   prefab: {fileID: 1266755038877858778, guid: dbcb724c8cde3464b9dc4eef45214c95, type: 3}
-  type: 3
+  type: 2
   band: 0
   amount: 8
   weight: 0.6

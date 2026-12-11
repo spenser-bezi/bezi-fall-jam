@@ -11,12 +11,6 @@
                     <ui:VisualElement name="food-fill" class="bar__fill bar__fill--food" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="meter-row">
-                <ui:Label name="water-value" text="WATER 0" class="meter-label" />
-                <ui:VisualElement class="bar">
-                    <ui:VisualElement name="water-fill" class="bar__fill bar__fill--water" />
-                </ui:VisualElement>
-            </ui:VisualElement>
             <ui:VisualElement name="trait-messages" style="margin-top: 12px;" />
             <ui:Button name="continue-button" text="Continue" class="button" />
         </ui:VisualElement>

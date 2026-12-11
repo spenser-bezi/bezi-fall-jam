@@ -17,7 +17,6 @@ MonoBehaviour:
   row: 4
   postcard: {fileID: 0}
   foodCapacity: 0
-  waterCapacity: 0
   recruitsOnArrival: 0
   nextStops: []
   leg:

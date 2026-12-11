@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 namespace FallIsLife.UI
 {
     /// <summary>
-    /// Night Summary (GDD §6): "Day N complete - X geese made it", lost geese as faded icons, Food/Water
+    /// Night Summary (GDD §6): "Day N complete - X geese made it", lost geese as faded icons, Food
     /// tick-up, trait effects, then Continue to Route Planning (auto-continues after a while).
     /// </summary>
     public class NightSummaryScreen : UIScreen
@@ -14,9 +14,7 @@ namespace FallIsLife.UI
         private const string SubtitleName = "night-subtitle";
         private const string GeeseIconsName = "geese-icons";
         private const string FoodFillName = "food-fill";
-        private const string WaterFillName = "water-fill";
         private const string FoodValueName = "food-value";
-        private const string WaterValueName = "water-value";
         private const string TraitMessagesName = "trait-messages";
         private const string ContinueButtonName = "continue-button";
         private const string TraitMessageClass = "night__trait-message";
@@ -27,9 +25,7 @@ namespace FallIsLife.UI
         private NightReport report;
         private float maxMeter;
         private VisualElement foodFill;
-        private VisualElement waterFill;
         private Label foodValue;
-        private Label waterValue;
         private float elapsed;
         private bool hasContinued;
 
@@ -43,9 +39,7 @@ namespace FallIsLife.UI
             maxMeter = flowManager != null ? flowManager.ResourceBalance.maxMeter : 0f;
 
             foodFill = root.Q<VisualElement>(FoodFillName);
-            waterFill = root.Q<VisualElement>(WaterFillName);
             foodValue = root.Q<Label>(FoodValueName);
-            waterValue = root.Q<Label>(WaterValueName);
             BindButton(root, ContinueButtonName, Continue);
 
             if (report == null)
@@ -97,16 +91,10 @@ namespace FallIsLife.UI
                 return;
             }
             float food = Mathf.Lerp(report.foodBefore, report.foodAfter, progress);
-            float water = Mathf.Lerp(report.waterBefore, report.waterAfter, progress);
             UIFormat.SetFill(foodFill, food / maxMeter);
-            UIFormat.SetFill(waterFill, water / maxMeter);
             if (foodValue != null)
             {
                 foodValue.text = $"FOOD {Mathf.RoundToInt(food)}";
-            }
-            if (waterValue != null)
-            {
-                waterValue.text = $"WATER {Mathf.RoundToInt(water)}";
             }
         }
 

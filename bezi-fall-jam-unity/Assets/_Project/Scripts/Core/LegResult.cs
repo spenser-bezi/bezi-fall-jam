@@ -11,18 +11,16 @@ namespace FallIsLife.Core
         public int geeseAtEnd;
         public int lostToCollision;
         public int lostToHunger;
-        public int lostToThirst;
         public int lostToStraggling;
         public int recruits;
         public float foodAtEnd;
-        public float waterAtEnd;
         public int snacksEaten;
 
         /// <summary>True when at least one goose (the leader) reached the destination.</summary>
         public bool Arrived => geeseAtEnd > 0;
 
         /// <summary>Total geese lost on this leg across all reasons.</summary>
-        public int TotalLost => lostToCollision + lostToHunger + lostToThirst + lostToStraggling;
+        public int TotalLost => lostToCollision + lostToHunger + lostToStraggling;
 
         /// <summary>Returns the number of geese lost for a specific reason.</summary>
         public int GetLost(GooseLossReason reason)
@@ -31,7 +29,6 @@ namespace FallIsLife.Core
             {
                 case GooseLossReason.Collision: return lostToCollision;
                 case GooseLossReason.Hunger: return lostToHunger;
-                case GooseLossReason.Thirst: return lostToThirst;
                 case GooseLossReason.Straggled: return lostToStraggling;
                 default: return 0;
             }
@@ -44,7 +41,6 @@ namespace FallIsLife.Core
             {
                 case GooseLossReason.Collision: lostToCollision = count; break;
                 case GooseLossReason.Hunger: lostToHunger = count; break;
-                case GooseLossReason.Thirst: lostToThirst = count; break;
                 case GooseLossReason.Straggled: lostToStraggling = count; break;
             }
         }

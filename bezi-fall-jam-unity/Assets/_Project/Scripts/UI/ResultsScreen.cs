@@ -16,7 +16,6 @@ namespace FallIsLife.UI
         private const string ArrivedName = "arrived-label";
         private const string CollisionsName = "lost-collisions";
         private const string HungerName = "lost-hunger";
-        private const string ThirstName = "lost-thirst";
         private const string SnacksName = "snacks-label";
         private const string MapContainerName = "route-map-container";
         private const string PlayAgainButtonName = "play-again-button";
@@ -64,7 +63,6 @@ namespace FallIsLife.UI
             int collisions = run.GetLost(GooseLossReason.Collision) + run.GetLost(GooseLossReason.Straggled);
             root.Q<Label>(CollisionsName).text = $"Lost to collisions: {collisions}";
             root.Q<Label>(HungerName).text = $"Lost to hunger: {run.GetLost(GooseLossReason.Hunger)}";
-            root.Q<Label>(ThirstName).text = $"Lost to thirst: {run.GetLost(GooseLossReason.Thirst)}";
             root.Q<Label>(SnacksName).text = $"Snacks eaten: {run.SnacksEaten}";
 
             VisualElement mapContainer = root.Q<VisualElement>(MapContainerName);

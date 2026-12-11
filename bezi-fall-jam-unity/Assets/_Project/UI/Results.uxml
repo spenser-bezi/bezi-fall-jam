@@ -11,7 +11,6 @@
                     <ui:Label name="arrived-label" text="Geese arrived" class="body-text" />
                     <ui:Label name="lost-collisions" text="Lost to collisions" class="body-text" />
                     <ui:Label name="lost-hunger" text="Lost to hunger" class="body-text" />
-                    <ui:Label name="lost-thirst" text="Lost to thirst" class="body-text" />
                     <ui:Label name="snacks-label" text="Snacks eaten" class="body-text" />
                 </ui:VisualElement>
             </ui:VisualElement>

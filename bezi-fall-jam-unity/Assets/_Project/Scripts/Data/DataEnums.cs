@@ -25,7 +25,6 @@ namespace FallIsLife.Data
     public enum PickupType
     {
         Food,
-        Water,
         LostGoose,
         Thermal
     }
