@@ -8,6 +8,7 @@ from tiles import water_river_common as river
 
 SOCKET_SIDES = (0, 2)
 CONTROL_LENGTH = 4.2
+MEANDER = 1.1
 REED_ARC_FRACTIONS = (0.2, 0.45, 0.62, 0.82)
 LILY_ARC_FRACTION = 0.5
 LILY_PADS = 3
@@ -23,7 +24,8 @@ def build(spec, seed):
     rng = random.Random(seed)
     grass = hexgrid.GrassPainter(seed)
     base_height = common.gentle_height(seed)
-    centerline = river.Centerline(river.socket_to_socket_points(SOCKET_SIDES[0], SOCKET_SIDES[1], CONTROL_LENGTH))
+    centerline = river.Centerline(river.socket_to_socket_points(SOCKET_SIDES[0], SOCKET_SIDES[1], CONTROL_LENGTH,
+                                                                MEANDER * rng.choice((-1.0, 1.0))))
     channel = river.RiverChannel(centerline)
 
     def height(x, y):
