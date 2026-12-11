@@ -7,16 +7,17 @@ using UnityEngine.UIElements;
 namespace FallIsLife.UI
 {
     /// <summary>
-    /// "Flight tracker for the flock" HUD (GDD §11): flight code, day, route, altitude, ground speed, ETA,
-    /// progress, traffic warning, flock count, Food, wind, and world-space straggler markers.
+    /// Flight HUD: route progress up top, speedometer and altimeter bottom left, flock and Food bottom center,
+    /// abilities bottom right, plus hazard callouts and world-space straggler markers.
     /// </summary>
     public class FlightHUD : UIScreen
     {
         private const string FlightCodeName = "flight-code";
-        private const string RouteLabelName = "route-label";
-        private const string AltitudeName = "altitude-label";
-        private const string BandName = "band-label";
-        private const string SpeedName = "speed-label";
+        private const string RouteFromName = "route-from";
+        private const string RouteToName = "route-to";
+        private const string ProgressDotName = "progress-dot";
+        private const string GaugeHostName = "speed-gauge-host";
+        private const string AltimeterHostName = "altimeter-host";
         private const string EtaName = "eta-label";
         private const string ProgressFillName = "progress-fill";
         private const string TrafficWarningName = "traffic-warning";
@@ -28,23 +29,32 @@ namespace FallIsLife.UI
         private const string TightenLabelName = "tighten-label";
         private const string AbilityBarName = "ability-bar";
         private const string HiddenClass = "hidden";
-        private const string LowMeterClass = "bar__fill--low";
+        private const string LowMeterClass = "hud-food__fill--low";
         private const string MarkerClass = "straggler-marker";
-        private const string FlightCodeFormat = "FLIGHT HONK-{0:00}";
+        private const string FlightCodeFormat = "HONK-{0:00}";
         private const float MarkerHeightOffset = 2.5f;
+        private const string TailwindColor = "#5FB7B0";
+        private const string HeadwindColor = "#E07A2F";
+        private const string JetStreamColor = "#F2C46B";
+        private const string StormColor = "#FF6B5A";
 
         [SerializeField] private float warningDisplayDuration = 2.5f;
         [Tooltip("Hazards within this many meters (X) of the leader read as AHEAD instead of left/right.")]
         [SerializeField] private float hazardAheadHalfWidth = 15f;
         [Range(0f, 1f)]
         [SerializeField] private float lowMeterThreshold = 0.25f;
+        [Tooltip("Top of the speedometer scale, in mph.")]
+        [SerializeField] private float gaugeMaxMph = 80f;
+        [SerializeField] private float gaugeTickStepMph = 10f;
 
         private readonly List<Label> markerPool = new List<Label>();
         private Label flightCodeLabel;
-        private Label routeLabel;
-        private Label altitudeLabel;
-        private Label bandLabel;
-        private Label speedLabel;
+        private Label routeFromLabel;
+        private Label routeToLabel;
+        private VisualElement progressDot;
+        private SpeedGauge speedGauge;
+        private Altimeter altimeter;
+        private bool altimeterRangeSet;
         private Label etaLabel;
         private VisualElement progressFill;
         private Label trafficWarning;
@@ -63,10 +73,15 @@ namespace FallIsLife.UI
         protected override void BindScreen(VisualElement root)
         {
             flightCodeLabel = root.Q<Label>(FlightCodeName);
-            routeLabel = root.Q<Label>(RouteLabelName);
-            altitudeLabel = root.Q<Label>(AltitudeName);
-            bandLabel = root.Q<Label>(BandName);
-            speedLabel = root.Q<Label>(SpeedName);
+            routeFromLabel = root.Q<Label>(RouteFromName);
+            routeToLabel = root.Q<Label>(RouteToName);
+            progressDot = root.Q<VisualElement>(ProgressDotName);
+            speedGauge = new SpeedGauge();
+            speedGauge.SetScale(gaugeMaxMph, gaugeTickStepMph);
+            root.Q<VisualElement>(GaugeHostName)?.Insert(0, speedGauge);
+            altimeter = new Altimeter();
+            root.Q<VisualElement>(AltimeterHostName)?.Add(altimeter);
+            altimeterRangeSet = false;
             etaLabel = root.Q<Label>(EtaName);
             progressFill = root.Q<VisualElement>(ProgressFillName);
             trafficWarning = root.Q<Label>(TrafficWarningName);
@@ -106,27 +121,25 @@ namespace FallIsLife.UI
             }
 
             RunState run = flight.RunState;
-            flightCodeLabel.text = $"{string.Format(FlightCodeFormat, run.DayIndex)} . Day {run.DayIndex}/{run.TotalLegs}";
-            string from = run.CurrentStop != null ? run.CurrentStop.displayName : string.Empty;
-            string to = run.NextStop != null ? run.NextStop.displayName : string.Empty;
-            routeLabel.text = $"{from} -> {to}";
-
-            LeaderGooseController leader = flight.Leader;
-            altitudeLabel.text = UIFormat.Altitude(leader.Altitude);
-            bandLabel.text = leader.CurrentBand.ToString().ToUpperInvariant();
-            speedLabel.text = UIFormat.GroundSpeed(leader.ForwardSpeed);
+            flightCodeLabel.text = $"{string.Format(FlightCodeFormat, run.DayIndex)}  ·  DAY {run.DayIndex} OF {run.TotalLegs}";
+            routeFromLabel.text = run.CurrentStop != null ? run.CurrentStop.displayName : string.Empty;
+            routeToLabel.text = run.NextStop != null ? run.NextStop.displayName : string.Empty;
             etaLabel.text = $"ETA {UIFormat.Duration(flight.Progress.EtaSeconds)}";
 
-            string wind = $"Wind {UIFormat.WindArrow(leader.LegWind)} {UIFormat.WindLabel(leader.LegWind)}";
-            if (leader.IsInJetStream)
+            LeaderGooseController leader = flight.Leader;
+            speedGauge.SetValue(leader.ForwardSpeed * UIFormat.MphPerMetersPerSecond, leader.BoostSpeed > 0.5f, Time.deltaTime);
+            if (!altimeterRangeSet && flight.FlightBalance != null)
             {
-                wind += " + Jet Stream";
+                FallIsLife.Data.FlightBalance balance = flight.FlightBalance;
+                altimeter.SetRange(balance.minAltitude, balance.maxAltitude, balance.lowBandMaxAltitude, balance.midBandMaxAltitude);
+                altimeterRangeSet = true;
             }
-            if (flight.Resources.IsInStorm)
-            {
-                wind += "  [STORM]";
-            }
-            windLabel.text = wind;
+            altimeter.SetValue(
+                leader.Altitude,
+                $"{Mathf.RoundToInt(leader.Altitude * UIFormat.FeetPerMeterDisplay)} ft",
+                leader.CurrentBand.ToString().ToUpperInvariant(),
+                leader.IsInJetStream);
+            windLabel.text = WindText(leader, flight.Resources.IsInStorm);
             UpdateTightenLabel(leader);
             abilityBar.Refresh(flight.Flock.Abilities, flight.Input);
 
@@ -139,6 +152,28 @@ namespace FallIsLife.UI
             UpdateStragglerMarkers(flight.Flock);
         }
 
+        private static string WindText(LeaderGooseController leader, bool inStorm)
+        {
+            string text = string.Empty;
+            if (leader.LegWind > 0f)
+            {
+                text = $"<color={TailwindColor}>TAILWIND</color>";
+            }
+            else if (leader.LegWind < 0f)
+            {
+                text = $"<color={HeadwindColor}>HEADWIND</color>";
+            }
+            if (leader.IsInJetStream)
+            {
+                text += (text.Length > 0 ? "\n" : string.Empty) + $"<color={JetStreamColor}>JET STREAM</color>";
+            }
+            if (inStorm)
+            {
+                text += (text.Length > 0 ? "\n" : string.Empty) + $"<color={StormColor}>STORM</color>";
+            }
+            return text;
+        }
+
         private void UpdateTightenLabel(LeaderGooseController leader)
         {
             if (tightenLabel == null)
@@ -147,15 +182,15 @@ namespace FallIsLife.UI
             }
             if (leader.IsTightening)
             {
-                tightenLabel.text = $"V TIGHT {leader.TightenTimeRemaining:0.0}s";
+                tightenLabel.text = $"V TIGHT {leader.TightenTimeRemaining:0.0}";
             }
             else if (leader.TightenCooldownRemaining > 0f)
             {
-                tightenLabel.text = $"V COOLDOWN {leader.TightenCooldownRemaining:0.0}s";
+                tightenLabel.text = $"V {leader.TightenCooldownRemaining:0.0}s";
             }
             else
             {
-                tightenLabel.text = "V READY";
+                tightenLabel.text = string.Empty;
             }
         }
 
@@ -164,7 +199,7 @@ namespace FallIsLife.UI
             displayedFlockSize = newSize;
             if (geeseLabel != null)
             {
-                geeseLabel.text = $"GEESE x {newSize}";
+                geeseLabel.text = newSize.ToString();
             }
             FlightSceneController flight = FlightSceneController.Current;
             int startSize = flight != null && flight.Flock != null ? flight.Flock.StartingSize : newSize;
@@ -184,6 +219,10 @@ namespace FallIsLife.UI
         private void HandleProgressChanged(float normalizedProgress)
         {
             UIFormat.SetFill(progressFill, normalizedProgress);
+            if (progressDot != null)
+            {
+                progressDot.style.left = Length.Percent(Mathf.Clamp01(normalizedProgress) * UIFormat.PercentScale);
+            }
         }
 
         private void HandleHazardWarning(string label, Vector3 worldPosition)
@@ -197,11 +236,11 @@ namespace FallIsLife.UI
             float offsetX = worldPosition.x - leaderX;
             if (Mathf.Abs(offsetX) <= hazardAheadHalfWidth)
             {
-                trafficWarning.text = $"[!] {label} AHEAD";
+                trafficWarning.text = $"{label.ToUpperInvariant()} AHEAD";
             }
             else
             {
-                trafficWarning.text = offsetX > 0f ? $"[!] {label} ->" : $"<- {label} [!]";
+                trafficWarning.text = offsetX > 0f ? $"{label.ToUpperInvariant()}  »" : $"«  {label.ToUpperInvariant()}";
             }
             trafficWarning.RemoveFromClassList(HiddenClass);
             warningTimeRemaining = warningDisplayDuration;
@@ -249,7 +288,7 @@ namespace FallIsLife.UI
                     Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(Root.panel, worldPosition, worldCamera);
                     marker.style.left = panelPosition.x;
                     marker.style.top = panelPosition.y;
-                    marker.text = $"! {follower.StragglerTimeRemaining:0.0}";
+                    marker.text = $"{follower.StragglerTimeRemaining:0.0}";
                     marker.RemoveFromClassList(HiddenClass);
                 }
             }
