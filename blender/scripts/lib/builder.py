@@ -19,6 +19,7 @@ class MeshBuilder:
         self.vertex_sway = []
         self.vertex_ring = []
         self.vertex_flow = []
+        self.vertex_normals = []  # smooth normal per vertex, or None for flat-shaded geometry
         self.faces = []
 
     def material_index(self, name):
@@ -27,16 +28,18 @@ class MeshBuilder:
             self.material_names.append(name)
         return self.material_names.index(name)
 
-    def add_vertex(self, position, sway=0.0, ring=NOT_GROUND_RING, flow=(0.0, 0.0)):
+    def add_vertex(self, position, sway=0.0, ring=NOT_GROUND_RING, flow=(0.0, 0.0), normal=None):
         """Adds a vertex and returns its index. ring marks hex ground lattice verts for validation.
 
         flow is a Blender-space (x, y) water flow vector (length = relative speed); it is written to the
         FlowUV layer in Unity object space. The FBX export (forward -Z, up Y, baked) maps Blender (x, y, z) to
-        Unity (x, z, y), so the ground-plane vector keeps its components."""
+        Unity (x, z, y), so the ground-plane vector keeps its components.
+        normal makes the vertex smooth-shaded; a face is smooth only when all its vertices have normals."""
         self.vertices.append(Vector(position))
         self.vertex_sway.append(sway)
         self.vertex_ring.append(ring)
         self.vertex_flow.append((float(flow[0]), float(flow[1])))
+        self.vertex_normals.append(None if normal is None else Vector(normal).normalized())
         return len(self.vertices) - 1
 
     def add_face(self, indices, material, uvs):
@@ -50,10 +53,13 @@ class MeshBuilder:
 
         flows optionally gives one Blender-space (x, y) flow vector per part vertex (see add_vertex)."""
         base = len(self.vertices)
+        normals = getattr(part, "normals", None)
+        normal_matrix = matrix.to_3x3().inverted_safe().transposed() if normals is not None else None
         for index, local in enumerate(part.vertices):
             sway = sway_for_vertex(local) if sway_for_vertex else 0.0
             flow = flows[index] if flows is not None else (0.0, 0.0)
-            self.add_vertex(matrix @ local, sway=max(0.0, min(1.0, sway)), flow=flow)
+            normal = normal_matrix @ normals[index] if normals is not None else None
+            self.add_vertex(matrix @ local, sway=max(0.0, min(1.0, sway)), flow=flow, normal=normal)
         for face_index, face in enumerate(part.faces):
             centroid = Vector((0.0, 0.0, 0.0))
             for index in face:
@@ -84,7 +90,8 @@ class MeshBuilder:
             mesh.uv_layers.active = uv_layer
             uv_layer.active_render = True
         mesh.polygons.foreach_set("material_index", [face[1] for face in self.faces])
-        mesh.polygons.foreach_set("use_smooth", [False] * len(self.faces))
+        smooth = [all(self.vertex_normals[i] is not None for i in face[0]) for face in self.faces]
+        mesh.polygons.foreach_set("use_smooth", smooth)
 
         sway = mesh.color_attributes.new(name=SWAY_ATTRIBUTE, type="BYTE_COLOR", domain="POINT")
         colors = []
@@ -98,7 +105,17 @@ class MeshBuilder:
         for material_name in self.material_names:
             mesh.materials.append(materials.get_material(material_name))
         mesh.update()
+        if any(smooth):
+            self._apply_custom_normals(mesh, smooth)
 
         obj = bpy.data.objects.new(name, mesh)
         collection.objects.link(obj)
         return obj
+
+    def _apply_custom_normals(self, mesh, smooth):
+        """Smooth faces take their vertices' normals; flat faces keep their face normal (per-corner custom normals)."""
+        loop_normals = []
+        for polygon, is_smooth in zip(mesh.polygons, smooth):
+            for vertex_index in polygon.vertices:
+                loop_normals.append(tuple(self.vertex_normals[vertex_index]) if is_smooth else tuple(polygon.normal))
+        mesh.normals_split_custom_set(loop_normals)

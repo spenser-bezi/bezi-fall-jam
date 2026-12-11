@@ -630,5 +630,124 @@
       ],
       "bands": 10
     }
+  },
+  "ao": {
+    "Pumpkin": {
+      "column": 10,
+      "row": 8,
+      "rows": 4,
+      "top": [
+        "Pumpkin",
+        0
+      ],
+      "bottom": [
+        "Pumpkin",
+        3
+      ]
+    },
+    "MapleRed": {
+      "column": 10,
+      "row": 12,
+      "rows": 4,
+      "top": [
+        "MapleRed",
+        0
+      ],
+      "bottom": [
+        "MapleRed",
+        3
+      ]
+    },
+    "Mustard": {
+      "column": 11,
+      "row": 8,
+      "rows": 4,
+      "top": [
+        "Mustard",
+        0
+      ],
+      "bottom": [
+        "Mustard",
+        3
+      ]
+    },
+    "HarvestGold": {
+      "column": 11,
+      "row": 12,
+      "rows": 4,
+      "top": [
+        "HarvestGold",
+        0
+      ],
+      "bottom": [
+        "HarvestGold",
+        3
+      ]
+    },
+    "Brick": {
+      "column": 12,
+      "row": 8,
+      "rows": 4,
+      "top": [
+        "Brick",
+        0
+      ],
+      "bottom": [
+        "Brick",
+        3
+      ]
+    },
+    "Moss": {
+      "column": 12,
+      "row": 12,
+      "rows": 4,
+      "top": [
+        "Moss",
+        0
+      ],
+      "bottom": [
+        "Moss",
+        3
+      ]
+    },
+    "LightMoss": {
+      "column": 13,
+      "row": 8,
+      "rows": 4,
+      "top": [
+        "LightMoss",
+        0
+      ],
+      "bottom": [
+        "LightMoss",
+        3
+      ]
+    },
+    "Pine": {
+      "column": 13,
+      "row": 12,
+      "rows": 4,
+      "top": [
+        "Pine",
+        0
+      ],
+      "bottom": [
+        "Pine",
+        3
+      ]
+    },
+    "Wood": {
+      "column": 14,
+      "row": 8,
+      "rows": 4,
+      "top": [
+        "Wood",
+        0
+      ],
+      "bottom": [
+        "Wood",
+        3
+      ]
+    }
   }
 }

@@ -12,10 +12,10 @@ from dataclasses import dataclass
 
 from lib import paths
 
-TILE_TRIANGLE_BUDGET = 1500
+TILE_TRIANGLE_BUDGET = 8000  # tree-heavy tiles: ~18 clustered-canopy trees at up to ~400 tris each
 PROP_TRIANGLE_BUDGET = 600
-OBSTACLE_TRIANGLE_BUDGET = 2000
-LANDMARK_TRIANGLE_BUDGET = 4500  # multi-hex mountains and skyscraper blocks
+OBSTACLE_TRIANGLE_BUDGET = 5000  # tree clusters carry ~11 trees
+LANDMARK_TRIANGLE_BUDGET = 8000  # multi-hex mountains (with foothill trees) and skyscraper blocks
 CHARACTER_TRIANGLE_BUDGET = 1500
 CATALOG_PACKAGE = "catalog"
 

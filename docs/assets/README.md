@@ -29,6 +29,7 @@ These apply to every asset in the Blender pipeline (`blender/scripts/`).
 - **Hex grid:** flat-top, radius 10 m (center to corner). Columns are 15 m apart and rows 17.32 m apart. Unity uses odd-q offset coordinates (`Scripts/World/HexGrid.cs`).
 - **Flight envelope:** minimum altitude 4 m. The low band runs up to 12 m, the mid band up to 26 m, and the ceiling is 40 m. Goose wingspan is 2.5 m. The lateral bound is ±70 m.
 - **Materials:** only `M_Palette_Fall` (the 256×256 palette atlas, one flat swatch per face), `M_Water` and `M_Glow`. Unity remaps them by name (`Art/Editor/ArtImportPostprocessor.cs`).
+- **Trees (`props/trees.py`):** one flat albedo per tree. Canopy lumps and trunks are smooth-shaded (custom normals, imported by Unity). Ambient occlusion is baked per vertex as the UV position along that color's AO ramp in the atlas (`palette.ao_uv`, columns 10–14 of the strip rows), so it renders through stock URP Lit. After changing `AO_COLORS`, regenerate the atlas (`run.py -- palette`) and copy `blender/textures/T_Palette_Fall.png` into `Art/Materials/Palette/`.
 - **Pivots:** `base` means the base center sits on z = 0 and the asset goes on top of a tile. `tile` means the asset replaces one or more hex tiles; see the large-obstacle guide.
 - **Sockets:** empties named `SOCKET_*`, parented to the mesh, export with the FBX.
 - **Colliders:** none. The Unity importer sets `addCollider = false`, so gameplay prefabs add their own.

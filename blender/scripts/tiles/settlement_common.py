@@ -94,10 +94,10 @@ class Settlement:
         self.footprints = []  # (x, y, radius)
         self.paths = []
 
-    def add_house(self, builder, rng, position, rotation, roof, style):
+    def add_house(self, builder, rng, position, rotation, roof, style, wall_color="WallCream"):
         """Adds a house and records its footprint."""
         radius = buildings.add_house(builder, rng, position[0], position[1], self.height(*position), rotation, roof,
-                                     style)
+                                     style, wall_color)
         self.footprints.append((position[0], position[1], radius))
 
     def add_footprint(self, position, radius):
@@ -179,6 +179,15 @@ def ring_positions(center, radius, count, start_angle, rng, angle_jitter=0.25, r
         distance = radius + rng.uniform(-radius_jitter, radius_jitter)
         positions.append((center[0] + distance * math.cos(angle), center[1] + distance * math.sin(angle)))
     return positions
+
+
+def pull_onto_tile(center, angle, distance, radius, min_distance, step=0.2):
+    """Point at angle/distance from center, pulled inward until a radius disc clears the rim (or min_distance)."""
+    while True:
+        position = (center[0] + distance * math.cos(angle), center[1] + distance * math.sin(angle))
+        if fits_on_tile(position, radius) or distance <= min_distance:
+            return position
+        distance -= step
 
 
 def fits_on_tile(position, radius):

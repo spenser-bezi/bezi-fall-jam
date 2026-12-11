@@ -172,7 +172,7 @@ def add_trees(builder, rng, count, field, height_at, obstacles, budget):
         field_distance = math.hypot(x - field.center.x, y - field.center.y)
         if field_distance < field.boundary(math.atan2(y - field.center.y, x - field.center.x)) + footprint * 0.6:
             continue
-        if not woodland.fits_budget(builder, 40, budget):
+        if not woodland.fits_budget(builder, tree_kit.DECIDUOUS_TRIANGLES, budget):
             break
         tree_kit.add_deciduous(builder, rng, x, y, height_at(x, y), radius, rng.choice(TREE_COLORS))
         obstacles.add(x, y, footprint)
