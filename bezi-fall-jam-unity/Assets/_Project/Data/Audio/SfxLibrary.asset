@@ -28,6 +28,25 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 97bbf52943f840cea0927c9709ac78ff, type: 3}
   - {fileID: 8300000, guid: 1a5eacae35d34ed89ceb31fa3b358bfc, type: 3}
   - {fileID: 8300000, guid: 99452d8ae4cd43d48921dcbf4f5317c5, type: 3}
+  swoosh:
+  - {fileID: 8300000, guid: 1c38833a67824cd6962c6c396af1a104, type: 3}
+  - {fileID: 8300000, guid: c5c46fc1bf4e45789dfb606877314f9b, type: 3}
+  - {fileID: 8300000, guid: a6d3a2970c3f4308bdf6259bd82a3fd7, type: 3}
+  - {fileID: 8300000, guid: 2794f48c267841a8b501a2900b3e16eb, type: 3}
+  gunshot:
+  - {fileID: 8300000, guid: 304763cc9c6a48369e1411f06184335a, type: 3}
+  - {fileID: 8300000, guid: 86c3fe6b2a1e4fda92f5b9711ef73388, type: 3}
+  - {fileID: 8300000, guid: 79c6178b509e4fb78bc0bb2e91cfea1e, type: 3}
+  - {fileID: 8300000, guid: 85507880c9f741158a2833359edcb3fd, type: 3}
+  - {fileID: 8300000, guid: 31ec4b94d78849abb9b4d347a9a273f1, type: 3}
+  - {fileID: 8300000, guid: 017aca6b9b0f45109afc28d6780dfaff, type: 3}
+  hunterVoice:
+  - {fileID: 8300000, guid: 62767030b92e4fff95021ce1e77baafa, type: 3}
+  - {fileID: 8300000, guid: 806f2e592463475095238b3836738c0e, type: 3}
+  - {fileID: 8300000, guid: 1ff57a84e09b49278b4c30a484b949e0, type: 3}
+  - {fileID: 8300000, guid: 1420d51169f742b59a244474e48ad00b, type: 3}
+  - {fileID: 8300000, guid: 48efda9c2d9746e58d797d5e779e97e8, type: 3}
+  - {fileID: 8300000, guid: 49f464117c794433a9a77d439df25f0b, type: 3}
   gooseLost: {fileID: 0}
   gooseRecruited: {fileID: 0}
   pickup: {fileID: 0}

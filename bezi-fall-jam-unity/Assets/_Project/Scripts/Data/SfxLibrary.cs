@@ -9,6 +9,11 @@ namespace FallIsLife.Data
         public AudioClip[] honk = new AudioClip[0];
         public AudioClip[] wingFlap = new AudioClip[0];
         public AudioClip[] quack = new AudioClip[0];
+        [Tooltip("Played when the player starts holding honk to tighten the flock.")]
+        public AudioClip[] swoosh = new AudioClip[0];
+        public AudioClip[] gunshot = new AudioClip[0];
+        [Tooltip("Played when geese first fly into a hunter's range.")]
+        public AudioClip[] hunterVoice = new AudioClip[0];
         public AudioClip gooseLost;
         public AudioClip gooseRecruited;
         public AudioClip pickup;
