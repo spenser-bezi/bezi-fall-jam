@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Windmill Reservoir
   subtitle: Mind the blades
   row: 2
-  postcard: {fileID: 0}
+  postcard: {fileID: 21300000, guid: 0e3b13e9545e54a29baa7acbc837c63e, type: 3}
   foodCapacity: 9
   recruitsOnArrival: 0
   nextStops:
