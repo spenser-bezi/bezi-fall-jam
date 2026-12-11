@@ -10,6 +10,7 @@ namespace FallIsLife.EditorTools
         public const string RootName = "LevelPreview (temporary)";
         private const int ExtraRowsBefore = 2;
         private const int ExtraRowsAfter = 3;
+        private static readonly int FlowSignId = Shader.PropertyToID("_FlowSign");
 
         /// <summary>Builds the layout at the world origin (leg start = Z 0). The caller owns and destroys the root.</summary>
         public static GameObject Build(LegLayout layout, HideFlags hideFlags)
@@ -26,19 +27,39 @@ namespace FallIsLife.EditorTools
             {
                 for (int column = ground.MinColumn; column <= ground.MaxColumn; column++)
                 {
-                    GameObject prefab = ground.GetTilePrefab(column, row);
-                    if (prefab == null)
+                    GroundCell cell = ground.GetCell(column, row);
+                    if (cell.Prefab == null)
                     {
                         continue;
                     }
-                    GameObject tile = Object.Instantiate(prefab, ground.Grid.OffsetToWorld(column, row), Quaternion.identity, tiles.transform);
+                    GameObject tile = Object.Instantiate(cell.Prefab, ground.Grid.OffsetToWorld(column, row), cell.Rotation, tiles.transform);
+                    if (cell.Kind == GroundCellKind.River)
+                    {
+                        var block = new MaterialPropertyBlock();
+                        block.SetFloat(FlowSignId, cell.FlowSign < 0 ? -1f : 1f);
+                        foreach (Renderer tileRenderer in tile.GetComponentsInChildren<Renderer>())
+                        {
+                            tileRenderer.SetPropertyBlock(block);
+                        }
+                    }
                     SetHideFlags(tile, hideFlags);
                 }
             }
 
+            foreach (TerrainFeature feature in ground.Features)
+            {
+                if (feature.Definition == null || feature.Definition.prefab == null || feature.LastRow < -ExtraRowsBefore || feature.FirstRow > lastRow)
+                {
+                    continue;
+                }
+                GameObject instance = Object.Instantiate(feature.Definition.prefab, feature.Position, feature.Rotation, tiles.transform);
+                instance.name = $"{feature.Definition.name} ({feature.Role})";
+                SetHideFlags(instance, hideFlags);
+            }
+
             foreach (Placement placement in layout.Placements)
             {
-                if (placement.Definition == null || placement.Definition.prefab == null)
+                if (placement.Definition == null || placement.Definition.prefab == null || placement.Source == PlacementSource.Terrain)
                 {
                     continue;
                 }

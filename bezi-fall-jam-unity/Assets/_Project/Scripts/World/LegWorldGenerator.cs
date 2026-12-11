@@ -11,6 +11,8 @@ namespace FallIsLife.World
     /// </summary>
     public class LegWorldGenerator : MonoBehaviour
     {
+        private static readonly int FlowSignId = Shader.PropertyToID("_FlowSign");
+
         [SerializeField] private WorldGenSettings settings;
         [SerializeField] private LevelCatalog catalog;
         [SerializeField] private FlightBalance flightBalance;
@@ -21,6 +23,9 @@ namespace FallIsLife.World
         private readonly List<int> rowsToRecycle = new List<int>();
         private readonly List<Placement> orderedPlacements = new List<Placement>();
         private readonly List<GameObject> spawned = new List<GameObject>();
+        private readonly Dictionary<TerrainFeature, GameObject> activeFeatures = new Dictionary<TerrainFeature, GameObject>();
+        private readonly List<TerrainFeature> featuresToRemove = new List<TerrainFeature>();
+        private MaterialPropertyBlock flowBlock;
         private Transform target;
         private Vector3 origin;
         private int nextPlacement;
@@ -48,6 +53,7 @@ namespace FallIsLife.World
             target = followTarget;
             origin = new Vector3(0f, 0f, followTarget.position.z);
             ClearSpawned();
+            ClearFeatures();
             RecycleAllRows();
 
             orderedPlacements.Clear();
@@ -77,6 +83,7 @@ namespace FallIsLife.World
         private void OnDestroy()
         {
             ClearSpawned();
+            ClearFeatures();
         }
 
         private void LogLayout(RestStopData destination)
@@ -133,6 +140,54 @@ namespace FallIsLife.World
                     BuildRow(row);
                 }
             }
+            UpdateFeatures(firstRow, lastRow);
+        }
+
+        /// <summary>Terrain features live while any row of their footprint is streamed.</summary>
+        private void UpdateFeatures(int firstRow, int lastRow)
+        {
+            featuresToRemove.Clear();
+            foreach (KeyValuePair<TerrainFeature, GameObject> active in activeFeatures)
+            {
+                if (active.Key.LastRow < firstRow || active.Key.FirstRow > lastRow)
+                {
+                    featuresToRemove.Add(active.Key);
+                }
+            }
+            foreach (TerrainFeature feature in featuresToRemove)
+            {
+                if (activeFeatures[feature] != null)
+                {
+                    Destroy(activeFeatures[feature]);
+                }
+                activeFeatures.Remove(feature);
+            }
+            foreach (TerrainFeature feature in Layout.Ground.Features)
+            {
+                if (feature.LastRow < firstRow || feature.FirstRow > lastRow || activeFeatures.ContainsKey(feature) ||
+                    feature.Definition == null || feature.Definition.prefab == null)
+                {
+                    continue;
+                }
+                GameObject instance = Instantiate(feature.Definition.prefab, origin + feature.Position, feature.Rotation, transform);
+                if (instance.TryGetComponent(out Obstacle obstacle))
+                {
+                    obstacle.Initialize(feature.Definition, target);
+                }
+                activeFeatures[feature] = instance;
+            }
+        }
+
+        private void ClearFeatures()
+        {
+            foreach (GameObject instance in activeFeatures.Values)
+            {
+                if (instance != null)
+                {
+                    Destroy(instance);
+                }
+            }
+            activeFeatures.Clear();
         }
 
         private void BuildRow(int row)
@@ -141,16 +196,31 @@ namespace FallIsLife.World
             var tiles = new List<PooledTile>(settings.columns);
             for (int column = ground.MinColumn; column <= ground.MaxColumn; column++)
             {
-                GameObject prefab = ground.GetTilePrefab(column, row);
-                if (prefab == null)
+                GroundCell cell = ground.GetCell(column, row);
+                if (cell.Prefab == null)
                 {
                     continue;
                 }
-                GameObject instance = GetFromPool(prefab);
-                instance.transform.SetPositionAndRotation(origin + ground.Grid.OffsetToWorld(column, row), Quaternion.identity);
-                tiles.Add(new PooledTile { prefab = prefab, instance = instance });
+                GameObject instance = GetFromPool(cell.Prefab);
+                instance.transform.SetPositionAndRotation(origin + ground.Grid.OffsetToWorld(column, row), cell.Rotation);
+                if (cell.Kind == GroundCellKind.River)
+                {
+                    ApplyFlow(instance, cell.FlowSign);
+                }
+                tiles.Add(new PooledTile { prefab = cell.Prefab, instance = instance });
             }
             activeRows[row] = tiles;
+        }
+
+        /// <summary>Points a river tile's current downstream (pooled tiles are reused, so it is set every time).</summary>
+        private void ApplyFlow(GameObject instance, int flowSign)
+        {
+            flowBlock ??= new MaterialPropertyBlock();
+            flowBlock.SetFloat(FlowSignId, flowSign < 0 ? -1f : 1f);
+            foreach (Renderer tileRenderer in instance.GetComponentsInChildren<Renderer>())
+            {
+                tileRenderer.SetPropertyBlock(flowBlock);
+            }
         }
 
         private GameObject GetFromPool(GameObject prefab)
@@ -204,7 +274,11 @@ namespace FallIsLife.World
             float spawnLimit = target.position.z - origin.z + settings.spawnAheadDistance;
             while (nextPlacement < orderedPlacements.Count && orderedPlacements[nextPlacement].Position.z <= spawnLimit)
             {
-                Spawn(orderedPlacements[nextPlacement++]);
+                Placement placement = orderedPlacements[nextPlacement++];
+                if (placement.Source != PlacementSource.Terrain)
+                {
+                    Spawn(placement);
+                }
             }
 
             float despawnZ = target.position.z - settings.despawnBehindDistance;

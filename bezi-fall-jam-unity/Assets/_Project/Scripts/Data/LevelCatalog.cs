@@ -10,6 +10,8 @@ namespace FallIsLife.Data
         public List<HazardDefinition> hazards = new List<HazardDefinition>();
         public List<CollectableDefinition> collectables = new List<CollectableDefinition>();
         public List<EncounterPattern> patterns = new List<EncounterPattern>();
+        [Tooltip("Lake kit, rivers, mountains and towns the terrain planner builds the ground from. Empty = plain land patches.")]
+        public TerrainKit terrain;
 
         [Tooltip("Placed once per LegSettings.hunterLevel pip, outside patterns and filler. Flying above the Low band is the dodge.")]
         public HazardDefinition hunter;

@@ -113,6 +113,7 @@ namespace FallIsLife.World
 
             public LegLayout Build()
             {
+                PlaceTerrainFeatures();
                 PlaceFixedContent();
                 PlacePatternChain();
 
@@ -125,6 +126,40 @@ namespace FallIsLife.World
                 ScatterFood();
                 Evaluate();
                 return layout;
+            }
+
+            // ------------------------------------------------------------ terrain
+
+            /// <summary>
+            /// Corridor mountains planned with the ground become hazards the validator routes around. Their stretch
+            /// of the leg is reserved so patterns don't pile up against them. Backdrop features sit outside the
+            /// flight bounds and stay ground-only.
+            /// </summary>
+            private void PlaceTerrainFeatures()
+            {
+                foreach (string warning in layout.Ground.Warnings)
+                {
+                    layout.AddIssue(IssueSeverity.Info, warning);
+                }
+                foreach (TerrainFeature feature in layout.Ground.Features)
+                {
+                    if (!feature.InCorridor || feature.Role == TerrainFeatureRole.Backdrop)
+                    {
+                        continue;
+                    }
+                    AddPlacement(feature.Definition, feature.Position, PlacementSource.Terrain, -1);
+                    float minZ = float.MaxValue;
+                    float maxZ = float.MinValue;
+                    foreach (Bounds volume in feature.Definition.volumes)
+                    {
+                        minZ = Mathf.Min(minZ, feature.Position.z + volume.min.z);
+                        maxZ = Mathf.Max(maxZ, feature.Position.z + volume.max.z);
+                    }
+                    if (minZ <= maxZ)
+                    {
+                        reserved.Add(new Vector2(minZ - context.Settings.minPatternGap, maxZ + context.Settings.minPatternGap));
+                    }
+                }
             }
 
             // ------------------------------------------------------------ fixed content
@@ -574,10 +609,18 @@ namespace FallIsLife.World
                 {
                     Vector3 best = Vector3.zero;
                     float bestClearance = -1f;
+                    // Duck blinds belong by the water: try lake shores in this hunter's stretch first.
+                    List<Vector3> shores = FindShores(start + segment * i, start + segment * (i + 1), halfWidth);
                     for (int attempt = 0; attempt < HunterPlacementAttempts; attempt++)
                     {
                         float z = start + segment * (i + RandomRange(HunterSegmentMin, HunterSegmentMax));
-                        Vector3 candidate = new Vector3(RandomRange(-halfWidth, halfWidth), 0f, z);
+                        Vector3 candidate = shores.Count > 0
+                            ? shores[random.Next(shores.Count)]
+                            : new Vector3(RandomRange(-halfWidth, halfWidth), 0f, z);
+                        if (layout.Ground.GetCellAt(candidate.x, candidate.z).Kind != GroundCellKind.Land)
+                        {
+                            continue;
+                        }
                         float clearance = GroundClearance(candidate);
                         if (clearance > bestClearance)
                         {
@@ -591,6 +634,24 @@ namespace FallIsLife.World
                     }
                     AddPlacement(hunter, best, PlacementSource.Fixed, -1);
                 }
+            }
+
+            private List<Vector3> FindShores(float minZ, float maxZ, float halfWidth)
+            {
+                var shores = new List<Vector3>();
+                LegGroundMap ground = layout.Ground;
+                for (int column = ground.MinColumn; column <= ground.MaxColumn; column++)
+                {
+                    for (int row = ground.Grid.WorldZToRow(minZ) - 1; row <= ground.Grid.WorldZToRow(maxZ) + 1; row++)
+                    {
+                        Vector3 center = ground.Grid.OffsetToWorld(column, row);
+                        if (ground.GetCell(column, row).Shore && Mathf.Abs(center.x) <= halfWidth && center.z >= minZ && center.z <= maxZ)
+                        {
+                            shores.Add(center);
+                        }
+                    }
+                }
+                return shores;
             }
 
             private float GroundClearance(Vector3 position)

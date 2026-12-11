@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WorldGenSettings
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.WorldGenSettings
   hexRadius: 10
-  columns: 11
+  columns: 17
   rowsAhead: 30
   rowsBehind: 4
   biomeNoiseScale: 0.12

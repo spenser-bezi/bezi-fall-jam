@@ -13,7 +13,9 @@ namespace FallIsLife.World
         Fixed,
         Scatter,
         /// <summary>Added by the generator to break a straight lane or fill a gap between hazards.</summary>
-        Filler
+        Filler,
+        /// <summary>A terrain feature in the corridor (mountain). Spawned with the ground, not by the placement streamer.</summary>
+        Terrain
     }
 
     /// <summary>One hazard or collectable in a leg. Position is leg-local: X lateral, Y altitude, Z meters from the start.</summary>
@@ -107,7 +109,7 @@ namespace FallIsLife.World
         {
             Context = context;
             Seed = seed;
-            Ground = new LegGroundMap(context.Leg, context.Settings, seed);
+            Ground = new LegGroundMap(context, seed);
         }
 
         /// <summary>True when no validation error was found.</summary>

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad568da546aa48d4859d2f07e8c9a66, type: 3}
+  m_Name: Feature_Mountain_Spires
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.TerrainFeatureDefinition
+  displayName: Mountain Spires
+  prefab: {fileID: 3613857327415316743, guid: 694cdcd9a1e9140ada558aa7ed47859c, type: 3}
+  tags: []
+  band: 2
+  groundAnchored: 1
+  weight: 0.8
+  minDifficulty: 0
+  maxPerLeg: 0
+  requiredGroundTags: []
+  forbiddenGroundTags: []
+  volumes:
+  - m_Center: {x: -0.760829, y: 5.25, z: -0.39835644}
+    m_Extent: {x: 8.347257, y: 4.75, z: 8.133926}
+  - m_Center: {x: 0.05753994, y: 14, z: 1.1895785}
+    m_Extent: {x: 7.3771024, y: 4, z: 6.040574}
+  - m_Center: {x: 0.07559109, y: 22, z: 1.0362668}
+    m_Extent: {x: 7.643729, y: 4, z: 5.6524534}
+  - m_Center: {x: 0.13880062, y: 30, z: 1.1187644}
+    m_Extent: {x: 7.7073817, y: 4, z: 5.3730373}
+  - m_Center: {x: 0.3105402, y: 38, z: 1.3842955}
+    m_Extent: {x: 7.5342045, y: 4, z: 4.638858}
+  - m_Center: {x: 3.3366182, y: 46, z: 1.6071883}
+    m_Extent: {x: 3.8769875, y: 4, z: 3.5683918}
+  driftExtents: {x: 0, y: 0}
+  warnsOnHud: 0
+  crossesCorridor: 0
+  roles: 1
+  footprint:
+  - {x: 0, y: 0}
+  footprintTile: {fileID: 0}
+  clearance: 1
