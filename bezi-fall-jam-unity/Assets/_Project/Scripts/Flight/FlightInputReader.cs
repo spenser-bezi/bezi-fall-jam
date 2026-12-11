@@ -1,5 +1,7 @@
+using FallIsLife.Core;
 using FallIsLife.Input;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace FallIsLife.Flight
 {
@@ -37,8 +39,14 @@ namespace FallIsLife.Flight
         /// <summary>Camera zoom input this frame (mouse scroll; positive = zoom in). About ±1 per wheel notch.</summary>
         public float Zoom => inputEnabled && controls != null ? controls.Flight.Zoom.ReadValue<float>() : 0f;
 
-        /// <summary>True on the frame the quack button was pressed. Cosmetic only.</summary>
+        /// <summary>True on the frame the quack button was pressed. Always quacks; also fires a Boost charge when owned.</summary>
         public bool QuackPressed => inputEnabled && controls != null && controls.Flight.Quack.WasPressedThisFrame();
+
+        /// <summary>True on the frame the gather button was pressed (Gather powerup).</summary>
+        public bool GatherPressed => inputEnabled && controls != null && controls.Flight.Gather.WasPressedThisFrame();
+
+        /// <summary>True when the last flight input came from a gamepad (key labels then show gamepad buttons).</summary>
+        public bool UsingGamepad { get; private set; }
 
         /// <summary>True on the frame pause was pressed (works while gameplay input is disabled).</summary>
         public bool PausePressed => controls != null && controls.Flight.Pause.WasPressedThisFrame();
@@ -51,11 +59,40 @@ namespace FallIsLife.Flight
         private void OnEnable()
         {
             controls.Flight.Enable();
+            controls.Flight.Get().actionTriggered += HandleActionTriggered;
         }
 
         private void OnDisable()
         {
+            controls.Flight.Get().actionTriggered -= HandleActionTriggered;
             controls.Flight.Disable();
+        }
+
+        /// <summary>Button label for the key that fires a powerup, e.g. "Q" or "E" (gamepad name when using a gamepad).</summary>
+        public string GetPowerupKeyLabel(PowerupType type)
+        {
+            if (controls == null)
+            {
+                return string.Empty;
+            }
+            InputAction action = type == PowerupType.Boost ? controls.Flight.Quack : controls.Flight.Gather;
+            string devicePrefix = UsingGamepad ? "<Gamepad>" : "<Keyboard>";
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                if (action.bindings[i].effectivePath.StartsWith(devicePrefix))
+                {
+                    return action.GetBindingDisplayString(i).ToUpperInvariant();
+                }
+            }
+            return action.GetBindingDisplayString().ToUpperInvariant();
+        }
+
+        private void HandleActionTriggered(InputAction.CallbackContext context)
+        {
+            if (context.control != null)
+            {
+                UsingGamepad = context.control.device is Gamepad;
+            }
         }
 
         private void OnDestroy()

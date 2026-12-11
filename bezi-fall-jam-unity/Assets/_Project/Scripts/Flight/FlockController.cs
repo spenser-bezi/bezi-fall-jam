@@ -31,6 +31,9 @@ namespace FallIsLife.Flight
 
         public LeaderGooseController Leader => leader;
         public FlockResources Resources { get; private set; }
+
+        /// <summary>Powerups owned this leg (never null; empty when none are owned).</summary>
+        public FlightAbilities Abilities { get; private set; } = new FlightAbilities();
         public IReadOnlyList<FollowerGoose> Followers => followers;
         public Vector3 LeaderPosition => leader != null ? leader.transform.position : transform.position;
 
@@ -42,8 +45,9 @@ namespace FallIsLife.Flight
 
         /// <summary>Spawns the flock at a start position and wires the leader. Called by FlightSceneController.</summary>
         public void Initialize(FlockBalance flock, FlightBalance flight, FlightInputReader inputReader, FlockResources resources,
-            int flockSize, Vector3 startPosition, float windSpeed, float jetStreamBonus)
+            int flockSize, Vector3 startPosition, float windSpeed, float jetStreamBonus, FlightAbilities abilities)
         {
+            Abilities = abilities ?? new FlightAbilities();
             flockBalance = flock;
             flightBalance = flight;
             input = inputReader;
@@ -56,6 +60,7 @@ namespace FallIsLife.Flight
             leader = leaderAgent.GetComponent<LeaderGooseController>();
             leader.Initialize(flightBalance, input, windSpeed, jetStreamBonus);
             leader.ConfigureTighten(flockBalance.maxTightenDuration, flockBalance.tightenCooldown);
+            leader.SetBoost(Abilities.Boost);
 
             int followerCount = Mathf.Clamp(flockSize - 1, 0, flockBalance.maxFlockSize - 1);
             for (int i = 0; i < followerCount; i++)
@@ -151,7 +156,15 @@ namespace FallIsLife.Flight
                 return;
             }
 
+            Abilities.Tick(Time.deltaTime);
+            GatherAbility gather = Abilities.Gather;
+            bool isGathered = gather != null && gather.IsActive;
+
             float targetSpacing = leader.IsTightening ? flockBalance.tightenSpacingMultiplier : 1f;
+            if (isGathered)
+            {
+                targetSpacing = Mathf.Min(targetSpacing, gather.SpacingMultiplier);
+            }
             spacingMultiplier = Mathf.SmoothDamp(spacingMultiplier, targetSpacing, ref spacingVelocity, flockBalance.spacingSmoothTime);
             RefreshSlots();
 
@@ -170,8 +183,24 @@ namespace FallIsLife.Flight
             {
                 GameEvents.RaiseQuackPerformed();
                 leader.Agent.AnimationDriver?.TriggerHonk();
+                TryActivatePowerup(Abilities.Boost);
             }
-            RecallStragglers(flockBalance.proximityRecallRadius);
+            if (input.GatherPressed && TryActivatePowerup(gather))
+            {
+                leader.Agent.AnimationDriver?.TriggerHonk();
+                isGathered = true;
+            }
+            RecallStragglers(isGathered ? Mathf.Max(gather.RecallRadius, flockBalance.proximityRecallRadius) : flockBalance.proximityRecallRadius);
+        }
+
+        private bool TryActivatePowerup(FlightAbility ability)
+        {
+            if (ability == null || !leader.CanUsePowerups || !ability.TryActivate())
+            {
+                return false;
+            }
+            GameEvents.RaisePowerupActivated(ability.Type);
+            return true;
         }
 
         private void RecallStragglers(float radius)

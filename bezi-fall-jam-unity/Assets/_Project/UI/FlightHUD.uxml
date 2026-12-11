@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Theme.uss" />
+    <Style src="Powerups.uss" />
     <ui:VisualElement name="flight-hud" class="hud" picking-mode="Ignore">
         <ui:VisualElement name="marker-layer" class="marker-layer" picking-mode="Ignore" />
         <ui:VisualElement picking-mode="Ignore">
@@ -19,6 +20,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="ability-bar" class="ability-bar" picking-mode="Ignore" />
         <ui:Label name="traffic-warning" text="[!] TRAFFIC -&gt;" class="hud__warning hidden" />
         <ui:VisualElement class="hud__bar" picking-mode="Ignore">
             <ui:VisualElement class="hud__row" picking-mode="Ignore">

@@ -49,7 +49,9 @@ MonoBehaviour:
   routeMap: {fileID: 11400000, guid: b376215e0d5254b5cbc4d1fb662d013d, type: 2}
   flockBalance: {fileID: 11400000, guid: f9168c0c495ac4130990d5c61cf67df9, type: 2}
   resourceBalance: {fileID: 11400000, guid: 51ca9f45792fd4973946ad8ece62447c, type: 2}
+  powerupCatalog: {fileID: 11400000, guid: ef51219251894a26b2394f2f0bac2b33, type: 2}
   debugNextStop: {fileID: 11400000, guid: fd3a873cc0f7e4ce191b39d43ff9859c, type: 2}
+  debugPowerupLevel: 1
 --- !u!114 &3117617627860263379
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,35 @@
+/* Powerups: HUD ability dials (Overwatch style) and shared glyph sizes. Colors from Theme.uss. */
+
+/* HUD ability bar, bottom right above the flock bar */
+.ability-bar { position: absolute; right: 28px; bottom: 96px; flex-direction: row; align-items: flex-end; }
+.ability { align-items: center; margin-left: 14px; transition-property: scale; transition-duration: 0.12s; }
+.ability--active { scale: 1.08 1.08; }
+.ability__dial { width: 84px; height: 84px; align-items: center; justify-content: center; }
+.ability__cooldown {
+    font-size: 30px;
+    color: var(--chinstrap);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
+}
+.ability__charges { flex-direction: row; justify-content: center; height: 12px; margin-top: 4px; }
+.ability__charge { width: 9px; height: 9px; margin: 0 3px; rotate: 45deg; border-width: 2px; border-color: var(--harvest-gold); background-color: rgba(0, 0, 0, 0.4); }
+.ability__charge--filled { background-color: var(--harvest-gold); }
+.ability__key {
+    margin-top: 4px;
+    min-width: 34px;
+    padding: 2px 10px;
+    font-size: 17px;
+    color: var(--charcoal);
+    background-color: var(--chinstrap);
+    border-radius: 5px;
+    border-bottom-width: 3px;
+    border-color: #B9B2A2;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.ability--empty .ability__key { opacity: 0.6; }
+
+/* Glyph sizes */
+.feather-glyph { width: 22px; height: 22px; }
+.feather-glyph--large { width: 34px; height: 34px; }

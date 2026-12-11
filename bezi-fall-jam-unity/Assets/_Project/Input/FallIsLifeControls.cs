@@ -143,6 +143,16 @@ namespace FallIsLife.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Gather"",
+                    ""type"": ""Button"",
+                    ""id"": ""a1f0c3d2-5b4e-4f61-9a87-0c1d2e3f4a56"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -330,6 +340,39 @@ namespace FallIsLife.Input
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Quack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b71"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Quack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b72"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Gather"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e1d4c3-6a5f-4072-8b98-1d2e3f4a5b73"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Gather"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -601,6 +644,7 @@ namespace FallIsLife.Input
             m_Flight_Pause = m_Flight.FindAction("Pause", throwIfNotFound: true);
             m_Flight_Zoom = m_Flight.FindAction("Zoom", throwIfNotFound: true);
             m_Flight_Quack = m_Flight.FindAction("Quack", throwIfNotFound: true);
+            m_Flight_Gather = m_Flight.FindAction("Gather", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -694,6 +738,7 @@ namespace FallIsLife.Input
         private readonly InputAction m_Flight_Pause;
         private readonly InputAction m_Flight_Zoom;
         private readonly InputAction m_Flight_Quack;
+        private readonly InputAction m_Flight_Gather;
         /// <summary>
         /// Provides access to input actions defined in input action map "Flight".
         /// </summary>
@@ -725,6 +770,10 @@ namespace FallIsLife.Input
             /// Provides access to the underlying input action "Flight/Quack".
             /// </summary>
             public InputAction @Quack => m_Wrapper.m_Flight_Quack;
+            /// <summary>
+            /// Provides access to the underlying input action "Flight/Gather".
+            /// </summary>
+            public InputAction @Gather => m_Wrapper.m_Flight_Gather;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -766,6 +815,9 @@ namespace FallIsLife.Input
                 @Quack.started += instance.OnQuack;
                 @Quack.performed += instance.OnQuack;
                 @Quack.canceled += instance.OnQuack;
+                @Gather.started += instance.OnGather;
+                @Gather.performed += instance.OnGather;
+                @Gather.canceled += instance.OnGather;
             }
 
             /// <summary>
@@ -792,6 +844,9 @@ namespace FallIsLife.Input
                 @Quack.started -= instance.OnQuack;
                 @Quack.performed -= instance.OnQuack;
                 @Quack.canceled -= instance.OnQuack;
+                @Gather.started -= instance.OnGather;
+                @Gather.performed -= instance.OnGather;
+                @Gather.canceled -= instance.OnGather;
             }
 
             /// <summary>
@@ -1007,6 +1062,13 @@ namespace FallIsLife.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnQuack(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Gather" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnGather(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

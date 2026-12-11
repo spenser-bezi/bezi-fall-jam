@@ -14,6 +14,8 @@ namespace FallIsLife.Flight
         private const float CruiseFlapSpeed = 1f;
         private const float ClimbFlapBoost = 0.8f;
         private const float GlideFlapReduction = 0.6f;
+        private const float BoostRampSpeed = 30f;
+        private const float BoostFlapBoost = 0.7f;
 
         private FlightBalance balance;
         private FlightInputReader input;
@@ -31,6 +33,8 @@ namespace FallIsLife.Flight
         private float maxTightenDuration = float.PositiveInfinity;
         private float tightenCooldown;
         private float tightenTime;
+        private BoostAbility boost;
+        private float boostSpeed;
 
         /// <summary>Current altitude band (GDD §5.3).</summary>
         public AltitudeBand CurrentBand { get; private set; } = AltitudeBand.Low;
@@ -70,6 +74,12 @@ namespace FallIsLife.Flight
 
         public GooseAgent Agent => agent;
 
+        /// <summary>True while the player can fire powerups (flying, not landing, controls on).</summary>
+        public bool CanUsePowerups => isInitialized && controlsEnabled && !IsLanding;
+
+        /// <summary>Extra forward speed from Boost right now (m/s, ramps in and out).</summary>
+        public float BoostSpeed => boostSpeed;
+
         private void Awake()
         {
             agent = GetComponent<GooseAgent>();
@@ -93,6 +103,12 @@ namespace FallIsLife.Flight
         {
             maxTightenDuration = maxDuration > 0f ? maxDuration : float.PositiveInfinity;
             tightenCooldown = Mathf.Max(0f, cooldown);
+        }
+
+        /// <summary>Links the Boost powerup (null when not owned). Called by FlockController.</summary>
+        public void SetBoost(BoostAbility boostAbility)
+        {
+            boost = boostAbility;
         }
 
         /// <summary>Starts the 1.5 s collision wobble (reduced control + roll shake).</summary>
@@ -145,7 +161,9 @@ namespace FallIsLife.Flight
             Vector3 position = transform.position;
             Vector3 velocity = Vector3.zero;
 
-            velocity.z = CalculateForwardSpeed();
+            float targetBoost = boost != null && !IsLanding ? boost.SpeedBonus : 0f;
+            boostSpeed = Mathf.MoveTowards(boostSpeed, targetBoost, BoostRampSpeed * deltaTime);
+            velocity.z = CalculateForwardSpeed() + boostSpeed;
             velocity.x = steer.x * balance.lateralSteerSpeed + CalculateSoftWallPush(position.x);
             velocity.y = CalculateVerticalSpeed(steer.y, deltaTime);
 
@@ -240,6 +258,10 @@ namespace FallIsLife.Flight
             if (driver != null)
             {
                 float flapSpeed = CruiseFlapSpeed + Mathf.Max(0f, steer.y) * ClimbFlapBoost - Mathf.Max(0f, -steer.y) * GlideFlapReduction;
+                if (boostSpeed > 0f)
+                {
+                    flapSpeed += BoostFlapBoost;
+                }
                 driver.SetFlapSpeed(flapSpeed);
                 driver.SetBank(smoothedBank);
             }

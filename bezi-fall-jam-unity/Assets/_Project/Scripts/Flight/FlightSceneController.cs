@@ -31,6 +31,7 @@ namespace FallIsLife.Flight
 
         public FlightBalance FlightBalance => flightBalance;
         public FlockController Flock => flock;
+        public FlightInputReader Input => input;
         public FlockResources Resources => resources;
         public LegProgressTracker Progress => progress;
         public LeaderGooseController Leader => flock != null ? flock.Leader : null;
@@ -78,7 +79,8 @@ namespace FallIsLife.Flight
             Leg = destination.leg;
 
             Vector3 startPosition = new Vector3(0f, flightBalance.startAltitude, 0f);
-            flock.Initialize(flockBalance, flightBalance, input, resources, RunState.FlockSize, startPosition, Leg.windSpeed, Leg.JetStreamBonus);
+            FlightAbilities abilities = FlightAbilities.Create(flowManager.PowerupCatalog, RunState.Powerups);
+            flock.Initialize(flockBalance, flightBalance, input, resources, RunState.FlockSize, startPosition, Leg.windSpeed, Leg.JetStreamBonus, abilities);
             resources.Initialize(resourceBalance, flock, RunState.Food, Leg.windSpeed);
             progress.Initialize(flightBalance, flock, resources, Leg.distanceMeters, destination.displayName);
 

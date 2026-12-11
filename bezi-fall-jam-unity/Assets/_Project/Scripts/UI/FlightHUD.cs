@@ -26,6 +26,7 @@ namespace FallIsLife.UI
         private const string WindLabelName = "wind-label";
         private const string MarkerLayerName = "marker-layer";
         private const string TightenLabelName = "tighten-label";
+        private const string AbilityBarName = "ability-bar";
         private const string HiddenClass = "hidden";
         private const string LowMeterClass = "bar__fill--low";
         private const string MarkerClass = "straggler-marker";
@@ -53,6 +54,7 @@ namespace FallIsLife.UI
         private Label windLabel;
         private VisualElement markerLayer;
         private Label tightenLabel;
+        private AbilityBar abilityBar;
         private float warningTimeRemaining;
         private int displayedFlockSize = -1;
         private Camera worldCamera;
@@ -74,6 +76,7 @@ namespace FallIsLife.UI
             windLabel = root.Q<Label>(WindLabelName);
             markerLayer = root.Q<VisualElement>(MarkerLayerName);
             tightenLabel = root.Q<Label>(TightenLabelName);
+            abilityBar = new AbilityBar(root.Q<VisualElement>(AbilityBarName));
             trafficWarning?.AddToClassList(HiddenClass);
 
             GameEvents.FlockSizeChanged += HandleFlockSizeChanged;
@@ -125,6 +128,7 @@ namespace FallIsLife.UI
             }
             windLabel.text = wind;
             UpdateTightenLabel(leader);
+            abilityBar.Refresh(flight.Flock.Abilities, flight.Input);
 
             if (displayedFlockSize != flight.Flock.FlockSize)
             {

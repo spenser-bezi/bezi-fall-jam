@@ -1,0 +1,72 @@
+/* Night: overview banner on top, open middle for the lake diorama, store along the bottom. */
+.night { flex-grow: 1; padding: 28px 36px; }
+.night__spacer { flex-grow: 1; }
+
+/* Overview */
+.night__overview {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-self: center;
+    width: 1100px;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+    padding: 16px 28px;
+}
+.night__overview-main { flex-shrink: 1; }
+.night__title { font-size: 40px; color: var(--cream-sky); -unity-font-style: bold; }
+.night__subtitle { font-size: 22px; color: var(--harvest-gold); margin-bottom: 8px; }
+.night__geese { margin: 0; }
+.night__overview-stats { width: 360px; }
+.night__stat { flex-direction: row; align-items: center; justify-content: space-between; margin: 4px 0; }
+.night__stat-label { font-size: 18px; color: var(--chinstrap); -unity-font-style: bold; width: 170px; }
+.night__food-bar { min-width: 170px; }
+.night__feathers-earned { font-size: 28px; color: var(--harvest-gold); -unity-font-style: bold; }
+.night__traits { align-items: center; margin-top: 8px; }
+
+/* Store */
+.store {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    align-self: center;
+    background-color: var(--panel-bg);
+    border-radius: 18px;
+    padding: 16px;
+}
+.store__info { width: 250px; justify-content: center; margin-right: 8px; }
+.store__title { font-size: 26px; color: var(--cream-sky); -unity-font-style: bold; letter-spacing: 1px; }
+.store__hint { font-size: 15px; color: var(--chinstrap); white-space: normal; opacity: 0.8; margin-top: 4px; }
+.store__balance { flex-direction: row; align-items: center; margin-top: 14px; }
+.store__balance-icon { margin-right: 8px; }
+.store__balance-value { font-size: 40px; color: var(--harvest-gold); -unity-font-style: bold; }
+.store__cards { flex-direction: row; }
+.store__continue { align-self: center; height: 72px; min-width: 190px; font-size: 28px; margin-left: 16px; border-bottom-width: 6px; border-color: #A4521C; border-radius: 14px; }
+.button--selected { background-color: var(--maple-red); border-color: #7E2418; scale: 1.05 1.05; }
+
+/* Store card */
+.store-card {
+    width: 330px;
+    margin: 0 8px;
+    padding: 14px;
+    background-color: var(--paper-bg);
+    border-radius: 14px;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    transition-property: scale, border-color;
+    transition-duration: 0.12s;
+}
+.store-card--selected { border-color: var(--pumpkin); scale: 1.03 1.03; }
+.store-card__header { flex-direction: row; align-items: center; }
+.store-card__badge { width: 56px; height: 56px; border-radius: 28px; align-items: center; justify-content: center; margin-right: 12px; }
+.store-card__glyph { width: 38px; height: 38px; }
+.store-card__title { font-size: 26px; color: var(--charcoal); -unity-font-style: bold; }
+.store-card__levels { flex-direction: row; margin-top: 4px; }
+.store-card__level { width: 22px; height: 8px; margin-right: 4px; border-radius: 4px; background-color: rgba(90, 64, 50, 0.25); }
+.store-card__level--filled { background-color: var(--pumpkin); }
+.store-card__description { font-size: 15px; color: var(--soil); white-space: normal; margin-top: 8px; min-height: 38px; }
+.store-card__stat { font-size: 14px; color: var(--soil); margin-top: 2px; }
+.store-card__stat--next { color: var(--maple-red); -unity-font-style: bold; }
+.store-card__buy { flex-direction: row; justify-content: center; align-items: center; height: 46px; min-width: 0; margin: 10px 0 0 0; }
+.store-card__buy-text { font-size: 22px; color: var(--chinstrap); -unity-font-style: bold; margin-right: 6px; }
+.store-card__buy--disabled { background-color: rgba(90, 64, 50, 0.35); }
