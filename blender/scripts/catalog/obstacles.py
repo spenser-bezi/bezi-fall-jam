@@ -43,13 +43,14 @@ ASSETS = [
     _obstacle("obstacle.hunter_blind", "SM_HunterBlind", HUNTER_MODULE, 4080),
     _obstacle("obstacle.hunter_body", "SM_Hunter_Body", HUNTER_MODULE, 4081),
     _obstacle("obstacle.hunter_gun", "SM_Hunter_Gun", HUNTER_MODULE, 4082),
+    _obstacle("obstacle.hunter_body_f", "SM_Hunter_Body_F", HUNTER_MODULE, 4083),
     _snack("prop.snack_corn", "SM_Snack_Corn", 4101),
     _snack("prop.snack_apple", "SM_Snack_Apple", 4102),
     _snack("prop.snack_pumpkin", "SM_Snack_Pumpkin", 4103),
 ]
 
 GROUPS = {
-    "hunter": ["obstacle.hunter_blind", "obstacle.hunter_body", "obstacle.hunter_gun"],
+    "hunter": ["obstacle.hunter_blind", "obstacle.hunter_body", "obstacle.hunter_body_f", "obstacle.hunter_gun"],
     "obstacles": [spec.asset_id for spec in ASSETS if spec.kind == OBSTACLE_KIND],
     "snacks": [spec.asset_id for spec in ASSETS if spec.kind == PROP_KIND],
     "obstacles_animated": [spec.asset_id for spec in ASSETS if spec.animated],

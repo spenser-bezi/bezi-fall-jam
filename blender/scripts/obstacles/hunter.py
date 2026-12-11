@@ -1,8 +1,10 @@
 """Hunter blind (Low band hazard), in three assets so the hunter can turn and aim in Unity:
     SM_HunterBlind  straw-bundle duck blind, grass-mat roof, Canada goose decoys and cattails; SOCKET_Hunter marks
                     where the hunter stands (torso base)
-    SM_Hunter_Body  bearded hunter in camo and a blaze-orange cap (pivot at the torso base, turns to face a target);
-                    SOCKET_Gun marks the shoulder pivot
+    SM_Hunter_Body  bearded hunter in camo and a blaze-orange cap with ear flaps (pivot at the torso base, turns to
+                    face a target); SOCKET_Gun marks the shoulder pivot
+    SM_Hunter_Body_F  female hunter: same camo and vest, a blaze-orange knit beanie with a pom-pom, hair at the
+                    sides and a ponytail down the back; same pivot and SOCKET_Gun, so both share SM_Hunter_Gun
     SM_Hunter_Gun   both arms and the double-barrel shotgun (pivot at the shoulders, tilts to aim); SOCKET_Muzzle
                     marks the barrel tip
 
@@ -76,6 +78,13 @@ CAP_Z = 1.82
 CAP = (0.44, 0.36, 0.3)            # bottom radius, top radius, height
 CAP_BRIM = (0.6, 0.38, 0.07)
 EAR_FLAP = (0.08, 0.3, 0.32)
+HAIR = "Wood"
+BEANIE_PROFILE = ((0.44, 0.0), (0.45, 0.12), (0.4, 0.3), (0.27, 0.44), (0.0, 0.5))   # (radius, z) above CAP_Z - 0.06
+BEANIE_BAND = (0.46, 0.13)          # radius, height of the folded rib band
+POM_POM_RADIUS = 0.13
+SIDE_HAIR = (0.1, 0.22, 0.34)       # x, y, z size of the hair showing under the beanie at each temple
+PONYTAIL = ((0.0, -0.36, 1.72), (0.0, -0.5, 1.45), (0.0, -0.48, 1.12))   # back of the head, down
+PONYTAIL_WIDTH = (0.24, 0.13)
 ARM_WIDTH = 0.24
 HAND_SIZE = 0.18
 RIGHT_ARM = ((0.46, 0.05, 1.12), (0.62, 0.3, 0.98), (0.32, 0.52, 1.28))   # shoulder, elbow, hand
@@ -103,6 +112,7 @@ DECOY_HEAD_STRETCH = (0.85, 1.35, 0.9)
 RULES = {
     "SM_HunterBlind": common.AssetRules(common.PIVOT_BASE, (2.5, 5.0), sockets=(HUNTER_SOCKET,), band_note=BAND_NOTE),
     "SM_Hunter_Body": common.AssetRules(common.PIVOT_BASE, (1.8, 3.2), sockets=(GUN_SOCKET,), band_note=BAND_NOTE),
+    "SM_Hunter_Body_F": common.AssetRules(common.PIVOT_BASE, (1.8, 3.2), sockets=(GUN_SOCKET,), band_note=BAND_NOTE),
     # SM_Hunter_Gun pivots at the shoulders, not its bounds center; _gun_rules() supplies the expected center.
 }
 FACE_FLOCK = Matrix.Rotation(math.pi, 4, "Z")  # built facing +Y, turned to face -Y (= Unity -Z, the oncoming flock)
@@ -250,8 +260,8 @@ def _hunter_base():
     return Vector((x, y, BLIND_SIZE[2] - HUNTER_SINK))
 
 
-def _hunter_body(builder, rng):
-    """Torso, vest, head, beard and cap, with the pivot at the torso base."""
+def _hunter_body(builder, rng, female=False):
+    """Torso, vest, head and headwear (beard and ear-flap cap, or beanie and ponytail), pivot at the torso base."""
     place = Matrix.Scale(HUNTER_SCALE, 4)
 
     torso = common.lathe(TORSO_PROFILE, TORSO_SIDES, angle_offset=math.pi / TORSO_SIDES)
@@ -264,15 +274,21 @@ def _hunter_body(builder, rng):
     head = shapes.blob(7, 5, HEAD_RADIUS)
     common.add(builder, head, "WallCream", matrix=place @ Matrix.Translation((0.0, 0.0, HEAD_Z)),
                uv_for_face=common.shaded(rng, "WallCream", (BASE, BASE, DARK)))
-    beard = shapes.blob(6, 3, HEAD_RADIUS * 0.82, squash=0.8)
-    common.add(builder, beard, "Wood", matrix=place @ Matrix.Translation((0.0, 0.17, HEAD_Z - 0.17)),
-               uv_for_face=common.shaded(rng, "Wood", (BASE, DARK)))
     common.add(builder, common.centered_box(0.12, 0.14, 0.14, HEAD_Z - 0.04, y=HEAD_RADIUS * 0.95), "WallCream",
                DARK, place)
     for side in (-1.0, 1.0):
         common.add(builder, common.centered_box(0.07, 0.04, 0.07, HEAD_Z + 0.06, x=side * 0.14,
                                                 y=HEAD_RADIUS * 0.98), "GooseCharcoal", matrix=place)
+    if female:
+        _beanie_and_ponytail(builder, rng, place)
+    else:
+        _beard_and_cap(builder, rng, place)
 
+
+def _beard_and_cap(builder, rng, place):
+    beard = shapes.blob(6, 3, HEAD_RADIUS * 0.82, squash=0.8)
+    common.add(builder, beard, "Wood", matrix=place @ Matrix.Translation((0.0, 0.17, HEAD_Z - 0.17)),
+               uv_for_face=common.shaded(rng, "Wood", (BASE, DARK)))
     bottom, top, cap_height = CAP
     common.add(builder, shapes.prism(8, bottom, cap_height, top_radius=top), "Pumpkin",
                matrix=place @ Matrix.Translation((0.0, 0.0, CAP_Z)),
@@ -284,6 +300,27 @@ def _hunter_body(builder, rng):
     for side in (-1.0, 1.0):
         common.add(builder, common.centered_box(flap_x, flap_y, flap_z, CAP_Z - flap_z + 0.04, x=side * bottom * 0.95),
                    "Pumpkin", DARK, place)
+
+
+def _beanie_and_ponytail(builder, rng, place):
+    beanie_z = CAP_Z - 0.06
+    beanie = common.lathe(BEANIE_PROFILE, 8, angle_offset=math.pi / 8)
+    common.add(builder, beanie, "Pumpkin", matrix=place @ Matrix.Translation((0.0, 0.0, beanie_z)),
+               uv_for_face=common.shaded(rng, "Pumpkin", (BASE, LIGHT)))
+    band_radius, band_height = BEANIE_BAND
+    band = common.lathe(((band_radius, 0.0), (band_radius, band_height)), 8, angle_offset=math.pi / 8)
+    common.add(builder, band, "Pumpkin", DARK, place @ Matrix.Translation((0.0, 0.0, beanie_z - 0.02)))
+    pom = shapes.blob(6, 4, POM_POM_RADIUS)
+    common.add(builder, pom, "Pumpkin", LIGHT,
+               place @ Matrix.Translation((0.0, 0.0, beanie_z + BEANIE_PROFILE[-1][1] + POM_POM_RADIUS * 0.6)))
+    hair_x, hair_y, hair_z = SIDE_HAIR
+    for side in (-1.0, 1.0):
+        common.add(builder, common.centered_box(hair_x, hair_y, hair_z, HEAD_Z - 0.2, x=side * (HEAD_RADIUS - 0.02),
+                                                y=-0.04), HAIR, matrix=place,
+                   uv_for_face=common.shaded(rng, HAIR, (BASE, DARK)))
+    for start, end in zip(PONYTAIL, PONYTAIL[1:]):
+        common.add(builder, common.beam(start, end, *PONYTAIL_WIDTH), HAIR, matrix=place,
+                   uv_for_face=common.shaded(rng, HAIR, (BASE, DARK, LIGHT)))
 
 
 
@@ -361,8 +398,8 @@ def build(spec, seed):
         _face_flock(builder)
         obj = common.finish(builder, spec)
         common.add_socket(obj, HUNTER_SOCKET, FACE_FLOCK @ (_hunter_base() - offset))
-    elif spec.mesh_name == "SM_Hunter_Body":
-        _hunter_body(builder, rng)
+    elif spec.mesh_name in ("SM_Hunter_Body", "SM_Hunter_Body_F"):
+        _hunter_body(builder, rng, female=spec.mesh_name == "SM_Hunter_Body_F")
         _face_flock(builder)
         obj = common.finish(builder, spec)
         common.add_socket(obj, GUN_SOCKET, FACE_FLOCK @ (GUN_PIVOT * HUNTER_SCALE))
