@@ -23,8 +23,8 @@ MonoBehaviour:
   requiredGroundTags: []
   forbiddenGroundTags: []
   volumes:
-  - m_Center: {x: -0.81561565, y: 5.25, z: 0.6661229}
-    m_Extent: {x: 8.752796, y: 4.75, z: 8.465107}
+  - m_Center: {x: -0.7126961, y: 5.25, z: 0.50285864}
+    m_Extent: {x: 8.649877, y: 4.75, z: 8.301843}
   - m_Center: {x: -0.07291031, y: 14, z: -0.20904207}
     m_Extent: {x: 7.917054, y: 4, z: 7.3509393}
   - m_Center: {x: -0.11877155, y: 22, z: -0.23902798}
