@@ -29,10 +29,10 @@ MonoBehaviour:
   forbiddenGroundTags:
   - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
   volumes:
-  - m_Center: {x: 0, y: 10, z: 0}
-    m_Extent: {x: 2.2, y: 11, z: 2.2}
-  - m_Center: {x: 0, y: 20, z: -3}
-    m_Extent: {x: 11.535164, y: 11.535164, z: 0.5999999}
+  - m_Center: {x: 0, y: 7.25, z: 0}
+    m_Extent: {x: 2.2, y: 7.25, z: 2.2}
+  - m_Center: {x: 0, y: 13, z: 3.35}
+    m_Extent: {x: 9.4, y: 9.4, z: 0.6}
   driftExtents: {x: 0, y: 0}
   warnsOnHud: 0
   crossesCorridor: 0
