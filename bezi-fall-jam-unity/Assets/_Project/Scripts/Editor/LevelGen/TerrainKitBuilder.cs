@@ -560,6 +560,21 @@ namespace FallIsLife.EditorTools
             {
                 kit.hillsTag = FindNamed<SpawnTag>("Tag_hills");
             }
+            if (kit.plainsTile == null)
+            {
+                FindModels(TilesFolder).TryGetValue(PlazaTileName, out kit.plainsTile);
+            }
+            if (kit.townFill.Count == 0)
+            {
+                foreach (string biomeName in new[] { "Biome_Farm", "Biome_AppleOrchard", "Biome_Cornfield", "Biome_Forest", "Biome_PumpkinPatch" })
+                {
+                    BiomeData biome = FindNamed<BiomeData>(biomeName);
+                    if (biome != null)
+                    {
+                        kit.townFill.Add(biome);
+                    }
+                }
+            }
             foreach (LevelCatalog catalog in LevelGenEditorUtility.FindAssets<LevelCatalog>())
             {
                 if (catalog.terrain == null)

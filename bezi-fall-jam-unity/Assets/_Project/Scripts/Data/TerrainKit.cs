@@ -105,6 +105,14 @@ namespace FallIsLife.Data
         public float backdropInset = 12f;
         [Tooltip("Corridor landmarks per leg at the easiest and hardest difficulty (needs hills on the leg).")]
         public Vector2 corridorFeatures = new Vector2(0f, 1.2f);
+        [Tooltip("Chance a hex near the center of a settlement patch is houses; it falls off toward the patch edge.")]
+        [Range(0f, 1f)] public float settlementDensity = 0.45f;
+        [Tooltip("Of the non-house hexes in a settlement patch, the share that are plain fields.")]
+        [Range(0f, 1f)] public float plainsShare = 0.3f;
+        [Tooltip("Plain grass tile for open fields between houses.")]
+        public GameObject plainsTile;
+        [Tooltip("Biomes mixed between the houses of a settlement patch (farms, orchards, woods).")]
+        public List<BiomeData> townFill = new List<BiomeData>();
         [Tooltip("Settlement share needed for a town skyline (placed outside the flight bounds).")]
         [Range(0f, 1f)] public float townSettlementShare = 0.25f;
         public Vector2Int townSize = new Vector2Int(2, 4);

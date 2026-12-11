@@ -2984,6 +2984,15 @@ MonoBehaviour:
   backdropChanceFlat: 0.35
   backdropInset: 12
   corridorFeatures: {x: 0, y: 1.2}
+  settlementDensity: 0.45
+  plainsShare: 0.3
+  plainsTile: {fileID: 919132149155446097, guid: d770e9df7567644e783a0643c654f5f3, type: 3}
+  townFill:
+  - {fileID: 11400000, guid: 7296bbdb31f9a4686acd814948371d22, type: 2}
+  - {fileID: 11400000, guid: da8e68a01424a4c6fb7c58f6adebb26a, type: 2}
+  - {fileID: 11400000, guid: 453bb060809df492fbad9212dfad8b17, type: 2}
+  - {fileID: 11400000, guid: 43e5f620961b84ebda4017ac548c3961, type: 2}
+  - {fileID: 11400000, guid: 5b55ba0fc73f8463895efe5081d25b1c, type: 2}
   townSettlementShare: 0.25
   townSize: {x: 2, y: 4}
   settlementTag: {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}

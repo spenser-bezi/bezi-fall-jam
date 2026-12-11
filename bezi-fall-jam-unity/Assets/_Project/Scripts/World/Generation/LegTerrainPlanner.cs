@@ -29,6 +29,10 @@ namespace FallIsLife.World
         private const float RegionJitter = 0.8f;
         private const float EdgeSeedBias = 0.65f;
         private const float DefaultRegionSize = 60f;
+        private const float HamletCoreBoost = 1.7f;
+        private const float HamletFalloff = 1.9f;
+        private const int HamletSalt = 409;
+        private const int HamletFillSalt = 410;
         private const float DefaultRegionWarp = 18f;
         private const int LakeAttempts = 60;
         private const int RiverAttempts = 40;
@@ -666,14 +670,16 @@ namespace FallIsLife.World
             int width = map.MaxColumn - map.MinColumn + 1;
             int height = map.MaxRow - map.MinRow + 1;
             var regionOf = new long[width, height];
+            var regionDistance = new float[width, height];
             var regions = new List<long>();
             var seen = new HashSet<long>();
             for (int column = map.MinColumn; column <= map.MaxColumn; column++)
             {
                 for (int row = map.MinRow; row <= map.MaxRow; row++)
                 {
-                    long region = FindRegion(column, row, regionSize, warp);
+                    long region = FindRegion(column, row, regionSize, warp, out float distance);
                     regionOf[column - map.MinColumn, row - map.MinRow] = region;
+                    regionDistance[column - map.MinColumn, row - map.MinRow] = distance / regionSize;
                     if (seen.Add(region))
                     {
                         regions.Add(region);
@@ -709,24 +715,56 @@ namespace FallIsLife.World
                     }
                     else if (townRing[x, y] && settlementBiomes.Count > 0)
                     {
-                        biome = PickBiome(settlementBiomes, StableHash.Hash01(seed + RegionSalt, column, row));
+                        biome = settlementBiomes[0].Biome;
                     }
                     else
                     {
                         biome = dealt[regionOf[x, y]];
+                    }
+                    GameObject plains = null;
+                    if (kit != null && biome != null && biome.HasTag(kit.settlementTag))
+                    {
+                        biome = PickHamletHex(biome, column, row, townRing[x, y] ? 1f : regionDistance[x, y], out plains);
                     }
                     cell.Biome = biome;
                     if (cell.Kind == GroundCellKind.Feature || biome == null)
                     {
                         continue;
                     }
-                    cell.Prefab = PickLandTile(biome, column, row);
+                    cell.Prefab = plains != null ? plains : PickLandTile(biome, column, row);
                     cell.Yaw = (byte)(StableHash.Hash(seed + YawSalt, column, row) % SideCount);
                 }
             }
         }
 
-        private long FindRegion(int column, int row, float regionSize, float warp)
+        /// <summary>
+        /// Settlement patches are hamlets, not solid towns: houses cluster near the patch center and thin out into
+        /// plain fields, farms, orchards and woods toward its edge.
+        /// </summary>
+        private BiomeData PickHamletHex(BiomeData settlement, int column, int row, float distanceFromCenter, out GameObject plains)
+        {
+            plains = null;
+            float houseChance = Mathf.Clamp01(kit.settlementDensity * (HamletCoreBoost - HamletFalloff * distanceFromCenter));
+            if (StableHash.Hash01(seed + HamletSalt, column, row) < houseChance)
+            {
+                return settlement;
+            }
+            float roll = StableHash.Hash01(seed + HamletFillSalt, column, row);
+            if (roll < kit.plainsShare && kit.plainsTile != null)
+            {
+                plains = kit.plainsTile;
+                return kit.fallbackLandBiome != null ? kit.fallbackLandBiome : settlement;
+            }
+            if (kit.townFill.Count == 0)
+            {
+                return settlement;
+            }
+            float fillRoll = (roll - kit.plainsShare) / Mathf.Max(0.0001f, 1f - kit.plainsShare);
+            BiomeData fill = kit.townFill[Mathf.Min(kit.townFill.Count - 1, (int)(fillRoll * kit.townFill.Count))];
+            return fill != null ? fill : settlement;
+        }
+
+        private long FindRegion(int column, int row, float regionSize, float warp, out float distanceToCenter)
         {
             Vector3 center = grid.OffsetToWorld(column, row);
             float wx = center.x + (Mathf.PerlinNoise(center.x * WarpFrequency + noiseOffset.x, center.z * WarpFrequency) - 0.5f) * 2f * warp;
@@ -751,6 +789,7 @@ namespace FallIsLife.World
                     }
                 }
             }
+            distanceToCenter = Mathf.Sqrt(best);
             return bestRegion;
         }
 
@@ -762,10 +801,12 @@ namespace FallIsLife.World
 
         private GameObject PickLandTile(BiomeData biome, int column, int row)
         {
-            GameObject prefab = biome.PickTile(StableHash.Hash01(seed + TileSalt, column, row));
-            if (prefab != null && biome.tiles.Count > 1 && RepeatsNeighbour(prefab, column, row))
+            float roll = StableHash.Hash01(seed + TileSalt, column, row);
+            GameObject prefab = biome.PickTile(roll);
+            int count = biome.tiles.Count;
+            for (int attempt = 1; attempt < count * 2 && prefab != null && RepeatsNeighbour(prefab, column, row); attempt++)
             {
-                prefab = biome.PickTile(StableHash.Hash01(seed + TileRetrySalt, column, row));
+                prefab = biome.PickTile((roll + attempt / (float)(count * 2)) % 1f);
             }
             return prefab;
         }
