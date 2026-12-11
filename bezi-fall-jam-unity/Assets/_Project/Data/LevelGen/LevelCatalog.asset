@@ -41,4 +41,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 378c8c998ddef401b94133f516e6cf49, type: 2}
   - {fileID: 11400000, guid: f10946139c6d34cc3a40f0701d4780af, type: 2}
   - {fileID: 11400000, guid: 168cb9c106abb44929ebba09c5cef9c1, type: 2}
+  terrain: {fileID: 11400000, guid: 43d195bc6fbdd460f8c63aad9112b626, type: 2}
   hunter: {fileID: 11400000, guid: 9d8ed6c3c9d4a4e61a4a1af165a5090c, type: 2}

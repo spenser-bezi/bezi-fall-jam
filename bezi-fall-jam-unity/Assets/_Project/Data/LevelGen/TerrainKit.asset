@@ -1,0 +1,2990 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91a72d8cff347453c84eb7fd6eb06ea8, type: 3}
+  m_Name: TerrainKit
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.TerrainKit
+  lakeBiome: {fileID: 11400000, guid: 75c3b0ce323ee4a81927aa36c740c6a8, type: 2}
+  riverBiome: {fileID: 11400000, guid: b5dbad95254c643409d2933b443d0372, type: 2}
+  foothillBiome: {fileID: 11400000, guid: 4ea82ad3e08ab40018d760cbe4150ebb, type: 2}
+  fallbackLandBiome: {fileID: 11400000, guid: 7296bbdb31f9a4686acd814948371d22, type: 2}
+  lakeShapes:
+  - canonical: LLLLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 4e0a675ee1de24c949389a1897e35ac4, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: 68b47d8cfba074f9d82b92bb5b1f0229, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 7999dca788b324621be4c0f89f10ff29, type: 3}
+      weight: 1
+  - canonical: RLLLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 4cbaee6c9e7c74897a35928106c59718, type: 3}
+      weight: 4
+  - canonical: WLLLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 8bc356344a4144c6cbc88748d80f1052, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: 9de41af6a6e45479ab25ac782da09a8d, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 473066c04abf9485f8828e6e07bc2c2e, type: 3}
+      weight: 1
+  - canonical: WLLLLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: ae887fa6c146c4fd9b9efb74b13ff30a, type: 3}
+      weight: 4
+  - canonical: WRLLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: dcda9e102d7f543c38b48a2466236bda, type: 3}
+      weight: 4
+  - canonical: WWLLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 36b943c8c4f314b47b66dd54778d5d76, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: c17a067a62f9e4513bd75745d1d16bef, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 97fbaacfa729f46fd822a572c1a5e522, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: a714e819a65e84a83976942916dee89b, type: 3}
+      weight: 1
+  - canonical: WLLLRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 0c5086ea2c53c41e98efdd8ef26bf484, type: 3}
+      weight: 4
+  - canonical: WWLLLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 614ca5325cfa046a19ccfa4bea0456b5, type: 3}
+      weight: 4
+  - canonical: WLRLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: f65f0ff40357a4db98c62f58a7893566, type: 3}
+      weight: 4
+  - canonical: WLWLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 380dee2b94db44748bf43b47f8dceda5, type: 3}
+      weight: 4
+  - canonical: WRWLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 08dada12d31994dfa965de988f53557b, type: 3}
+      weight: 4
+  - canonical: WWRLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 5a424e515df49488b8a657f0b4d37e0f, type: 3}
+      weight: 4
+  - canonical: WWWLLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 6f0ed65df506b4d71bbb90e102b96723, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: 624b52863234b4d42beefdc69ce7b463, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: d6e0cce98fbfc47f68daf7832e897a8f, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 367693de87bbe4ec2b7a6d158650604a, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 4fe1801f562514638b909da813fae241, type: 3}
+      weight: 2
+  - canonical: WLLRLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 96f93eb7683244555a6b3b619744d2b4, type: 3}
+      weight: 4
+  - canonical: WWLLRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 5a076089d43ea44f3b497b924bfcd069, type: 3}
+      weight: 4
+  - canonical: WLWLLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 789899311233943dbb449a3da1bd2141, type: 3}
+      weight: 4
+  - canonical: WWWLLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: db97d1fe8b2b1427a905a284f258dc6f, type: 3}
+      weight: 4
+  - canonical: WLLWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: edabfcffa51ca4665a8fcc86e6da2053, type: 3}
+      weight: 4
+  - canonical: WLRWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 6e5df4430a0144471b5339b61e1a03c3, type: 3}
+      weight: 4
+  - canonical: WRLLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 32132bc90559f447db37efb6aa6a047b, type: 3}
+      weight: 4
+  - canonical: WWLLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: f02b9fb2cddfb48079878a80ea63e42a, type: 3}
+      weight: 4
+  - canonical: WRLWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: d03db870e8c7742e58580aef4710b812, type: 3}
+      weight: 4
+  - canonical: WWLLWR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: aeee67594276c45618488667a7f539b1, type: 3}
+      weight: 4
+  - canonical: WWLRLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: a4b480a1cf0354578b8a7a47e1ec977a, type: 3}
+      weight: 4
+  - canonical: WWLWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: c46619370a09142eb87eb4e71229cf04, type: 3}
+      weight: 4
+  - canonical: WWRWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: a0974a61f5f064760bf024c96860bb80, type: 3}
+      weight: 4
+  - canonical: WWWRLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 048b0682f067a4944a8756c3cef4eaf5, type: 3}
+      weight: 4
+  - canonical: WWWWLL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: f6f0dbb91533d4c7e83146011efed0db, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: 4ea2f2e39ecaa449788915529966f3b1, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: e5bc4e46ddc2141758229c09af1cd77f, type: 3}
+      weight: 2
+    - mesh: {fileID: 919132149155446097, guid: 8fdc5c2e3752c40df9babb3168266b44, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 21b24d0170dc946a6b58e0fc1e9eba6c, type: 3}
+      weight: 2
+  - canonical: WLWLRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 189ddc811eac34bdca7d26d084ecacc2, type: 3}
+      weight: 4
+  - canonical: WWWLRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: dc7e20c46afd94197b26c136ff9aab1b, type: 3}
+      weight: 4
+  - canonical: WWLRWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 15e28d84078944758b56cd563500fc5a, type: 3}
+      weight: 4
+  - canonical: WWLWLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: f519ef1033b104c039525ef336e3790f, type: 3}
+      weight: 4
+  - canonical: WWWWLR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: cc65f44285db3484da00e797b26aeeb5, type: 3}
+      weight: 4
+  - canonical: WLWLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 07972523f47ab423686bd918a44630dd, type: 3}
+      weight: 4
+  - canonical: WRWLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 018495222d9e64e308b086b6628fe963, type: 3}
+      weight: 4
+  - canonical: WWRLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 7160a8628577542d1b6ad266897b6157, type: 3}
+      weight: 4
+  - canonical: WWWLWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: dc82e929db3f34abaa35d10afdec18f9, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: 3068e6a6fdf7b45e48d62d251c86634a, type: 3}
+      weight: 2
+  - canonical: WWLWRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 75b98472a53794990b2daaa8e2c5db8e, type: 3}
+      weight: 4
+  - canonical: WWWLWR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: ecc0c3abd1fea4dfda35e834b07305ae, type: 3}
+      weight: 4
+  - canonical: WWLWWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: e1ea4d815fce844ef88ca65eb4131e8a, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: ea3d5ff2175aa457d98c4bd4278ea1a4, type: 3}
+      weight: 2
+    - mesh: {fileID: 919132149155446097, guid: c9b59ebb3aa054f34bda8f4b1dfca75e, type: 3}
+      weight: 2
+  - canonical: WWRWWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 9798889e1eefc4657bb09f2824d4a8cd, type: 3}
+      weight: 4
+  - canonical: WWWRWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 3d1a682090d814fbd8ed0942305cd22d, type: 3}
+      weight: 4
+  - canonical: WWWWRL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 2228a58300711488aafec93da120d986, type: 3}
+      weight: 4
+  - canonical: WWWWWL
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 7cbc6c5f1b2954865ab944a537f3b3d8, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: bf32826a2ad1241059dad1335ffa43e0, type: 3}
+      weight: 2
+    - mesh: {fileID: 919132149155446097, guid: f38f574caaf984eebab02e8441429081, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 17c36c4bbafac404d93b9cf579af5f7f, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 46332c98465f74e8ba2fa540e040d37b, type: 3}
+      weight: 2
+  - canonical: WWWWWR
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 9ddd87d25273d480282883716139700e, type: 3}
+      weight: 4
+  - canonical: WWWWWW
+    variants:
+    - mesh: {fileID: 919132149155446097, guid: 2175ae0a215b8424998f4629e528822c, type: 3}
+      weight: 4
+    - mesh: {fileID: 919132149155446097, guid: c18768d49a4634e4ca16c9d25f6ea3b9, type: 3}
+      weight: 2
+    - mesh: {fileID: 919132149155446097, guid: b28e5db6f53f346d5bba0136e8d52933, type: 3}
+      weight: 1
+    - mesh: {fileID: 919132149155446097, guid: 0e52d5fb874404374ab00c5e470b0735, type: 3}
+      weight: 2
+  lakeLookup:
+  - code: LLLLLL
+    shape: 0
+    yawSteps: 000000000100000002000000030000000400000005000000
+    exact: 1
+  - code: LLLLLR
+    shape: 1
+    yawSteps: 05000000
+    exact: 1
+  - code: LLLLLW
+    shape: 2
+    yawSteps: 05000000
+    exact: 1
+  - code: LLLLRL
+    shape: 1
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLLRW
+    shape: 3
+    yawSteps: 05000000
+    exact: 1
+  - code: LLLLWL
+    shape: 2
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLLWR
+    shape: 4
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLLWW
+    shape: 5
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLRLL
+    shape: 1
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLRLW
+    shape: 6
+    yawSteps: 05000000
+    exact: 1
+  - code: LLLRRW
+    shape: 6
+    yawSteps: 05000000
+    exact: 0
+  - code: LLLRWL
+    shape: 3
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLRWR
+    shape: 3
+    yawSteps: 04000000
+    exact: 0
+  - code: LLLRWW
+    shape: 7
+    yawSteps: 04000000
+    exact: 1
+  - code: LLLWLL
+    shape: 2
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWLR
+    shape: 8
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWLW
+    shape: 9
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWRL
+    shape: 4
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWRR
+    shape: 4
+    yawSteps: 03000000
+    exact: 0
+  - code: LLLWRW
+    shape: 10
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWWL
+    shape: 5
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWWR
+    shape: 11
+    yawSteps: 03000000
+    exact: 1
+  - code: LLLWWW
+    shape: 12
+    yawSteps: 03000000
+    exact: 1
+  - code: LLRLLL
+    shape: 1
+    yawSteps: 02000000
+    exact: 1
+  - code: LLRLLW
+    shape: 13
+    yawSteps: 05000000
+    exact: 1
+  - code: LLRLRW
+    shape: 13
+    yawSteps: 05000000
+    exact: 0
+  - code: LLRLWL
+    shape: 6
+    yawSteps: 04000000
+    exact: 1
+  - code: LLRLWR
+    shape: 6
+    yawSteps: 04000000
+    exact: 0
+  - code: LLRLWW
+    shape: 14
+    yawSteps: 04000000
+    exact: 1
+  - code: LLRRLW
+    shape: 13
+    yawSteps: 05000000
+    exact: 0
+  - code: LLRRRW
+    shape: 13
+    yawSteps: 05000000
+    exact: 0
+  - code: LLRRWL
+    shape: 6
+    yawSteps: 04000000
+    exact: 0
+  - code: LLRRWR
+    shape: 6
+    yawSteps: 04000000
+    exact: 0
+  - code: LLRRWW
+    shape: 14
+    yawSteps: 04000000
+    exact: 0
+  - code: LLRWLL
+    shape: 3
+    yawSteps: 03000000
+    exact: 1
+  - code: LLRWLR
+    shape: 3
+    yawSteps: 03000000
+    exact: 0
+  - code: LLRWLW
+    shape: 15
+    yawSteps: 03000000
+    exact: 1
+  - code: LLRWRL
+    shape: 3
+    yawSteps: 03000000
+    exact: 0
+  - code: LLRWRR
+    shape: 3
+    yawSteps: 03000000
+    exact: 0
+  - code: LLRWRW
+    shape: 15
+    yawSteps: 03000000
+    exact: 0
+  - code: LLRWWL
+    shape: 7
+    yawSteps: 03000000
+    exact: 1
+  - code: LLRWWR
+    shape: 7
+    yawSteps: 03000000
+    exact: 0
+  - code: LLRWWW
+    shape: 16
+    yawSteps: 03000000
+    exact: 1
+  - code: LLWLLL
+    shape: 2
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWLLR
+    shape: 13
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWLLW
+    shape: 17
+    yawSteps: 0200000005000000
+    exact: 1
+  - code: LLWLRL
+    shape: 8
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWLRR
+    shape: 8
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWLRW
+    shape: 18
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWLWL
+    shape: 9
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWLWR
+    shape: 19
+    yawSteps: 04000000
+    exact: 1
+  - code: LLWLWW
+    shape: 20
+    yawSteps: 04000000
+    exact: 1
+  - code: LLWRLL
+    shape: 4
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWRLR
+    shape: 4
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWRLW
+    shape: 21
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWRRL
+    shape: 4
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWRRR
+    shape: 4
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWRRW
+    shape: 21
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWRWL
+    shape: 10
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWRWR
+    shape: 10
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWRWW
+    shape: 22
+    yawSteps: 04000000
+    exact: 1
+  - code: LLWWLL
+    shape: 5
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWLR
+    shape: 23
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWLW
+    shape: 24
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWRL
+    shape: 11
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWRR
+    shape: 11
+    yawSteps: 02000000
+    exact: 0
+  - code: LLWWRW
+    shape: 25
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWWL
+    shape: 12
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWWR
+    shape: 26
+    yawSteps: 02000000
+    exact: 1
+  - code: LLWWWW
+    shape: 27
+    yawSteps: 02000000
+    exact: 1
+  - code: LRLLLL
+    shape: 1
+    yawSteps: 01000000
+    exact: 1
+  - code: LRLLLW
+    shape: 8
+    yawSteps: 05000000
+    exact: 1
+  - code: LRLLRW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRLLWL
+    shape: 13
+    yawSteps: 04000000
+    exact: 1
+  - code: LRLLWR
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRLLWW
+    shape: 23
+    yawSteps: 04000000
+    exact: 1
+  - code: LRLRLW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRLRRW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRLRWL
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRLRWR
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRLRWW
+    shape: 23
+    yawSteps: 04000000
+    exact: 0
+  - code: LRLWLL
+    shape: 6
+    yawSteps: 03000000
+    exact: 1
+  - code: LRLWLR
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRLWLW
+    shape: 28
+    yawSteps: 03000000
+    exact: 1
+  - code: LRLWRL
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRLWRR
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRLWRW
+    shape: 28
+    yawSteps: 03000000
+    exact: 0
+  - code: LRLWWL
+    shape: 14
+    yawSteps: 03000000
+    exact: 1
+  - code: LRLWWR
+    shape: 14
+    yawSteps: 03000000
+    exact: 0
+  - code: LRLWWW
+    shape: 29
+    yawSteps: 03000000
+    exact: 1
+  - code: LRRLLW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRRLRW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRRLWL
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRLWR
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRLWW
+    shape: 23
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRRLW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRRRRW
+    shape: 8
+    yawSteps: 05000000
+    exact: 0
+  - code: LRRRWL
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRRWR
+    shape: 13
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRRWW
+    shape: 23
+    yawSteps: 04000000
+    exact: 0
+  - code: LRRWLL
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWLR
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWLW
+    shape: 28
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWRL
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWRR
+    shape: 6
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWRW
+    shape: 28
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWWL
+    shape: 14
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWWR
+    shape: 14
+    yawSteps: 03000000
+    exact: 0
+  - code: LRRWWW
+    shape: 29
+    yawSteps: 03000000
+    exact: 0
+  - code: LRWLLL
+    shape: 3
+    yawSteps: 02000000
+    exact: 1
+  - code: LRWLLR
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWLLW
+    shape: 18
+    yawSteps: 05000000
+    exact: 1
+  - code: LRWLRL
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWLRR
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWLRW
+    shape: 18
+    yawSteps: 05000000
+    exact: 0
+  - code: LRWLWL
+    shape: 15
+    yawSteps: 02000000
+    exact: 1
+  - code: LRWLWR
+    shape: 15
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWLWW
+    shape: 30
+    yawSteps: 04000000
+    exact: 1
+  - code: LRWRLL
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRLR
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRLW
+    shape: 18
+    yawSteps: 05000000
+    exact: 0
+  - code: LRWRRL
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRRR
+    shape: 3
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRRW
+    shape: 18
+    yawSteps: 05000000
+    exact: 0
+  - code: LRWRWL
+    shape: 15
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRWR
+    shape: 15
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWRWW
+    shape: 30
+    yawSteps: 04000000
+    exact: 0
+  - code: LRWWLL
+    shape: 7
+    yawSteps: 02000000
+    exact: 1
+  - code: LRWWLR
+    shape: 7
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWWLW
+    shape: 31
+    yawSteps: 02000000
+    exact: 1
+  - code: LRWWRL
+    shape: 7
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWWRR
+    shape: 7
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWWRW
+    shape: 31
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWWWL
+    shape: 16
+    yawSteps: 02000000
+    exact: 1
+  - code: LRWWWR
+    shape: 16
+    yawSteps: 02000000
+    exact: 0
+  - code: LRWWWW
+    shape: 32
+    yawSteps: 02000000
+    exact: 1
+  - code: LWLLLL
+    shape: 2
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLLLR
+    shape: 6
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLLLW
+    shape: 9
+    yawSteps: 05000000
+    exact: 1
+  - code: LWLLRL
+    shape: 13
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLLRR
+    shape: 13
+    yawSteps: 01000000
+    exact: 0
+  - code: LWLLRW
+    shape: 15
+    yawSteps: 05000000
+    exact: 1
+  - code: LWLLWL
+    shape: 17
+    yawSteps: 0100000004000000
+    exact: 1
+  - code: LWLLWR
+    shape: 21
+    yawSteps: 04000000
+    exact: 1
+  - code: LWLLWW
+    shape: 24
+    yawSteps: 04000000
+    exact: 1
+  - code: LWLRLL
+    shape: 8
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLRLR
+    shape: 8
+    yawSteps: 01000000
+    exact: 0
+  - code: LWLRLW
+    shape: 28
+    yawSteps: 05000000
+    exact: 1
+  - code: LWLRRL
+    shape: 8
+    yawSteps: 01000000
+    exact: 0
+  - code: LWLRRR
+    shape: 8
+    yawSteps: 01000000
+    exact: 0
+  - code: LWLRRW
+    shape: 28
+    yawSteps: 05000000
+    exact: 0
+  - code: LWLRWL
+    shape: 18
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLRWR
+    shape: 18
+    yawSteps: 01000000
+    exact: 0
+  - code: LWLRWW
+    shape: 31
+    yawSteps: 04000000
+    exact: 1
+  - code: LWLWLL
+    shape: 9
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLWLR
+    shape: 28
+    yawSteps: 01000000
+    exact: 1
+  - code: LWLWLW
+    shape: 33
+    yawSteps: 010000000300000005000000
+    exact: 1
+  - code: LWLWRL
+    shape: 19
+    yawSteps: 03000000
+    exact: 1
+  - code: LWLWRR
+    shape: 19
+    yawSteps: 03000000
+    exact: 0
+  - code: LWLWRW
+    shape: 34
+    yawSteps: 03000000
+    exact: 1
+  - code: LWLWWL
+    shape: 20
+    yawSteps: 03000000
+    exact: 1
+  - code: LWLWWR
+    shape: 35
+    yawSteps: 03000000
+    exact: 1
+  - code: LWLWWW
+    shape: 36
+    yawSteps: 03000000
+    exact: 1
+  - code: LWRLLL
+    shape: 4
+    yawSteps: 01000000
+    exact: 1
+  - code: LWRLLR
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRLLW
+    shape: 19
+    yawSteps: 01000000
+    exact: 1
+  - code: LWRLRL
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRLRR
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRLRW
+    shape: 19
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRLWL
+    shape: 21
+    yawSteps: 01000000
+    exact: 1
+  - code: LWRLWR
+    shape: 21
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRLWW
+    shape: 37
+    yawSteps: 04000000
+    exact: 1
+  - code: LWRRLL
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRLR
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRLW
+    shape: 19
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRRL
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRRR
+    shape: 4
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRRW
+    shape: 19
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRWL
+    shape: 21
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRWR
+    shape: 21
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRRWW
+    shape: 37
+    yawSteps: 04000000
+    exact: 0
+  - code: LWRWLL
+    shape: 10
+    yawSteps: 01000000
+    exact: 1
+  - code: LWRWLR
+    shape: 10
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRWLW
+    shape: 34
+    yawSteps: 01000000
+    exact: 1
+  - code: LWRWRL
+    shape: 10
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRWRR
+    shape: 10
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRWRW
+    shape: 34
+    yawSteps: 01000000
+    exact: 0
+  - code: LWRWWL
+    shape: 22
+    yawSteps: 03000000
+    exact: 1
+  - code: LWRWWR
+    shape: 22
+    yawSteps: 03000000
+    exact: 0
+  - code: LWRWWW
+    shape: 38
+    yawSteps: 03000000
+    exact: 1
+  - code: LWWLLL
+    shape: 5
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLLR
+    shape: 14
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLLW
+    shape: 20
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLRL
+    shape: 23
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLRR
+    shape: 23
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWLRW
+    shape: 30
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLWL
+    shape: 24
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLWR
+    shape: 37
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWLWW
+    shape: 39
+    yawSteps: 0100000004000000
+    exact: 1
+  - code: LWWRLL
+    shape: 11
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWRLR
+    shape: 11
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWRLW
+    shape: 35
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWRRL
+    shape: 11
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWRRR
+    shape: 11
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWRRW
+    shape: 35
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWRWL
+    shape: 25
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWRWR
+    shape: 25
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWRWW
+    shape: 40
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWLL
+    shape: 12
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWLR
+    shape: 29
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWLW
+    shape: 36
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWRL
+    shape: 26
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWRR
+    shape: 26
+    yawSteps: 01000000
+    exact: 0
+  - code: LWWWRW
+    shape: 41
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWWL
+    shape: 27
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWWR
+    shape: 42
+    yawSteps: 01000000
+    exact: 1
+  - code: LWWWWW
+    shape: 43
+    yawSteps: 01000000
+    exact: 1
+  - code: RLLLLL
+    shape: 1
+    yawSteps: 00000000
+    exact: 1
+  - code: RLLLLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 1
+  - code: RLLLRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLLLWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 1
+  - code: RLLLWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLLLWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 1
+  - code: RLLRLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLLRRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLLRWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLLRWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLLRWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RLLWLL
+    shape: 13
+    yawSteps: 03000000
+    exact: 1
+  - code: RLLWLR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLLWLW
+    shape: 19
+    yawSteps: 05000000
+    exact: 1
+  - code: RLLWRL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLLWRR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLLWRW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RLLWWL
+    shape: 23
+    yawSteps: 03000000
+    exact: 1
+  - code: RLLWWR
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RLLWWW
+    shape: 26
+    yawSteps: 03000000
+    exact: 1
+  - code: RLRLLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRLRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRLWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRLWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRLWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRRLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRRRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRRWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRRWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRRWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RLRWLL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWLR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWLW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRWRL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWRR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWRW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RLRWWL
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWWR
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RLRWWW
+    shape: 26
+    yawSteps: 03000000
+    exact: 0
+  - code: RLWLLL
+    shape: 6
+    yawSteps: 02000000
+    exact: 1
+  - code: RLWLLR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWLLW
+    shape: 21
+    yawSteps: 05000000
+    exact: 1
+  - code: RLWLRL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWLRR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWLRW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RLWLWL
+    shape: 28
+    yawSteps: 02000000
+    exact: 1
+  - code: RLWLWR
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWLWW
+    shape: 35
+    yawSteps: 04000000
+    exact: 1
+  - code: RLWRLL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRLR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRLW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RLWRRL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRRR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRRW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RLWRWL
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRWR
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWRWW
+    shape: 35
+    yawSteps: 04000000
+    exact: 0
+  - code: RLWWLL
+    shape: 14
+    yawSteps: 02000000
+    exact: 1
+  - code: RLWWLR
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWWLW
+    shape: 37
+    yawSteps: 02000000
+    exact: 1
+  - code: RLWWRL
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWWRR
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWWRW
+    shape: 37
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWWWL
+    shape: 29
+    yawSteps: 02000000
+    exact: 1
+  - code: RLWWWR
+    shape: 29
+    yawSteps: 02000000
+    exact: 0
+  - code: RLWWWW
+    shape: 42
+    yawSteps: 02000000
+    exact: 1
+  - code: RRLLLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLLRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLLWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLLWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLLWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLRLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLRRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLRWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLRWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLRWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RRLWLL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWLR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWLW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLWRL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWRR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWRW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RRLWWL
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWWR
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RRLWWW
+    shape: 26
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRLLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRLRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRLWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRLWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRLWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRRLW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRRRW
+    shape: 4
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRRWL
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRRWR
+    shape: 8
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRRWW
+    shape: 11
+    yawSteps: 04000000
+    exact: 0
+  - code: RRRWLL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWLR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWLW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRWRL
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWRR
+    shape: 13
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWRW
+    shape: 19
+    yawSteps: 05000000
+    exact: 0
+  - code: RRRWWL
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWWR
+    shape: 23
+    yawSteps: 03000000
+    exact: 0
+  - code: RRRWWW
+    shape: 26
+    yawSteps: 03000000
+    exact: 0
+  - code: RRWLLL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLLR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLLW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RRWLRL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLRR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLRW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RRWLWL
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLWR
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWLWW
+    shape: 35
+    yawSteps: 04000000
+    exact: 0
+  - code: RRWRLL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRLR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRLW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RRWRRL
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRRR
+    shape: 6
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRRW
+    shape: 21
+    yawSteps: 05000000
+    exact: 0
+  - code: RRWRWL
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRWR
+    shape: 28
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWRWW
+    shape: 35
+    yawSteps: 04000000
+    exact: 0
+  - code: RRWWLL
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWLR
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWLW
+    shape: 37
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWRL
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWRR
+    shape: 14
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWRW
+    shape: 37
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWWL
+    shape: 29
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWWR
+    shape: 29
+    yawSteps: 02000000
+    exact: 0
+  - code: RRWWWW
+    shape: 42
+    yawSteps: 02000000
+    exact: 0
+  - code: RWLLLL
+    shape: 3
+    yawSteps: 01000000
+    exact: 1
+  - code: RWLLLR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLLLW
+    shape: 10
+    yawSteps: 05000000
+    exact: 1
+  - code: RWLLRL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLLRR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLLRW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWLLWL
+    shape: 18
+    yawSteps: 04000000
+    exact: 1
+  - code: RWLLWR
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWLLWW
+    shape: 25
+    yawSteps: 04000000
+    exact: 1
+  - code: RWLRLL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLRLR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLRLW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWLRRL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLRRR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLRRW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWLRWL
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWLRWR
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWLRWW
+    shape: 25
+    yawSteps: 04000000
+    exact: 0
+  - code: RWLWLL
+    shape: 15
+    yawSteps: 01000000
+    exact: 1
+  - code: RWLWLR
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLWLW
+    shape: 34
+    yawSteps: 05000000
+    exact: 1
+  - code: RWLWRL
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLWRR
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWLWRW
+    shape: 34
+    yawSteps: 05000000
+    exact: 0
+  - code: RWLWWL
+    shape: 30
+    yawSteps: 03000000
+    exact: 1
+  - code: RWLWWR
+    shape: 30
+    yawSteps: 03000000
+    exact: 0
+  - code: RWLWWW
+    shape: 41
+    yawSteps: 03000000
+    exact: 1
+  - code: RWRLLL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRLLR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRLLW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRLRL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRLRR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRLRW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRLWL
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRLWR
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRLWW
+    shape: 25
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRRLL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRRLR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRRLW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRRRL
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRRRR
+    shape: 3
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRRRW
+    shape: 10
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRRWL
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRRWR
+    shape: 18
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRRWW
+    shape: 25
+    yawSteps: 04000000
+    exact: 0
+  - code: RWRWLL
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRWLR
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRWLW
+    shape: 34
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRWRL
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRWRR
+    shape: 15
+    yawSteps: 01000000
+    exact: 0
+  - code: RWRWRW
+    shape: 34
+    yawSteps: 05000000
+    exact: 0
+  - code: RWRWWL
+    shape: 30
+    yawSteps: 03000000
+    exact: 0
+  - code: RWRWWR
+    shape: 30
+    yawSteps: 03000000
+    exact: 0
+  - code: RWRWWW
+    shape: 41
+    yawSteps: 03000000
+    exact: 0
+  - code: RWWLLL
+    shape: 7
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWLLR
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWLLW
+    shape: 22
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWLRL
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWLRR
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWLRW
+    shape: 22
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWLWL
+    shape: 31
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWLWR
+    shape: 31
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWLWW
+    shape: 40
+    yawSteps: 04000000
+    exact: 1
+  - code: RWWRLL
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRLR
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRLW
+    shape: 22
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRRL
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRRR
+    shape: 7
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRRW
+    shape: 22
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRWL
+    shape: 31
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRWR
+    shape: 31
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWRWW
+    shape: 40
+    yawSteps: 04000000
+    exact: 0
+  - code: RWWWLL
+    shape: 16
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWWLR
+    shape: 16
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWWLW
+    shape: 38
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWWRL
+    shape: 16
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWWRR
+    shape: 16
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWWRW
+    shape: 38
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWWWL
+    shape: 32
+    yawSteps: 01000000
+    exact: 1
+  - code: RWWWWR
+    shape: 32
+    yawSteps: 01000000
+    exact: 0
+  - code: RWWWWW
+    shape: 44
+    yawSteps: 01000000
+    exact: 1
+  - code: WLLLLL
+    shape: 2
+    yawSteps: 00000000
+    exact: 1
+  - code: WLLLLR
+    shape: 3
+    yawSteps: 00000000
+    exact: 1
+  - code: WLLLLW
+    shape: 5
+    yawSteps: 05000000
+    exact: 1
+  - code: WLLLRL
+    shape: 6
+    yawSteps: 00000000
+    exact: 1
+  - code: WLLLRR
+    shape: 6
+    yawSteps: 00000000
+    exact: 0
+  - code: WLLLRW
+    shape: 7
+    yawSteps: 05000000
+    exact: 1
+  - code: WLLLWL
+    shape: 9
+    yawSteps: 04000000
+    exact: 1
+  - code: WLLLWR
+    shape: 10
+    yawSteps: 04000000
+    exact: 1
+  - code: WLLLWW
+    shape: 12
+    yawSteps: 04000000
+    exact: 1
+  - code: WLLRLL
+    shape: 13
+    yawSteps: 00000000
+    exact: 1
+  - code: WLLRLR
+    shape: 13
+    yawSteps: 00000000
+    exact: 0
+  - code: WLLRLW
+    shape: 14
+    yawSteps: 05000000
+    exact: 1
+  - code: WLLRRL
+    shape: 13
+    yawSteps: 00000000
+    exact: 0
+  - code: WLLRRR
+    shape: 13
+    yawSteps: 00000000
+    exact: 0
+  - code: WLLRRW
+    shape: 14
+    yawSteps: 05000000
+    exact: 0
+  - code: WLLRWL
+    shape: 15
+    yawSteps: 04000000
+    exact: 1
+  - code: WLLRWR
+    shape: 15
+    yawSteps: 04000000
+    exact: 0
+  - code: WLLRWW
+    shape: 16
+    yawSteps: 04000000
+    exact: 1
+  - code: WLLWLL
+    shape: 17
+    yawSteps: 0000000003000000
+    exact: 1
+  - code: WLLWLR
+    shape: 18
+    yawSteps: 03000000
+    exact: 1
+  - code: WLLWLW
+    shape: 20
+    yawSteps: 05000000
+    exact: 1
+  - code: WLLWRL
+    shape: 21
+    yawSteps: 03000000
+    exact: 1
+  - code: WLLWRR
+    shape: 21
+    yawSteps: 03000000
+    exact: 0
+  - code: WLLWRW
+    shape: 22
+    yawSteps: 05000000
+    exact: 1
+  - code: WLLWWL
+    shape: 24
+    yawSteps: 03000000
+    exact: 1
+  - code: WLLWWR
+    shape: 25
+    yawSteps: 03000000
+    exact: 1
+  - code: WLLWWW
+    shape: 27
+    yawSteps: 03000000
+    exact: 1
+  - code: WLRLLL
+    shape: 8
+    yawSteps: 00000000
+    exact: 1
+  - code: WLRLLR
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRLLW
+    shape: 23
+    yawSteps: 05000000
+    exact: 1
+  - code: WLRLRL
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRLRR
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRLRW
+    shape: 23
+    yawSteps: 05000000
+    exact: 0
+  - code: WLRLWL
+    shape: 28
+    yawSteps: 04000000
+    exact: 1
+  - code: WLRLWR
+    shape: 28
+    yawSteps: 04000000
+    exact: 0
+  - code: WLRLWW
+    shape: 29
+    yawSteps: 04000000
+    exact: 1
+  - code: WLRRLL
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRRLR
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRRLW
+    shape: 23
+    yawSteps: 05000000
+    exact: 0
+  - code: WLRRRL
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRRRR
+    shape: 8
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRRRW
+    shape: 23
+    yawSteps: 05000000
+    exact: 0
+  - code: WLRRWL
+    shape: 28
+    yawSteps: 04000000
+    exact: 0
+  - code: WLRRWR
+    shape: 28
+    yawSteps: 04000000
+    exact: 0
+  - code: WLRRWW
+    shape: 29
+    yawSteps: 04000000
+    exact: 0
+  - code: WLRWLL
+    shape: 18
+    yawSteps: 00000000
+    exact: 1
+  - code: WLRWLR
+    shape: 18
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRWLW
+    shape: 30
+    yawSteps: 05000000
+    exact: 1
+  - code: WLRWRL
+    shape: 18
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRWRR
+    shape: 18
+    yawSteps: 00000000
+    exact: 0
+  - code: WLRWRW
+    shape: 30
+    yawSteps: 05000000
+    exact: 0
+  - code: WLRWWL
+    shape: 31
+    yawSteps: 03000000
+    exact: 1
+  - code: WLRWWR
+    shape: 31
+    yawSteps: 03000000
+    exact: 0
+  - code: WLRWWW
+    shape: 32
+    yawSteps: 03000000
+    exact: 1
+  - code: WLWLLL
+    shape: 9
+    yawSteps: 00000000
+    exact: 1
+  - code: WLWLLR
+    shape: 15
+    yawSteps: 00000000
+    exact: 1
+  - code: WLWLLW
+    shape: 24
+    yawSteps: 05000000
+    exact: 1
+  - code: WLWLRL
+    shape: 28
+    yawSteps: 00000000
+    exact: 1
+  - code: WLWLRR
+    shape: 28
+    yawSteps: 00000000
+    exact: 0
+  - code: WLWLRW
+    shape: 31
+    yawSteps: 05000000
+    exact: 1
+  - code: WLWLWL
+    shape: 33
+    yawSteps: 000000000200000004000000
+    exact: 1
+  - code: WLWLWR
+    shape: 34
+    yawSteps: 04000000
+    exact: 1
+  - code: WLWLWW
+    shape: 36
+    yawSteps: 04000000
+    exact: 1
+  - code: WLWRLL
+    shape: 19
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWRLR
+    shape: 19
+    yawSteps: 02000000
+    exact: 0
+  - code: WLWRLW
+    shape: 37
+    yawSteps: 05000000
+    exact: 1
+  - code: WLWRRL
+    shape: 19
+    yawSteps: 02000000
+    exact: 0
+  - code: WLWRRR
+    shape: 19
+    yawSteps: 02000000
+    exact: 0
+  - code: WLWRRW
+    shape: 37
+    yawSteps: 05000000
+    exact: 0
+  - code: WLWRWL
+    shape: 34
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWRWR
+    shape: 34
+    yawSteps: 02000000
+    exact: 0
+  - code: WLWRWW
+    shape: 38
+    yawSteps: 04000000
+    exact: 1
+  - code: WLWWLL
+    shape: 20
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWLR
+    shape: 30
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWLW
+    shape: 39
+    yawSteps: 0200000005000000
+    exact: 1
+  - code: WLWWRL
+    shape: 35
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWRR
+    shape: 35
+    yawSteps: 02000000
+    exact: 0
+  - code: WLWWRW
+    shape: 40
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWWL
+    shape: 36
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWWR
+    shape: 41
+    yawSteps: 02000000
+    exact: 1
+  - code: WLWWWW
+    shape: 43
+    yawSteps: 02000000
+    exact: 1
+  - code: WRLLLL
+    shape: 4
+    yawSteps: 00000000
+    exact: 1
+  - code: WRLLLR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLLLW
+    shape: 11
+    yawSteps: 05000000
+    exact: 1
+  - code: WRLLRL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLLRR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLLRW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRLLWL
+    shape: 19
+    yawSteps: 00000000
+    exact: 1
+  - code: WRLLWR
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLLWW
+    shape: 26
+    yawSteps: 04000000
+    exact: 1
+  - code: WRLRLL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRLR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRLW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRLRRL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRRR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRRW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRLRWL
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRWR
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLRWW
+    shape: 26
+    yawSteps: 04000000
+    exact: 0
+  - code: WRLWLL
+    shape: 21
+    yawSteps: 00000000
+    exact: 1
+  - code: WRLWLR
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLWLW
+    shape: 35
+    yawSteps: 05000000
+    exact: 1
+  - code: WRLWRL
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLWRR
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRLWRW
+    shape: 35
+    yawSteps: 05000000
+    exact: 0
+  - code: WRLWWL
+    shape: 37
+    yawSteps: 03000000
+    exact: 1
+  - code: WRLWWR
+    shape: 37
+    yawSteps: 03000000
+    exact: 0
+  - code: WRLWWW
+    shape: 42
+    yawSteps: 03000000
+    exact: 1
+  - code: WRRLLL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLLR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLLW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRLRL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLRR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLRW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRLWL
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLWR
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRLWW
+    shape: 26
+    yawSteps: 04000000
+    exact: 0
+  - code: WRRRLL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRLR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRLW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRRRL
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRRR
+    shape: 4
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRRW
+    shape: 11
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRRWL
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRWR
+    shape: 19
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRRWW
+    shape: 26
+    yawSteps: 04000000
+    exact: 0
+  - code: WRRWLL
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRWLR
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRWLW
+    shape: 35
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRWRL
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRWRR
+    shape: 21
+    yawSteps: 00000000
+    exact: 0
+  - code: WRRWRW
+    shape: 35
+    yawSteps: 05000000
+    exact: 0
+  - code: WRRWWL
+    shape: 37
+    yawSteps: 03000000
+    exact: 0
+  - code: WRRWWR
+    shape: 37
+    yawSteps: 03000000
+    exact: 0
+  - code: WRRWWW
+    shape: 42
+    yawSteps: 03000000
+    exact: 0
+  - code: WRWLLL
+    shape: 10
+    yawSteps: 00000000
+    exact: 1
+  - code: WRWLLR
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWLLW
+    shape: 25
+    yawSteps: 05000000
+    exact: 1
+  - code: WRWLRL
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWLRR
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWLRW
+    shape: 25
+    yawSteps: 05000000
+    exact: 0
+  - code: WRWLWL
+    shape: 34
+    yawSteps: 00000000
+    exact: 1
+  - code: WRWLWR
+    shape: 34
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWLWW
+    shape: 41
+    yawSteps: 04000000
+    exact: 1
+  - code: WRWRLL
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRLR
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRLW
+    shape: 25
+    yawSteps: 05000000
+    exact: 0
+  - code: WRWRRL
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRRR
+    shape: 10
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRRW
+    shape: 25
+    yawSteps: 05000000
+    exact: 0
+  - code: WRWRWL
+    shape: 34
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRWR
+    shape: 34
+    yawSteps: 00000000
+    exact: 0
+  - code: WRWRWW
+    shape: 41
+    yawSteps: 04000000
+    exact: 0
+  - code: WRWWLL
+    shape: 22
+    yawSteps: 02000000
+    exact: 1
+  - code: WRWWLR
+    shape: 22
+    yawSteps: 02000000
+    exact: 0
+  - code: WRWWLW
+    shape: 40
+    yawSteps: 05000000
+    exact: 1
+  - code: WRWWRL
+    shape: 22
+    yawSteps: 02000000
+    exact: 0
+  - code: WRWWRR
+    shape: 22
+    yawSteps: 02000000
+    exact: 0
+  - code: WRWWRW
+    shape: 40
+    yawSteps: 05000000
+    exact: 0
+  - code: WRWWWL
+    shape: 38
+    yawSteps: 02000000
+    exact: 1
+  - code: WRWWWR
+    shape: 38
+    yawSteps: 02000000
+    exact: 0
+  - code: WRWWWW
+    shape: 44
+    yawSteps: 02000000
+    exact: 1
+  - code: WWLLLL
+    shape: 5
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLLLR
+    shape: 7
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLLLW
+    shape: 12
+    yawSteps: 05000000
+    exact: 1
+  - code: WWLLRL
+    shape: 14
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLLRR
+    shape: 14
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLLRW
+    shape: 16
+    yawSteps: 05000000
+    exact: 1
+  - code: WWLLWL
+    shape: 20
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLLWR
+    shape: 22
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLLWW
+    shape: 27
+    yawSteps: 04000000
+    exact: 1
+  - code: WWLRLL
+    shape: 23
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLRLR
+    shape: 23
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLRLW
+    shape: 29
+    yawSteps: 05000000
+    exact: 1
+  - code: WWLRRL
+    shape: 23
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLRRR
+    shape: 23
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLRRW
+    shape: 29
+    yawSteps: 05000000
+    exact: 0
+  - code: WWLRWL
+    shape: 30
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLRWR
+    shape: 30
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLRWW
+    shape: 32
+    yawSteps: 04000000
+    exact: 1
+  - code: WWLWLL
+    shape: 24
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLWLR
+    shape: 31
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLWLW
+    shape: 36
+    yawSteps: 05000000
+    exact: 1
+  - code: WWLWRL
+    shape: 37
+    yawSteps: 00000000
+    exact: 1
+  - code: WWLWRR
+    shape: 37
+    yawSteps: 00000000
+    exact: 0
+  - code: WWLWRW
+    shape: 38
+    yawSteps: 05000000
+    exact: 1
+  - code: WWLWWL
+    shape: 39
+    yawSteps: 0000000003000000
+    exact: 1
+  - code: WWLWWR
+    shape: 40
+    yawSteps: 03000000
+    exact: 1
+  - code: WWLWWW
+    shape: 43
+    yawSteps: 03000000
+    exact: 1
+  - code: WWRLLL
+    shape: 11
+    yawSteps: 00000000
+    exact: 1
+  - code: WWRLLR
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRLLW
+    shape: 26
+    yawSteps: 05000000
+    exact: 1
+  - code: WWRLRL
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRLRR
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRLRW
+    shape: 26
+    yawSteps: 05000000
+    exact: 0
+  - code: WWRLWL
+    shape: 35
+    yawSteps: 00000000
+    exact: 1
+  - code: WWRLWR
+    shape: 35
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRLWW
+    shape: 42
+    yawSteps: 04000000
+    exact: 1
+  - code: WWRRLL
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRLR
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRLW
+    shape: 26
+    yawSteps: 05000000
+    exact: 0
+  - code: WWRRRL
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRRR
+    shape: 11
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRRW
+    shape: 26
+    yawSteps: 05000000
+    exact: 0
+  - code: WWRRWL
+    shape: 35
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRWR
+    shape: 35
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRRWW
+    shape: 42
+    yawSteps: 04000000
+    exact: 0
+  - code: WWRWLL
+    shape: 25
+    yawSteps: 00000000
+    exact: 1
+  - code: WWRWLR
+    shape: 25
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRWLW
+    shape: 41
+    yawSteps: 05000000
+    exact: 1
+  - code: WWRWRL
+    shape: 25
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRWRR
+    shape: 25
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRWRW
+    shape: 41
+    yawSteps: 05000000
+    exact: 0
+  - code: WWRWWL
+    shape: 40
+    yawSteps: 00000000
+    exact: 1
+  - code: WWRWWR
+    shape: 40
+    yawSteps: 00000000
+    exact: 0
+  - code: WWRWWW
+    shape: 44
+    yawSteps: 03000000
+    exact: 1
+  - code: WWWLLL
+    shape: 12
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWLLR
+    shape: 16
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWLLW
+    shape: 27
+    yawSteps: 05000000
+    exact: 1
+  - code: WWWLRL
+    shape: 29
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWLRR
+    shape: 29
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWLRW
+    shape: 32
+    yawSteps: 05000000
+    exact: 1
+  - code: WWWLWL
+    shape: 36
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWLWR
+    shape: 38
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWLWW
+    shape: 43
+    yawSteps: 04000000
+    exact: 1
+  - code: WWWRLL
+    shape: 26
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWRLR
+    shape: 26
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWRLW
+    shape: 42
+    yawSteps: 05000000
+    exact: 1
+  - code: WWWRRL
+    shape: 26
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWRRR
+    shape: 26
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWRRW
+    shape: 42
+    yawSteps: 05000000
+    exact: 0
+  - code: WWWRWL
+    shape: 41
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWRWR
+    shape: 41
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWRWW
+    shape: 44
+    yawSteps: 04000000
+    exact: 1
+  - code: WWWWLL
+    shape: 27
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWWLR
+    shape: 32
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWWLW
+    shape: 43
+    yawSteps: 05000000
+    exact: 1
+  - code: WWWWRL
+    shape: 42
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWWRR
+    shape: 42
+    yawSteps: 00000000
+    exact: 0
+  - code: WWWWRW
+    shape: 44
+    yawSteps: 05000000
+    exact: 1
+  - code: WWWWWL
+    shape: 43
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWWWR
+    shape: 44
+    yawSteps: 00000000
+    exact: 1
+  - code: WWWWWW
+    shape: 45
+    yawSteps: 000000000100000002000000030000000400000005000000
+    exact: 1
+  riverTiles:
+  - canonical: RLLRLL
+    mesh: {fileID: 919132149155446097, guid: eda647ca916214d7d892b4fcd66b5332, type: 3}
+    upstreamSide: 0
+  - canonical: RLRLLL
+    mesh: {fileID: 919132149155446097, guid: e0c61d7ad89784a93b97d9add18d2011, type: 3}
+    upstreamSide: 0
+  - canonical: RLRLRL
+    mesh: {fileID: 919132149155446097, guid: cb6355904578b4e99ad832dfaced21e2, type: 3}
+    upstreamSide: -1
+  - canonical: RRLLLL
+    mesh: {fileID: 919132149155446097, guid: 2704248f6d237424ba9cab93a4f40e67, type: 3}
+    upstreamSide: -1
+  - canonical: RRLRLL
+    mesh: {fileID: 919132149155446097, guid: 11f120900b1b14039ba25c081310c1ff, type: 3}
+    upstreamSide: -1
+  riverSource: {fileID: 919132149155446097, guid: 4cbaee6c9e7c74897a35928106c59718, type: 3}
+  features:
+  - {fileID: 11400000, guid: 007c587d09c6d4c0a8c60a968ad10926, type: 2}
+  - {fileID: 11400000, guid: 19a703601895e47ff81ab9b80df14a09, type: 2}
+  - {fileID: 11400000, guid: 188ad661e39614fe49f9d6dc9417190c, type: 2}
+  - {fileID: 11400000, guid: f143a77a5cc8145ffa54612b3f6538ca, type: 2}
+  - {fileID: 11400000, guid: 95908e921b0b1469491958914e098c0e, type: 2}
+  - {fileID: 11400000, guid: 25c5cf9e469fd46f09b99dec56f3c81f, type: 2}
+  - {fileID: 11400000, guid: c483c0ae09ee1484ab0a5b135375adae, type: 2}
+  - {fileID: 11400000, guid: daf977de9405c44da8bf06b8aafc383d, type: 2}
+  - {fileID: 11400000, guid: 0174191d67b59400ea7fc34f9e57c350, type: 2}
+  - {fileID: 11400000, guid: 0579ef59206bb455dacae621204cf7f9, type: 2}
+  - {fileID: 11400000, guid: ae4a263404f814b4da9d1a1b0204871e, type: 2}
+  - {fileID: 11400000, guid: 4678ab939ffa64919b0cff62f9c37dff, type: 2}
+  regionSize: 60
+  regionWarp: 18
+  lakeShare: 0.75
+  lakeSize: {x: 4, y: 13}
+  destinationLakeRadius: {x: 5.5, y: 5}
+  destinationLakeOffsetRows: 2.5
+  startLakeRadius: {x: 4.5, y: 3.5}
+  startLakeOffsetRows: 3
+  riverShareForOne: 0.08
+  backdropSpacing: 75
+  backdropChanceHills: 0.9
+  backdropChanceFlat: 0.35
+  backdropInset: 12
+  corridorFeatures: {x: 0, y: 1.2}
+  townSettlementShare: 0.25
+  townSize: {x: 2, y: 4}
+  settlementTag: {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}
+  hillsTag: {fileID: 11400000, guid: e46cb85f31098496a80eaaf311475506, type: 2}

@@ -23,7 +23,7 @@ namespace FallIsLife.Data
     {
         [Header("Hex grid (Foundation plan 3.5 / section 7)")]
         public float hexRadius = 10f;
-        public int columns = 11;
+        public int columns = 17;
         public int rowsAhead = 30;
         public int rowsBehind = 4;
         public float biomeNoiseScale = 0.12f;
