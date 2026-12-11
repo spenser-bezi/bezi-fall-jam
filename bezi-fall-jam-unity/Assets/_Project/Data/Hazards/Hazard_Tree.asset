@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d889bfb15d90f4db98acf83f8d173937, type: 3}
+  m_Name: Hazard_Tree
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.ObstacleDefinition
+  displayName: Trees
+  prefab: {fileID: 2778868049684143837, guid: 148dd81445ae24acdbe9716d1a084ea6, type: 3}
+  tags:
+  - {fileID: 11400000, guid: 0f10aff61926d4cceaf23088f9571342, type: 2}
+  - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+  band: 0
+  groundAnchored: 1
+  weight: 3
+  minDifficulty: 0
+  maxPerLeg: 0
+  requiredGroundTags: []
+  forbiddenGroundTags:
+  - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
+  volumes:
+  - m_Center: {x: 0, y: 5.5, z: 0}
+    m_Extent: {x: 6, y: 5.5, z: 6}
+  driftExtents: {x: 0, y: 0}
+  warnsOnHud: 0
+  crossesCorridor: 0

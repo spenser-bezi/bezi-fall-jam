@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Calm Skies
   description: Hazards -1 pip.
   icon: {fileID: 0}
-  obstacleMultipliers: []
+  tagMultipliers: []
   snackMultiplier: 1
   jetStreamBonus: 0
   enableFog: 0

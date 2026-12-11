@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24336c5a7cabe40d68e9e3564d30b1c3, type: 3}
+  m_Name: Pattern_WindmillRow
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.EncounterPattern
+  displayName: Windmill Row
+  tags:
+  - {fileID: 11400000, guid: 05ff5fc1f4aae4b069ca0d08c927a682, type: 2}
+  length: 26
+  difficulty: 0.5
+  minDifficulty: 0.2
+  maxDifficulty: 1
+  weight: 1
+  mirrorable: 1
+  lateralShift: 10
+  requiresNarrowing: 0
+  isBreather: 0
+  slots:
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 05ff5fc1f4aae4b069ca0d08c927a682, type: 2}
+    position: {x: -40, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 05ff5fc1f4aae4b069ca0d08c927a682, type: 2}
+    position: {x: 0, y: 12}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 05ff5fc1f4aae4b069ca0d08c927a682, type: 2}
+    position: {x: 40, y: 24}
+    altitudeMode: 0
+    altitude: 8
+    chance: 0.7
+  - role: 1
+    tags:
+    - {fileID: 11400000, guid: 910531e944fc543259eb708e1ef5e7ed, type: 2}
+    position: {x: 20, y: 6}
+    altitudeMode: 0
+    altitude: 8
+    chance: 0.5

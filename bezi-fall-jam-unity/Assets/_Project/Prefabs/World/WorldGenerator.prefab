@@ -9,10 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2556116799250257124}
-  - component: {fileID: 7693133460145677949}
-  - component: {fileID: 6269489211695678024}
   - component: {fileID: 9004499300799131082}
-  - component: {fileID: 5657105140025078003}
   m_Layer: 0
   m_Name: WorldGenerator
   m_TagString: Untagged
@@ -35,46 +32,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7693133460145677949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6234214736514385954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84eec964ca91e4f199948bfc065d713c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FallIsLife::FallIsLife.World.ObstacleSpawner
-  settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
-  flightBalance: {fileID: 11400000, guid: 2de5fb46ed7324134b202318cac834d2, type: 2}
-  definitions:
-  - {fileID: 11400000, guid: c9abac43f4d344e3a9baff94f602cd3e, type: 2}
-  - {fileID: 11400000, guid: c691368627eca469cb364c8df34d8ee7, type: 2}
-  - {fileID: 11400000, guid: 464c9b776b09b4c279d165cc92b26e1b, type: 2}
-  - {fileID: 11400000, guid: e66f1e2718152446292f107922f3d995, type: 2}
-  - {fileID: 11400000, guid: 0663063f217e247cbbd12dc307b1fbcf, type: 2}
-  - {fileID: 11400000, guid: 9ca4f5624a88e4fda96bb07e2c3ad66a, type: 2}
-  - {fileID: 11400000, guid: 5a54a743f45ae4a86b6b2154fc3a1da6, type: 2}
---- !u!114 &6269489211695678024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6234214736514385954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49d86e25f0e394c3eb8ac68216dbebff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FallIsLife::FallIsLife.World.PickupSpawner
-  settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
-  flightBalance: {fileID: 11400000, guid: 2de5fb46ed7324134b202318cac834d2, type: 2}
-  definitions:
-  - {fileID: 11400000, guid: 4f2eab13d3a9843d8b9f54b7fb5069bd, type: 2}
-  - {fileID: 11400000, guid: 915c4bc4b11bb454b935d142a1abd690, type: 2}
-  - {fileID: 11400000, guid: 90245c5bf74974adeae5ac8cce68cf63, type: 2}
 --- !u!114 &9004499300799131082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,22 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.World.LegWorldGenerator
   settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
-  obstacleSpawner: {fileID: 7693133460145677949}
-  pickupSpawner: {fileID: 6269489211695678024}
-  hunterSpawner: {fileID: 5657105140025078003}
---- !u!114 &5657105140025078003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6234214736514385954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 547fae3ff174f413d8f8e9c885bd2a18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FallIsLife::FallIsLife.World.HunterSpawner
-  settings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}
+  catalog: {fileID: 11400000, guid: 2ccff8140ca0f42c995d829d66bed62c, type: 2}
   flightBalance: {fileID: 11400000, guid: 2de5fb46ed7324134b202318cac834d2, type: 2}
-  hunterDefinition: {fileID: 11400000, guid: 9d8ed6c3c9d4a4e61a4a1af165a5090c, type: 2}
-  lateralSpread: 0.6
+  flockBalance: {fileID: 11400000, guid: f9168c0c495ac4130990d5c61cf67df9, type: 2}

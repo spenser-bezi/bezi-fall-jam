@@ -18,7 +18,7 @@ namespace FallIsLife.Data
         public float windSpeed;
         public WeatherType weather = WeatherType.Clear;
         [Range(MinRating, MaxRating)] public int hazardLevel = MinRating;
-        [Tooltip("Hunters on this leg: one per pip, shown on route cards (0 = none). Spawned by HunterSpawner.")]
+        [Tooltip("Hunters on this leg: one per pip, shown on route cards (0 = none). Placed by LegLayoutGenerator using LevelCatalog.hunter.")]
         [Range(0, MaxRating)] public int hunterLevel;
         [Range(MinRating, MaxRating)] public int snackDensity = MinRating;
         [Min(0)] public int lostGeeseCount = 1;
@@ -96,15 +96,15 @@ namespace FallIsLife.Data
             }
         }
 
-        /// <summary>Product of all trait multipliers for an obstacle category.</summary>
-        public float GetObstacleMultiplier(ObstacleCategory category)
+        /// <summary>Product of all trait multipliers for content carrying these tags.</summary>
+        public float GetTagMultiplier(IReadOnlyList<SpawnTag> tags)
         {
             float multiplier = 1f;
             foreach (RouteTraitData trait in traits)
             {
                 if (trait != null)
                 {
-                    multiplier *= trait.GetObstacleMultiplier(category);
+                    multiplier *= trait.GetTagMultiplier(tags);
                 }
             }
             return multiplier;

@@ -11,3 +11,6 @@ __pycache__/
 *.blend1
 *.csproj
 *.slnx
+
+# Level review captures (Fall Is Life > Level Review)
+LevelReview/

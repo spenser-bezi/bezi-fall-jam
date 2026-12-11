@@ -25,6 +25,7 @@ namespace FallIsLife.UI
         private const string FoodFillName = "food-fill";
         private const string WindLabelName = "wind-label";
         private const string MarkerLayerName = "marker-layer";
+        private const string TightenLabelName = "tighten-label";
         private const string HiddenClass = "hidden";
         private const string LowMeterClass = "bar__fill--low";
         private const string MarkerClass = "straggler-marker";
@@ -51,6 +52,7 @@ namespace FallIsLife.UI
         private VisualElement foodFill;
         private Label windLabel;
         private VisualElement markerLayer;
+        private Label tightenLabel;
         private float warningTimeRemaining;
         private int displayedFlockSize = -1;
         private Camera worldCamera;
@@ -71,6 +73,7 @@ namespace FallIsLife.UI
             foodFill = root.Q<VisualElement>(FoodFillName);
             windLabel = root.Q<Label>(WindLabelName);
             markerLayer = root.Q<VisualElement>(MarkerLayerName);
+            tightenLabel = root.Q<Label>(TightenLabelName);
             trafficWarning?.AddToClassList(HiddenClass);
 
             GameEvents.FlockSizeChanged += HandleFlockSizeChanged;
@@ -121,6 +124,7 @@ namespace FallIsLife.UI
                 wind += "  [STORM]";
             }
             windLabel.text = wind;
+            UpdateTightenLabel(leader);
 
             if (displayedFlockSize != flight.Flock.FlockSize)
             {
@@ -129,6 +133,26 @@ namespace FallIsLife.UI
 
             UpdateWarning();
             UpdateStragglerMarkers(flight.Flock);
+        }
+
+        private void UpdateTightenLabel(LeaderGooseController leader)
+        {
+            if (tightenLabel == null)
+            {
+                return;
+            }
+            if (leader.IsTightening)
+            {
+                tightenLabel.text = $"V TIGHT {leader.TightenTimeRemaining:0.0}s";
+            }
+            else if (leader.TightenCooldownRemaining > 0f)
+            {
+                tightenLabel.text = $"V COOLDOWN {leader.TightenCooldownRemaining:0.0}s";
+            }
+            else
+            {
+                tightenLabel.text = "V READY";
+            }
         }
 
         private void HandleFlockSizeChanged(int newSize)

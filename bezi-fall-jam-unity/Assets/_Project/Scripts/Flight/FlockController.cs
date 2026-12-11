@@ -55,6 +55,7 @@ namespace FallIsLife.Flight
             leaderAgent.Initialize(this);
             leader = leaderAgent.GetComponent<LeaderGooseController>();
             leader.Initialize(flightBalance, input, windSpeed, jetStreamBonus);
+            leader.ConfigureTighten(flockBalance.maxTightenDuration, flockBalance.tightenCooldown);
 
             int followerCount = Mathf.Clamp(flockSize - 1, 0, flockBalance.maxFlockSize - 1);
             for (int i = 0; i < followerCount; i++)

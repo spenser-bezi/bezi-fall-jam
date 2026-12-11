@@ -28,12 +28,21 @@ namespace FallIsLife.Flight
         private float thermalClimbRate;
         private bool controlsEnabled;
         private bool isInitialized;
+        private float maxTightenDuration = float.PositiveInfinity;
+        private float tightenCooldown;
+        private float tightenTime;
 
         /// <summary>Current altitude band (GDD §5.3).</summary>
         public AltitudeBand CurrentBand { get; private set; } = AltitudeBand.Low;
 
-        /// <summary>True while the player holds honk to tighten the V.</summary>
-        public bool IsTightening => controlsEnabled && input != null && input.HonkHeld;
+        /// <summary>True while the V is tightened: honk held, limited to a max duration, then a cooldown.</summary>
+        public bool IsTightening { get; private set; }
+
+        /// <summary>Seconds left before the V can tighten again (0 = ready).</summary>
+        public float TightenCooldownRemaining { get; private set; }
+
+        /// <summary>Seconds the V can stay tightened before it is forced open.</summary>
+        public float TightenTimeRemaining => IsTightening ? Mathf.Max(0f, maxTightenDuration - tightenTime) : 0f;
 
         /// <summary>World-space velocity this frame (m/s).</summary>
         public Vector3 Velocity { get; private set; }
@@ -79,6 +88,13 @@ namespace FallIsLife.Flight
             CurrentBand = balance.GetBand(Altitude);
         }
 
+        /// <summary>Sets the tighten limit and cooldown (FlockBalance). Called by FlockController.</summary>
+        public void ConfigureTighten(float maxDuration, float cooldown)
+        {
+            maxTightenDuration = maxDuration > 0f ? maxDuration : float.PositiveInfinity;
+            tightenCooldown = Mathf.Max(0f, cooldown);
+        }
+
         /// <summary>Starts the 1.5 s collision wobble (reduced control + roll shake).</summary>
         public void BeginWobble()
         {
@@ -104,6 +120,7 @@ namespace FallIsLife.Flight
         public void DisableControls()
         {
             controlsEnabled = false;
+            IsTightening = false;
         }
 
         private void Update()
@@ -116,6 +133,7 @@ namespace FallIsLife.Flight
             float deltaTime = Time.deltaTime;
             flightTime += deltaTime;
             wobbleTimeRemaining = Mathf.Max(0f, wobbleTimeRemaining - deltaTime);
+            UpdateTighten(deltaTime);
 
             Vector2 steer = controlsEnabled ? input.Steer : Vector2.zero;
             if (IsWobbling)
@@ -140,6 +158,29 @@ namespace FallIsLife.Flight
             Velocity = velocity;
             CurrentBand = balance.GetBand(position.y);
             UpdateVisuals(steer, deltaTime);
+        }
+
+        /// <summary>Tightening starts on a new honk hold when off cooldown, ends on release or at the max duration.</summary>
+        private void UpdateTighten(float deltaTime)
+        {
+            bool wantsTighten = controlsEnabled && input != null && input.HonkHeld;
+            if (IsTightening)
+            {
+                tightenTime += deltaTime;
+                if (!wantsTighten || tightenTime >= maxTightenDuration)
+                {
+                    IsTightening = false;
+                    TightenCooldownRemaining = tightenCooldown;
+                }
+                return;
+            }
+
+            TightenCooldownRemaining = Mathf.Max(0f, TightenCooldownRemaining - deltaTime);
+            if (wantsTighten && input.HonkHoldStarted && TightenCooldownRemaining <= 0f)
+            {
+                IsTightening = true;
+                tightenTime = 0f;
+            }
         }
 
         private float CalculateForwardSpeed()

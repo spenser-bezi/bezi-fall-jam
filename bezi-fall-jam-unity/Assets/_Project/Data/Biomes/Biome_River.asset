@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Biome_River
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: river
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
   tiles:
   - prefab: {fileID: 1358676319463190087, guid: f59254bee885349b0a5fd2363d85e2a1, type: 3}
     weight: 1

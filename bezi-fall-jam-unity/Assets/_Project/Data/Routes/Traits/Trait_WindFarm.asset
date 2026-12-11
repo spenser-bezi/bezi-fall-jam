@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Wind Farm
   description: Twice as many windmills.
   icon: {fileID: 0}
-  obstacleMultipliers:
-  - category: 2
+  tagMultipliers:
+  - tag: {fileID: 11400000, guid: 05ff5fc1f4aae4b069ca0d08c927a682, type: 2}
     multiplier: 2
   snackMultiplier: 1
   jetStreamBonus: 0

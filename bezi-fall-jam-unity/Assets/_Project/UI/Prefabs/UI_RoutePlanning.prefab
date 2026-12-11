@@ -69,11 +69,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FallIsLife::FallIsLife.UI.RoutePlanningScreen
   stampDelay: 0.7
-  obstacleDefinitions:
+  hazardDefinitions:
+  - {fileID: 11400000, guid: 9ca4f5624a88e4fda96bb07e2c3ad66a, type: 2}
+  - {fileID: 11400000, guid: e66f1e2718152446292f107922f3d995, type: 2}
+  - {fileID: 11400000, guid: 5a54a743f45ae4a86b6b2154fc3a1da6, type: 2}
+  - {fileID: 11400000, guid: 464c9b776b09b4c279d165cc92b26e1b, type: 2}
   - {fileID: 11400000, guid: c9abac43f4d344e3a9baff94f602cd3e, type: 2}
   - {fileID: 11400000, guid: c691368627eca469cb364c8df34d8ee7, type: 2}
-  - {fileID: 11400000, guid: 464c9b776b09b4c279d165cc92b26e1b, type: 2}
-  - {fileID: 11400000, guid: e66f1e2718152446292f107922f3d995, type: 2}
   - {fileID: 11400000, guid: 0663063f217e247cbbd12dc307b1fbcf, type: 2}
-  - {fileID: 11400000, guid: 9ca4f5624a88e4fda96bb07e2c3ad66a, type: 2}
-  - {fileID: 11400000, guid: 5a54a743f45ae4a86b6b2154fc3a1da6, type: 2}
+  worldGenSettings: {fileID: 11400000, guid: 6d066d7d6761940b698cb30da640dce4, type: 2}

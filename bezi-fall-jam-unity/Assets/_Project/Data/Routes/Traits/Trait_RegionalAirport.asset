@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Regional Airport
   description: Planes appear in High and Mid.
   icon: {fileID: 0}
-  obstacleMultipliers:
-  - category: 5
+  tagMultipliers:
+  - tag: {fileID: 11400000, guid: 6c7d267a00f524f4da765233be65ad0b, type: 2}
     multiplier: 4
   snackMultiplier: 1
   jetStreamBonus: 0

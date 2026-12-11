@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Harvest Season
   description: Twice as many snacks.
   icon: {fileID: 0}
-  obstacleMultipliers: []
+  tagMultipliers: []
   snackMultiplier: 2
   jetStreamBonus: 0
   enableFog: 0

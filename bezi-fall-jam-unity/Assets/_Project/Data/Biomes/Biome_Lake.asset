@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Biome_Lake
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: lake
+  tags:
+  - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
   tiles:
   - prefab: {fileID: 361425211995023675, guid: 8f10211c994034b0f92ab829f0f2a66b, type: 3}
     weight: 1

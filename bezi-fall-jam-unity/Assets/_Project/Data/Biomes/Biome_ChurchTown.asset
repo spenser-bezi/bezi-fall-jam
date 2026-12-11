@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Biome_ChurchTown
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: church_town
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}
   tiles:
   - prefab: {fileID: 7971384794906608906, guid: dc846f81cff7d48dba3b7c1049b52879, type: 3}
     weight: 1

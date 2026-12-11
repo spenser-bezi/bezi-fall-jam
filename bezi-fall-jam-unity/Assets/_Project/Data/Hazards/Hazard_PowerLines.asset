@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d889bfb15d90f4db98acf83f8d173937, type: 3}
+  m_Name: Hazard_PowerLines
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.ObstacleDefinition
+  displayName: Power Lines
+  prefab: {fileID: 8969487455947944917, guid: 095f4486a83a74a1495b351769c374b1, type: 3}
+  tags:
+  - {fileID: 11400000, guid: 21b30de4611c24f569ac2be674bde1ce, type: 2}
+  - {fileID: 11400000, guid: d483f034808c84d858a2896a7f75cf25, type: 2}
+  band: 0
+  groundAnchored: 1
+  weight: 1.5
+  minDifficulty: 0.25
+  maxPerLeg: 0
+  requiredGroundTags:
+  - {fileID: 11400000, guid: 044e5083d17e841788a62394afc142ca, type: 2}
+  - {fileID: 11400000, guid: ea8a64c44cf654d41964c1f410347d69, type: 2}
+  - {fileID: 11400000, guid: 14beff1660152420d9737bb0a56d9a80, type: 2}
+  - {fileID: 11400000, guid: e46cb85f31098496a80eaaf311475506, type: 2}
+  forbiddenGroundTags:
+  - {fileID: 11400000, guid: a4fc992c9fa19466891dd48a8c8bd61c, type: 2}
+  volumes:
+  - m_Center: {x: 0, y: 11.5, z: 0}
+    m_Extent: {x: 15, y: 1.5, z: 0.75}
+  - m_Center: {x: -15, y: 7, z: 0}
+    m_Extent: {x: 0.75, y: 7, z: 0.75}
+  - m_Center: {x: 15, y: 7, z: 0}
+    m_Extent: {x: 0.75, y: 7, z: 0.75}
+  driftExtents: {x: 0, y: 0}
+  warnsOnHud: 0
+  crossesCorridor: 0

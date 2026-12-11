@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Balloon Festival
   description: Many hot air balloons.
   icon: {fileID: 0}
-  obstacleMultipliers:
-  - category: 4
+  tagMultipliers:
+  - tag: {fileID: 11400000, guid: 91ea41887c24f498abf080d2c179cf93, type: 2}
     multiplier: 4
   snackMultiplier: 1
   jetStreamBonus: 0

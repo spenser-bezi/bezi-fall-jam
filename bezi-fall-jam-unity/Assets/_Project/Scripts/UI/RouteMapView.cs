@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FallIsLife.Core;
 using FallIsLife.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,8 +7,8 @@ using UnityEngine.UIElements;
 namespace FallIsLife.UI
 {
     /// <summary>
-    /// 2D aeronautical-chart view of the route map: nodes per row and dotted flight lines generated from
-    /// RouteMapData. Highlights today's options and draws the route taken so far.
+    /// 2D aeronautical-chart view of the route map: nodes per row and dotted flight lines from the
+    /// run's RouteGraph. Highlights today's options and draws the route taken so far.
     /// </summary>
     [UxmlElement]
     public partial class RouteMapView : VisualElement
@@ -38,6 +39,7 @@ namespace FallIsLife.UI
         private readonly List<RestStopData> options = new List<RestStopData>();
         private readonly List<RestStopData> visited = new List<RestStopData>();
         private RouteMapData map;
+        private RouteGraph route;
         private RestStopData current;
         private RestStopData selected;
 
@@ -50,9 +52,10 @@ namespace FallIsLife.UI
         }
 
         /// <summary>Rebuilds the chart for a route map, current stop, today's options, and visited path.</summary>
-        public void SetData(RouteMapData routeMap, RestStopData currentStop, IEnumerable<RestStopData> todaysOptions, IEnumerable<RestStopData> visitedStops)
+        public void SetData(RouteMapData routeMap, RouteGraph routeGraph, RestStopData currentStop, IEnumerable<RestStopData> todaysOptions, IEnumerable<RestStopData> visitedStops)
         {
             map = routeMap;
+            route = routeGraph;
             current = currentStop;
             options.Clear();
             if (todaysOptions != null)
@@ -147,7 +150,7 @@ namespace FallIsLife.UI
         private void DrawLines(MeshGenerationContext context)
         {
             Rect rect = contentRect;
-            if (map == null || rect.width <= 0f)
+            if (map == null || route == null || rect.width <= 0f)
             {
                 return;
             }
@@ -160,7 +163,7 @@ namespace FallIsLife.UI
                     continue;
                 }
                 Vector2 from = GetLocalPosition(stop, rect);
-                foreach (RestStopData next in stop.nextStops)
+                foreach (RestStopData next in route.GetNextStops(stop))
                 {
                     if (next == null)
                     {

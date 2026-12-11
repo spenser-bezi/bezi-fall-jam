@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Biome_Hills
   m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.BiomeData
   id: hills
+  tags:
+  - {fileID: 11400000, guid: 3471970fedcf649bbac5d5a6066192bc, type: 2}
+  - {fileID: 11400000, guid: e46cb85f31098496a80eaaf311475506, type: 2}
   tiles:
   - prefab: {fileID: 2512968019493334590, guid: 0750939050a664b42a508b5765cddd44, type: 3}
     weight: 1

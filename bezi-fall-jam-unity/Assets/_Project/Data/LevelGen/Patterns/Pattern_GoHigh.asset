@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24336c5a7cabe40d68e9e3564d30b1c3, type: 3}
+  m_Name: Pattern_GoHigh
+  m_EditorClassIdentifier: FallIsLife::FallIsLife.Data.EncounterPattern
+  displayName: Go High (tree wall)
+  tags: []
+  length: 26
+  difficulty: 0.3
+  minDifficulty: 0.05
+  maxDifficulty: 1
+  weight: 1
+  mirrorable: 1
+  lateralShift: 6
+  requiresNarrowing: 0
+  isBreather: 0
+  slots:
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: -52, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: -26, y: 1}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: 0, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: 26, y: 1}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 0
+    tags:
+    - {fileID: 11400000, guid: 9fcbb1a59479e4e60a199f41fae242da, type: 2}
+    position: {x: 52, y: 0}
+    altitudeMode: 0
+    altitude: 8
+    chance: 1
+  - role: 1
+    tags:
+    - {fileID: 11400000, guid: 910531e944fc543259eb708e1ef5e7ed, type: 2}
+    position: {x: -15, y: 22}
+    altitudeMode: 0
+    altitude: 8
+    chance: 0.7
+  - role: 1
+    tags:
+    - {fileID: 11400000, guid: 910531e944fc543259eb708e1ef5e7ed, type: 2}
+    position: {x: 18, y: 26}
+    altitudeMode: 0
+    altitude: 8
+    chance: 0.5

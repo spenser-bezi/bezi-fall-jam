@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Eerie Fog
   description: Fog banks throughout the leg.
   icon: {fileID: 0}
-  obstacleMultipliers: []
+  tagMultipliers: []
   snackMultiplier: 1
   jetStreamBonus: 0
   enableFog: 1
